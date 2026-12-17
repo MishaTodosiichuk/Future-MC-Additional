@@ -94,6 +94,13 @@ public abstract class BlockWaterloggable extends Block {
 
     @Override
     @SideOnly(Side.CLIENT)
+    @SuppressWarnings("deprecation")
+    public int getPackedLightmapCoords(IBlockState state, IBlockAccess world, BlockPos pos) {
+        return state.getValue(WATERLOGGED) ? WaterPlants.waterLight(world, pos) : super.getPackedLightmapCoords(state, world, pos);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
     public boolean shouldSideBeRendered(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing side) {
         if (state.getValue(WATERLOGGED)) {
             return WaterPlants.shouldRenderWaterSide(world, pos, side);

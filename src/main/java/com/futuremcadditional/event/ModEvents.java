@@ -122,8 +122,11 @@ public class ModEvents {
      * Свічка по цілому ванільному торту -> торт зі свічкою. Через подію, бо інакше торт
      * (його onBlockActivated викликається раніше за предмет) просто з'їдався б.
      */
-    @SubscribeEvent
+    @SubscribeEvent(priority = net.minecraftforge.fml.common.eventhandler.EventPriority.LOW)
     public static void onCandleOnCake(PlayerInteractEvent.RightClickBlock event) {
+        if (com.futuremcadditional.event.Protection.denied(event)) {
+            return;
+        }
         ItemStack stack = event.getItemStack();
         if (stack.isEmpty() || !(stack.getItem() instanceof ItemBlock)
                 || !(((ItemBlock) stack.getItem()).getBlock() instanceof BlockCandle)) {
@@ -179,8 +182,11 @@ public class ModEvents {
 
     /** Мотика по вкоріненій землі -> земля + висяче коріння (як у ванілі). */
     /** Мідь: стільник Future MC воскує, сокира знімає віск або один шар окиснення. */
-    @SubscribeEvent
+    @SubscribeEvent(priority = net.minecraftforge.fml.common.eventhandler.EventPriority.LOW)
     public static void onCopperInteract(PlayerInteractEvent.RightClickBlock event) {
+        if (com.futuremcadditional.event.Protection.denied(event)) {
+            return;
+        }
         World world = event.getWorld();
         BlockPos pos = event.getPos();
         IBlockState state = world.getBlockState(pos);
@@ -243,8 +249,11 @@ public class ModEvents {
     }
 
     /** Пляшка води по землі (звичайній або грубій) -> багно, як у ванілі. */
-    @SubscribeEvent
+    @SubscribeEvent(priority = net.minecraftforge.fml.common.eventhandler.EventPriority.LOW)
     public static void onWaterBottleOnDirt(PlayerInteractEvent.RightClickBlock event) {
+        if (com.futuremcadditional.event.Protection.denied(event)) {
+            return;
+        }
         ItemStack stack = event.getItemStack();
         if (stack.getItem() != Items.POTIONITEM || PotionUtils.getPotionFromItem(stack) != PotionTypes.WATER) {
             return;
@@ -282,8 +291,11 @@ public class ModEvents {
     }
 
     /** Сокира по блоку бамбуку -> обтесаний блок бамбуку. */
-    @SubscribeEvent
+    @SubscribeEvent(priority = net.minecraftforge.fml.common.eventhandler.EventPriority.LOW)
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        if (com.futuremcadditional.event.Protection.denied(event)) {
+            return;
+        }
         ItemStack stack = event.getItemStack();
         if (stack.isEmpty() || !stack.getItem().getToolClasses(stack).contains("axe")) {
             return;

@@ -10,6 +10,7 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraftforge.fml.relauncher.SideOnly;
 
 /**
  * У 1.12 немає "waterlogged" блоків. Тому морські рослини мають матеріал WATER
@@ -41,6 +42,37 @@ public final class WaterPlants {
             return false;
         }
         return !state.doesSideBlockRendering(world, other, side.getOpposite());
+    }
+
+    /**
+     * Світло блока з водою — як у ванільної води (BlockLiquid): найбільше з його власного і з блока над ним.
+     * Інакше верхня грань нашої води (на висоті 8/9, тобто всередині блока) освітлюється світлом самого
+     * блока, послабленим його непрозорістю, і на мілководді біля берега така вода темніша за сусідню.
+     */
+    @SideOnly(net.minecraftforge.fml.relauncher.Side.CLIENT)
+    public static int waterLight(IBlockAccess world, BlockPos pos) {
+        int a = world.getCombinedLight(pos, 0);
+        int b = world.getCombinedLight(pos.up(), 0);
+        return Math.max(a & 255, b & 255) | Math.max(a >> 16 & 255, b >> 16 & 255) << 16;
+    }
+
+    /**
+     * Непрозорість для світла — як у ванільної води в цій збірці (з Aqua Acrobatics «Brighter Water» це 1, у ванілі 3).
+     * Тоді світло в морській траві й ламінарії рахується так само, як у сусідній воді, і дно під ними не темніше.
+     */
+    @SuppressWarnings("deprecation")
+    public static int waterOpacity() {
+        return Blocks.WATER.getDefaultState().getLightOpacity();
+    }
+
+    /**
+     * Перерахувати світло блока (сервер). Світло, збережене в чанку ще зі старою непрозорістю, саме не оновлюється,
+     * тож рослини перевіряють його у випадковому тіку; для одного блока це дешево, якщо нічого не змінилось.
+     */
+    public static void relight(World world, BlockPos pos) {
+        if (!world.isRemote) {
+            world.checkLight(pos);
+        }
     }
 
     /** Наш блок, у якому стоїть вода (морська трава, ламінарія, заводнений блок). */

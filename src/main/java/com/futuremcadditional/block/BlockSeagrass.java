@@ -33,12 +33,14 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 /** Морська трава. Росте лише у воді, ножицями можна зібрати. Кістяне борошно -> висока морська трава. */
 public class BlockSeagrass extends Block implements IGrowable {
+
     private static final AxisAlignedBB AABB = new AxisAlignedBB(0.125D, 0.0D, 0.125D, 0.875D, 0.75D, 0.875D);
 
     public BlockSeagrass() {
         super(Material.WATER);
         this.setSoundType(SoundType.PLANT);
-        this.setLightOpacity(1);
+        this.setLightOpacity(1); // фактична непрозорість — як у води (getLightOpacity)
+        this.setTickRandomly(true); // перерахунок застарілого світла (randomTick)
         this.setDefaultState(this.blockState.getBaseState().withProperty(BlockLiquid.LEVEL, 0)
                 .withProperty(BlockWaterloggable.SURFACE, false));
     }
@@ -105,6 +107,29 @@ public class BlockSeagrass extends Block implements IGrowable {
     @Override
     public boolean canRenderInLayer(IBlockState state, BlockRenderLayer layer) {
         return com.futuremcadditional.client.WaterLayerModel.renderInLayer(layer); // див. WaterLayerModel
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public int getLightOpacity(IBlockState state) {
+        return WaterPlants.waterOpacity();
+    }
+
+    @Override
+    public int getLightOpacity(IBlockState state, IBlockAccess world, BlockPos pos) {
+        return WaterPlants.waterOpacity();
+    }
+
+    @Override
+    public void randomTick(World world, BlockPos pos, IBlockState state, Random rand) {
+        WaterPlants.relight(world, pos);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    @SuppressWarnings("deprecation")
+    public int getPackedLightmapCoords(IBlockState state, IBlockAccess world, BlockPos pos) {
+        return WaterPlants.waterLight(world, pos);
     }
 
     @Override

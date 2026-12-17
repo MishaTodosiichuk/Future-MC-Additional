@@ -43,7 +43,7 @@ public class BlockKelp extends Block implements IGrowable {
     public BlockKelp() {
         super(Material.WATER);
         this.setSoundType(SoundType.PLANT);
-        this.setLightOpacity(1);
+        this.setLightOpacity(1); // фактична непрозорість — як у води (getLightOpacity)
         this.setTickRandomly(true);
         this.setDefaultState(this.blockState.getBaseState().withProperty(BlockLiquid.LEVEL, 0)
                 .withProperty(BlockWaterloggable.SURFACE, false).withProperty(TIP, true));
@@ -118,6 +118,24 @@ public class BlockKelp extends Block implements IGrowable {
     @Override
     public boolean canRenderInLayer(IBlockState state, BlockRenderLayer layer) {
         return com.futuremcadditional.client.WaterLayerModel.renderInLayer(layer); // див. WaterLayerModel
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public int getLightOpacity(IBlockState state) {
+        return WaterPlants.waterOpacity();
+    }
+
+    @Override
+    public int getLightOpacity(IBlockState state, IBlockAccess world, BlockPos pos) {
+        return WaterPlants.waterOpacity();
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    @SuppressWarnings("deprecation")
+    public int getPackedLightmapCoords(IBlockState state, IBlockAccess world, BlockPos pos) {
+        return WaterPlants.waterLight(world, pos);
     }
 
     @Override
@@ -201,6 +219,7 @@ public class BlockKelp extends Block implements IGrowable {
 
     @Override
     public void updateTick(World world, BlockPos pos, IBlockState state, Random rand) {
+        WaterPlants.relight(world, pos);
         BlockPos above = pos.up();
         if (rand.nextFloat() < GROW_CHANCE && WaterPlants.isWaterSource(world.getBlockState(above))
                 && this.lengthBelow(world, pos) < MAX_LENGTH) {

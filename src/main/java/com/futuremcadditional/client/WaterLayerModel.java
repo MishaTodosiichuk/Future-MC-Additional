@@ -62,6 +62,15 @@ public class WaterLayerModel extends BakedModelWrapper<IBakedModel> {
         }
     }
 
+    /**
+     * Шар води — без м'якого світла (AO), як у справжньої води (BlockFluidRenderer освітлює її рівно).
+     * Інакше під навісом вода в траві/ламінарії виходила темнішою за сусідню. Рослина (CUTOUT) — з AO, як і раніше.
+     */
+    @Override
+    public boolean isAmbientOcclusion(IBlockState state) {
+        return MinecraftForgeClient.getRenderLayer() != BlockRenderLayer.TRANSLUCENT && super.isAmbientOcclusion(state);
+    }
+
     @Override
     public List<BakedQuad> getQuads(IBlockState state, EnumFacing side, long rand) {
         List<BakedQuad> all = this.originalModel.getQuads(state, side, rand);

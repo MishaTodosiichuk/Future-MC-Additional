@@ -150,8 +150,11 @@ public final class SignHelper {
     }
 
     /** Ванільні таблички й таблички Future MC: барвник, світляний мішок, віск (лише лицьовий бік). */
-    @SubscribeEvent
+    @SubscribeEvent(priority = net.minecraftforge.fml.common.eventhandler.EventPriority.LOW)
     public static void onRightClick(PlayerInteractEvent.RightClickBlock event) {
+        if (com.futuremcadditional.event.Protection.denied(event)) {
+            return;
+        }
         World world = event.getWorld();
         TileEntity te = world.getTileEntity(event.getPos());
         if (!(te instanceof TileEntitySign) || te instanceof TileEntityModSign || event.getItemStack().isEmpty()) {
