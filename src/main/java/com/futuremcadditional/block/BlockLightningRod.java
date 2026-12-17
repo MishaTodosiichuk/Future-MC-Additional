@@ -3,6 +3,7 @@ package com.futuremcadditional.block;
 import java.lang.reflect.Field;
 import java.util.Random;
 
+import com.futuremcadditional.FutureMCAdditional;
 import com.futuremcadditional.tileentity.TileEntityLightningRod;
 
 import net.minecraft.block.BlockDirectional;
@@ -23,6 +24,7 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -37,6 +39,7 @@ public class BlockLightningRod extends BlockDirectional {
     private static final AxisAlignedBB X = new AxisAlignedBB(0, A, A, 1, B, B);
     private static final AxisAlignedBB Z = new AxisAlignedBB(A, A, 0, B, B, 1);
     private static Field effectOnly;
+    private static boolean effectOnlyLooked;
 
     private final MapColor color;
 
@@ -185,16 +188,16 @@ public class BlockLightningRod extends BlockDirectional {
     }
 
     public static boolean isEffectOnly(EntityLightningBolt bolt) {
-        try {
-            if (effectOnly == null) {
-                for (Field f : EntityLightningBolt.class.getDeclaredFields()) {
-                    if (f.getType() == boolean.class) {
-                        f.setAccessible(true);
-                        effectOnly = f;
-                        break;
-                    }
-                }
+        if (!effectOnlyLooked) {
+            effectOnlyLooked = true; // шукаємо один раз, і вдало, і невдало
+            try {
+                // SRG-ім'я EntityLightningBolt.effectOnly; у dev Forge сам перекладає його в MCP-ім'я
+                effectOnly = ObfuscationReflectionHelper.findField(EntityLightningBolt.class, "field_184529_d");
+            } catch (RuntimeException e) {
+                FutureMCAdditional.log().warn("Не знайдено поле effectOnly блискавки: {}", e.toString());
             }
+        }
+        try {
             return effectOnly != null && effectOnly.getBoolean(bolt);
         } catch (ReflectiveOperationException | RuntimeException e) {
             return false;

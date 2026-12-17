@@ -202,6 +202,13 @@ public class BlockDecoratedPot extends Block {
                          int fortune) {
         String[] sides = SIDES.get();
         if (sides == null) {
+            // не гравець (вибух, поршень тощо): TE ще на місці, беремо грані з нього
+            TileEntity te = world.getTileEntity(pos);
+            if (te instanceof TileEntityDecoratedPot) {
+                sides = ((TileEntityDecoratedPot) te).getSherds();
+            }
+        }
+        if (sides == null) {
             sides = new String[] { TileEntityDecoratedPot.BRICK, TileEntityDecoratedPot.BRICK, TileEntityDecoratedPot.BRICK,
                     TileEntityDecoratedPot.BRICK };
         }

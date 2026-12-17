@@ -154,16 +154,28 @@ public class ModEvents {
     /** Блок сушеної ламінарії — паливо (200 секунд, як у ванілі). */
     @SubscribeEvent
     public static void onFuel(net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent event) {
-        for (net.minecraft.block.Block sapling : ModBlocks.TREE_SAPLINGS) {
-            if (event.getItemStack().getItem() == Item.getItemFromBlock(sapling)) {
-                event.setBurnTime(100);
-                return;
-            }
+        // подія приходить дуже часто (печі, лійки, перевірки палива іншими модами), тож предмети — з готового набору
+        if (event.getItemStack().isEmpty()) {
+            return;
         }
-        if (event.getItemStack().getItem() == Item.getItemFromBlock(ModBlocks.DRIED_KELP_BLOCK)) {
+        if (saplingItems == null) { // у одиночній грі можуть одночасно рахувати клієнт і сервер — набір публікуємо останнім
+            java.util.Set<Item> set = new java.util.HashSet<>();
+            for (net.minecraft.block.Block sapling : ModBlocks.TREE_SAPLINGS) {
+                set.add(Item.getItemFromBlock(sapling));
+            }
+            driedKelpItem = Item.getItemFromBlock(ModBlocks.DRIED_KELP_BLOCK);
+            saplingItems = set;
+        }
+        Item item = event.getItemStack().getItem();
+        if (saplingItems.contains(item)) {
+            event.setBurnTime(100);
+        } else if (item == driedKelpItem) {
             event.setBurnTime(4000);
         }
     }
+
+    private static volatile java.util.Set<Item> saplingItems;
+    private static Item driedKelpItem;
 
     /** Мотика по вкоріненій землі -> земля + висяче коріння (як у ванілі). */
     /** Мідь: стільник Future MC воскує, сокира знімає віск або один шар окиснення. */
@@ -361,18 +373,39 @@ public class ModEvents {
         if (state.getMaterial().isLiquid() || state.getMaterial().blocksMovement()) {
             return;
         }
-        // сусіди, з яких вода могла б сюди затекти: згори і з боків
-        if (com.futuremcadditional.block.WaterPlants.isWet(world.getBlockState(pos.up()))) {
-            com.futuremcadditional.block.WaterPlants.scheduleSpread(world, pos.up());
+        // Сусіди, з яких вода могла б сюди затекти: згори і з боків. Подія приходить на кожне оновлення сусіда
+        // (редстоун, ламання блоків), тому читаємо прямо з секцій чанка, без нових BlockPos і пошуку чанка в світі.
+        net.minecraft.world.chunk.Chunk chunk = world.getChunkFromBlockCoords(pos);
+        BlockPos.MutableBlockPos n = new BlockPos.MutableBlockPos();
+        if (wetAt(world, chunk, n.setPos(pos.getX(), pos.getY() + 1, pos.getZ()))) {
+            com.futuremcadditional.block.WaterPlants.scheduleSpread(world, n);
             return;
         }
         for (net.minecraft.util.EnumFacing f : net.minecraft.util.EnumFacing.Plane.HORIZONTAL) {
-            BlockPos n = pos.offset(f);
-            if (world.isBlockLoaded(n) && com.futuremcadditional.block.WaterPlants.isWet(world.getBlockState(n))) {
+            if (wetAt(world, chunk, n.setPos(pos.getX() + f.getFrontOffsetX(), pos.getY(), pos.getZ() + f.getFrontOffsetZ()))) {
                 com.futuremcadditional.block.WaterPlants.scheduleSpread(world, n);
                 return;
             }
         }
+    }
+
+    /** Чи в p наш «мокрий» блок. chunk — чанк події; сусідній чанк читаємо, лише якщо він завантажений. */
+    private static boolean wetAt(World world, net.minecraft.world.chunk.Chunk chunk, BlockPos p) {
+        if (p.getY() < 0 || p.getY() >= 256) {
+            return false;
+        }
+        net.minecraft.world.chunk.Chunk c = chunk;
+        if ((p.getX() >> 4) != c.x || (p.getZ() >> 4) != c.z) {
+            if (!world.isBlockLoaded(p)) {
+                return false;
+            }
+            c = world.getChunkFromBlockCoords(p);
+        }
+        net.minecraft.world.chunk.storage.ExtendedBlockStorage s = c.getBlockStorageArray()[p.getY() >> 4];
+        if (s == net.minecraft.world.chunk.Chunk.NULL_BLOCK_STORAGE || s.isEmpty()) {
+            return false; // порожня секція — там лише повітря
+        }
+        return com.futuremcadditional.block.WaterPlants.isWet(s.get(p.getX() & 15, p.getY() & 15, p.getZ() & 15));
     }
 
     @SubscribeEvent
@@ -406,8 +439,11 @@ public class ModEvents {
         BlockPos top = rod.up();
         if (!top.equals(at)) {
             event.setCanceled(true);
-            if (world.getBlockState(at).getBlock() == Blocks.FIRE) {
-                world.setBlockToAir(at); // вогонь, який блискавка встигла підпалити у старому місці
+            // конструктор EntityLightningBolt уже підпалив точку удару і до 4 випадкових блоків у кубі 3×3×3 навколо
+            for (BlockPos p : BlockPos.getAllInBoxMutable(at.add(-1, -1, -1), at.add(1, 1, 1))) {
+                if (world.isBlockLoaded(p) && world.getBlockState(p).getBlock() == Blocks.FIRE) {
+                    world.setBlockToAir(p);
+                }
             }
             world.addWeatherEffect(new net.minecraft.entity.effect.EntityLightningBolt(world, top.getX() + 0.5D, top.getY(), top.getZ() + 0.5D, false));
             return;
