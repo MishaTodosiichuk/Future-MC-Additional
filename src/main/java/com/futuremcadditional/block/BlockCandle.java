@@ -141,7 +141,7 @@ public class BlockCandle extends Block {
     }
 
     static void extinguish(World world, BlockPos pos, EntityPlayer player, double[][] wicks) {
-        world.playSound(player, pos, SoundEvents.BLOCK_FIRE_EXTINGUISH, SoundCategory.BLOCKS, 0.3F, 2.0F);
+        world.playSound(player, pos, com.futuremcadditional.registry.ModSounds.get("block.candle.extinguish"), SoundCategory.BLOCKS, 1.0F, 1.0F);
         for (double[] w : wicks) {
             world.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, pos.getX() + w[0], pos.getY() + w[1], pos.getZ() + w[2],
                     0.0D, 0.1D, 0.0D);
@@ -152,8 +152,13 @@ public class BlockCandle extends Block {
     static void flames(World world, BlockPos pos, Random rand, double[][] wicks) {
         for (double[] w : wicks) {
             double x = pos.getX() + w[0], y = pos.getY() + w[1], z = pos.getZ() + w[2];
-            if (rand.nextFloat() < 0.3F) {
+            float f = rand.nextFloat();
+            if (f < 0.3F) {
                 world.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, x, y, z, 0.0D, 0.0D, 0.0D);
+                if (f < 0.17F) { // потріскування, як у 26.4 (AbstractCandleBlock.addParticlesAndSound)
+                    world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, com.futuremcadditional.registry.ModSounds.get("block.candle.ambient"),
+                            SoundCategory.BLOCKS, 1.0F + rand.nextFloat(), rand.nextFloat() * 0.7F + 0.3F, false);
+                }
             }
             world.spawnParticle(EnumParticleTypes.FLAME, x, y, z, 0.0D, 0.0D, 0.0D);
         }

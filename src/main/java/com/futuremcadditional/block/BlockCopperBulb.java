@@ -64,8 +64,8 @@ public class BlockCopperBulb extends CopperBlock {
             IBlockState ns = state.withProperty(POWERED, powered);
             if (powered) {
                 ns = ns.cycleProperty(LIT);
-                world.playSound(null, pos, ns.getValue(LIT) ? SoundEvents.BLOCK_LEVER_CLICK : SoundEvents.BLOCK_STONE_BUTTON_CLICK_OFF,
-                        SoundCategory.BLOCKS, 0.4F, ns.getValue(LIT) ? 0.9F : 0.6F);
+                world.playSound(null, pos, com.futuremcadditional.registry.ModSounds.get(ns.getValue(LIT) ? "block.copper_bulb.turn_on" : "block.copper_bulb.turn_off"),
+                        SoundCategory.BLOCKS, 1.0F, 1.0F);
             }
             world.setBlockState(pos, ns, 3);
         }

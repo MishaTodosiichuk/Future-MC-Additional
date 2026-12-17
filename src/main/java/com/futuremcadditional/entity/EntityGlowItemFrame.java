@@ -80,6 +80,12 @@ public class EntityGlowItemFrame extends EntityItemFrame implements IEntityAddit
         }
     }
 
+    /** Звук встановлення грає сервер ще до появи рамки на клієнті, тож його задаємо тут (решту — client/SoundReplacer). */
+    @Override
+    public void playPlaceSound() {
+        this.playSound(com.futuremcadditional.registry.ModSounds.get("entity.glow_item_frame.place"), 1.0F, 1.0F);
+    }
+
     // FML створює сутність на клієнті конструктором (World) — напрям і блок передаємо окремо
     @Override
     public void writeSpawnData(ByteBuf buf) {

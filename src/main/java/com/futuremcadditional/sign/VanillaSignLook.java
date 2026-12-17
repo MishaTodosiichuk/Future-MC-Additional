@@ -9,6 +9,7 @@ import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntitySign;
+import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.capabilities.Capability;
@@ -94,11 +95,32 @@ public class VanillaSignLook implements SignLook, ICapabilitySerializable<NBTTag
         this.glowing = glowing;
         this.waxed = waxed;
         if (this.sign != null && this.sign.getWorld() != null && !this.sign.getWorld().isRemote) {
+            if (waxed) {
+                lock(this.sign);
+            }
             this.sign.markDirty();
             IBlockState st = this.sign.getWorld().getBlockState(this.sign.getPos());
             this.sign.getWorld().notifyBlockUpdate(this.sign.getPos(), st, st, 3);
         }
     }
+
+    /**
+     * Сервер: закрити табличку для редагування. Ванільний обробник CPacketUpdateSign приймає текст, лише якщо
+     * isEditable == true, тож навощену табличку не перепише навіть мод, що відкриває редактор повторно.
+     */
+    public static void lock(TileEntitySign sign) {
+        sign.setPlayer(null);
+        try {
+            ObfuscationReflectionHelper.setPrivateValue(TileEntitySign.class, sign, false, "field_145916_j"); // isEditable
+        } catch (RuntimeException e) {
+            if (!lockWarned) {
+                lockWarned = true;
+                FutureMCAdditional.log().warn("Не вдалося заблокувати редагування навощеної таблички: {}", e.toString());
+            }
+        }
+    }
+
+    private static boolean lockWarned;
 
     @Override
     public boolean hasCapability(Capability<?> capability, EnumFacing facing) {

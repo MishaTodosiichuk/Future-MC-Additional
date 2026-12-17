@@ -128,8 +128,9 @@ public class BlockLectern extends Block {
                         held.shrink(1);
                     }
                     lectern.setBook(one);
+                    com.futuremcadditional.advancement.MechanicTrigger.award(player, "lectern_book");
                     world.setBlockState(pos, state.withProperty(HAS_BOOK, true), 3);
-                    world.playSound(null, pos, SoundEvents.BLOCK_WOOD_PLACE, SoundCategory.BLOCKS, 1.0F, 1.0F);
+                    world.playSound(null, pos, com.futuremcadditional.registry.ModSounds.get("item.book.put"), SoundCategory.BLOCKS, 1.0F, 1.0F);
                 }
                 return true;
             }
@@ -159,6 +160,7 @@ public class BlockLectern extends Block {
             Long last = LAST_OPEN.get(player);
             if (last == null || now - last >= OPEN_COOLDOWN || now < last) {
                 LAST_OPEN.put(player, now);
+                READING.put(player, pos.toImmutable());
                 ((net.minecraft.entity.player.EntityPlayerMP) player).connection.sendPacket(lectern.getOpenPacket());
             }
         }
@@ -168,10 +170,82 @@ public class BlockLectern extends Block {
     private static final int OPEN_COOLDOWN = 10;
     /** Лише серверний потік; слабкі ключі — гравці, що вийшли, не тримаються в пам'яті. */
     private static final java.util.Map<EntityPlayer, Long> LAST_OPEN = new java.util.WeakHashMap<>();
+    /** Кафедра, книгу з якої сервер востаннє відкрив гравцеві: лише з неї він може гортати сторінки. */
+    private static final java.util.Map<EntityPlayer, BlockPos> READING = new java.util.WeakHashMap<>();
+
+    public static boolean isReading(EntityPlayer player, BlockPos pos) {
+        return pos.equals(READING.get(player));
+    }
+
+    // ---- редстоун (як LecternBlock у 26.4) ----
+
+    /** Сторінку перегорнули: імпульс 15 на 2 тіки (сильний — у блок під кафедрою), звук і оновлення компаратора. */
+    public static void signalPageChange(World world, BlockPos pos) {
+        TileEntity te = world.getTileEntity(pos);
+        if (!(te instanceof TileEntityLectern)) {
+            return;
+        }
+        IBlockState state = world.getBlockState(pos);
+        ((TileEntityLectern) te).powered = true;
+        updatePower(world, pos, state.getBlock());
+        world.scheduleUpdate(pos, state.getBlock(), 2);
+        world.updateComparatorOutputLevel(pos, state.getBlock());
+        world.playSound(null, pos, com.futuremcadditional.registry.ModSounds.get("item.book.page_turn"), SoundCategory.BLOCKS,
+                1.0F, 1.0F);
+    }
+
+    private static void updatePower(World world, BlockPos pos, Block block) {
+        world.notifyNeighborsOfStateChange(pos, block, false);
+        world.notifyNeighborsOfStateChange(pos.down(), block, false);
+    }
+
+    @Override
+    public void updateTick(World world, BlockPos pos, IBlockState state, java.util.Random rand) {
+        TileEntity te = world.getTileEntity(pos);
+        if (te instanceof TileEntityLectern && ((TileEntityLectern) te).powered) {
+            ((TileEntityLectern) te).powered = false;
+            updatePower(world, pos, this);
+        }
+    }
+
+    private static boolean powered(IBlockAccess world, BlockPos pos) {
+        TileEntity te = world.getTileEntity(pos);
+        return te instanceof TileEntityLectern && ((TileEntityLectern) te).powered;
+    }
+
+    @Override
+    public boolean canProvidePower(IBlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getWeakPower(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing side) {
+        return powered(world, pos) ? 15 : 0;
+    }
+
+    @Override
+    public int getStrongPower(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing side) {
+        return side == EnumFacing.UP && powered(world, pos) ? 15 : 0; // запитує блок під кафедрою
+    }
+
+    @Override
+    public boolean hasComparatorInputOverride(IBlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getComparatorInputOverride(IBlockState state, World world, BlockPos pos) {
+        TileEntity te = world.getTileEntity(pos);
+        return state.getValue(HAS_BOOK) && te instanceof TileEntityLectern ? ((TileEntityLectern) te).getRedstoneSignal() : 0;
+    }
 
     @Override
     public void breakBlock(World worldIn, BlockPos pos, IBlockState state) {
         TileEntity te = worldIn.getTileEntity(pos);
+        if (te instanceof TileEntityLectern && ((TileEntityLectern) te).powered) {
+            ((TileEntityLectern) te).powered = false;
+            worldIn.notifyNeighborsOfStateChange(pos.down(), this, false);
+        }
         if (te instanceof TileEntityLectern) {
             ItemStack book = ((TileEntityLectern) te).getBook();
             if (!book.isEmpty()) {

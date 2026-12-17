@@ -32,6 +32,13 @@ public class BlockFireflyBush extends BlockSimpleFlower implements IGrowable {
     @Override
     @SideOnly(Side.CLIENT)
     public void randomDisplayTick(IBlockState state, World world, BlockPos pos, Random rand) {
+        // дзижчання вночі під відкритим небом (FireflyBushBlock.animateTick у 26.4)
+        if (rand.nextInt(30) == 0 && world.provider.isSurfaceWorld() && world.calculateSkylightSubtracted(1.0F) >= 4
+                && world.getPrecipitationHeight(pos).getY() <= pos.getY()) {
+            world.playSound(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D,
+                    com.futuremcadditional.registry.ModSounds.get("block.firefly_bush.idle"),
+                    net.minecraft.util.SoundCategory.AMBIENT, 1.0F, 1.0F, false);
+        }
         BlockPos up = pos.up();
         int sky = world.getLightFor(net.minecraft.world.EnumSkyBlock.SKY, up) - world.calculateSkylightSubtracted(1.0F);
         if (Math.max(sky, world.getLightFor(net.minecraft.world.EnumSkyBlock.BLOCK, up)) > 13) {

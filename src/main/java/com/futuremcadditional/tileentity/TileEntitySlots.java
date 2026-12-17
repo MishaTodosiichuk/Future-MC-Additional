@@ -12,7 +12,12 @@ import net.minecraft.network.play.server.SPacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.world.World;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.items.CapabilityItemHandler;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.ItemHandlerHelper;
 
 /** Простий тайл-ентіті з кількома слотами, які синхронізуються з клієнтом (для рендеру). */
 public abstract class TileEntitySlots extends TileEntity {
@@ -113,6 +118,99 @@ public abstract class TileEntitySlots extends TileEntity {
         if (this.world != null) {
             this.world.markBlockRangeForRenderUpdate(this.pos, this.pos);
         }
+    }
+
+    // ---- лійки й труби (IItemHandler), як Container у 26.4 ----
+
+    /** Чи слот приймає такий предмет (лійки, труби). */
+    protected boolean accepts(ItemStack stack) {
+        return true;
+    }
+
+    /** Скільки предметів уміщує слот. */
+    protected int slotLimit() {
+        return 64;
+    }
+
+    /** Слот змінила лійка чи труба. */
+    protected void setStackByHandler(int slot, ItemStack stack) {
+        this.setStack(slot, stack);
+    }
+
+    private final IItemHandler handler = new IItemHandler() {
+        @Override
+        public int getSlots() {
+            return TileEntitySlots.this.items.size();
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            return TileEntitySlots.this.items.get(slot);
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            if (stack.isEmpty() || !TileEntitySlots.this.accepts(stack)) {
+                return stack;
+            }
+            ItemStack in = TileEntitySlots.this.items.get(slot);
+            if (!in.isEmpty() && !ItemHandlerHelper.canItemStacksStack(in, stack)) {
+                return stack;
+            }
+            int limit = Math.min(this.getSlotLimit(slot), stack.getMaxStackSize());
+            int room = limit - in.getCount();
+            if (room <= 0) {
+                return stack;
+            }
+            int moved = Math.min(room, stack.getCount());
+            if (!simulate) {
+                ItemStack next = stack.copy();
+                next.setCount(in.getCount() + moved);
+                TileEntitySlots.this.setStackByHandler(slot, next);
+            }
+            if (moved == stack.getCount()) {
+                return ItemStack.EMPTY;
+            }
+            ItemStack rest = stack.copy();
+            rest.shrink(moved);
+            return rest;
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            ItemStack in = TileEntitySlots.this.items.get(slot);
+            if (amount <= 0 || in.isEmpty()) {
+                return ItemStack.EMPTY;
+            }
+            int n = Math.min(amount, in.getCount());
+            ItemStack out = in.copy();
+            out.setCount(n);
+            if (!simulate) {
+                ItemStack left = in.copy();
+                left.shrink(n);
+                TileEntitySlots.this.setStackByHandler(slot, left.isEmpty() ? ItemStack.EMPTY : left);
+            }
+            return out;
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return TileEntitySlots.this.slotLimit();
+        }
+    };
+
+    @Override
+    public boolean hasCapability(Capability<?> capability, @Nullable EnumFacing facing) {
+        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY || super.hasCapability(capability, facing);
+    }
+
+    @Override
+    @Nullable
+    public <T> T getCapability(Capability<T> capability, @Nullable EnumFacing facing) {
+        if (capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) {
+            return CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.cast(this.handler);
+        }
+        return super.getCapability(capability, facing);
     }
 
     @Override

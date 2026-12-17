@@ -1,0 +1,23 @@
+{
+  "parent": "futuremc_additional:glow_sign",
+  "display": {
+    "icon": {
+      "item": "futuremc_additional:lectern"
+    },
+    "frame": "task",
+    "title": {
+      "translate": "advancements.futuremc_additional.lectern_book.title"
+    },
+    "description": {
+      "translate": "advancements.futuremc_additional.lectern_book.description"
+    }
+  },
+  "criteria": {
+    "lectern_book": {
+      "trigger": "futuremc_additional:mechanic",
+      "conditions": {
+        "mechanic": "lectern_book"
+      }
+    }
+  }
+}

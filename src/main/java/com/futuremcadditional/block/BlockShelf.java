@@ -97,8 +97,8 @@ public class BlockShelf extends BlockFacingWood {
     public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand,
                                     EnumFacing facing, float hitX, float hitY, float hitZ) {
         EnumFacing front = state.getValue(FACING);
-        if (facing != front) {
-            return false;
+        if (facing != front || !player.capabilities.allowEdit) {
+            return false; // у пригодницькому режимі предмети з полиць не беруть і не кладуть
         }
         TileEntity te = world.getTileEntity(pos);
         if (!(te instanceof TileEntityShelf)) {
@@ -115,8 +115,8 @@ public class BlockShelf extends BlockFacingWood {
         if (!world.isRemote) {
             shelf.setStack(slot, held.copy());
             player.setHeldItem(hand, inSlot);
-            world.playSound(null, pos, held.isEmpty() ? SoundEvents.ENTITY_ITEMFRAME_REMOVE_ITEM
-                    : SoundEvents.ENTITY_ITEMFRAME_ADD_ITEM, SoundCategory.BLOCKS, 1.0F, 1.0F);
+            world.playSound(null, pos, com.futuremcadditional.registry.ModSounds.get(held.isEmpty() ? "block.shelf.take_item"
+                    : inSlot.isEmpty() ? "block.shelf.place_item" : "block.shelf.single_swap"), SoundCategory.BLOCKS, 1.0F, 1.0F);
         }
         return true;
     }

@@ -1,0 +1,23 @@
+{
+  "parent": "futuremc_additional:bonemeal_cactus",
+  "display": {
+    "icon": {
+      "item": "futuremc_additional:seagrass"
+    },
+    "frame": "task",
+    "title": {
+      "translate": "advancements.futuremc_additional.bonemeal_seagrass.title"
+    },
+    "description": {
+      "translate": "advancements.futuremc_additional.bonemeal_seagrass.description"
+    }
+  },
+  "criteria": {
+    "bonemeal_seagrass": {
+      "trigger": "futuremc_additional:mechanic",
+      "conditions": {
+        "mechanic": "bonemeal_seagrass"
+      }
+    }
+  }
+}

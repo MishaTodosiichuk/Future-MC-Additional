@@ -1,0 +1,23 @@
+{
+  "parent": "futuremc_additional:bonemeal_cactus",
+  "display": {
+    "icon": {
+      "item": "futuremc_additional:mangrove_propagule"
+    },
+    "frame": "task",
+    "title": {
+      "translate": "advancements.futuremc_additional.bonemeal_mangrove.title"
+    },
+    "description": {
+      "translate": "advancements.futuremc_additional.bonemeal_mangrove.description"
+    }
+  },
+  "criteria": {
+    "bonemeal_mangrove": {
+      "trigger": "futuremc_additional:mechanic",
+      "conditions": {
+        "mechanic": "bonemeal_mangrove"
+      }
+    }
+  }
+}

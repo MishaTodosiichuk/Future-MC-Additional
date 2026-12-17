@@ -29,7 +29,7 @@ public class BlockEyeblossom extends BlockSimpleFlower {
         boolean night = world.calculateSkylightSubtracted(1.0F) >= 4; // як World.isDaytime(), але без запізнення на тік
         if (night != this.open) {
             world.setBlockState(pos, (this.open ? ModBlocks.CLOSED_EYEBLOSSOM : ModBlocks.OPEN_EYEBLOSSOM).getDefaultState(), 3);
-            world.playSound(null, pos, SoundEvents.BLOCK_GRASS_PLACE, SoundCategory.BLOCKS, 0.5F, this.open ? 0.8F : 1.2F);
+            world.playSound(null, pos, com.futuremcadditional.registry.ModSounds.get(this.open ? "block.eyeblossom.close" : "block.eyeblossom.open"), SoundCategory.BLOCKS, 1.0F, 1.0F);
         }
     }
 }

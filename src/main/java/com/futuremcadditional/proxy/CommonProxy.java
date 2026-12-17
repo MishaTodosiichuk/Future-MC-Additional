@@ -1,6 +1,5 @@
 package com.futuremcadditional.proxy;
 
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
 public class CommonProxy {
@@ -13,8 +12,8 @@ public class CommonProxy {
     public void postInit() {
     }
 
-    /** Відкрити книгу з кафедри (лише клієнт; на сервері нічого не робить). player == null — локальний гравець. */
-    public void openBook(EntityPlayer player, ItemStack book) {
+    /** Відкрити книгу з кафедри на сторінці page (лише клієнт; на сервері нічого не робить). */
+    public void openLectern(net.minecraft.util.math.BlockPos pos, ItemStack book, int page) {
     }
 
     /** Частинки сяйва навколо блока (вощення міді тощо); на сервері нічого. color — ParticleGlow.WAX_ON/WAX_OFF/SCRAPE. */

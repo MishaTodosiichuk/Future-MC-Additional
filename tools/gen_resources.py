@@ -1111,8 +1111,330 @@ def main():
     gen_snow_glow()
     gen_recipes()
     gen_lang()
+    gen_sounds()  # бере список блоків з en_us.lang, а субтитри дописує в мовні файли
+    append_subtitles()
     print('Готово: %d моделей, %d рецептів' % (
         sum(len(f) for _, _, f in os.walk(os.path.join(OUT, 'models'))), len(RECIPES)))
+
+
+# --------------------------------------------------------------------------------------------
+# звуки 26.4
+# --------------------------------------------------------------------------------------------
+ASSETS = os.path.normpath(os.path.expanduser('~/Library/Application Support/minecraft/assets'))
+SOUND_SET_DIR = os.path.join(os.path.dirname(os.path.dirname(MC)), 'data', 'minecraft', 'block_sound_set')
+# набори 26.4, що вже є в 1.12 як SoundType: для них беремо ванільні (ті самі звуки, без копіювання файлів)
+VANILLA_SETS = {'stone': 'STONE', 'wood': 'WOOD', 'grass': 'PLANT', 'glass': 'GLASS', 'snow': 'SNOW', 'wool': 'CLOTH',
+                'slime_block': 'SLIME', 'metal': 'METAL', 'sand': 'SAND', 'gravel': 'GROUND', 'ladder': 'LADDER',
+                'anvil': 'ANVIL'}
+# звуки взаємодій, які мод програє сам (ModSounds.get)
+EXTRA_SOUNDS = """
+block.amethyst_block.chime
+block.copper_bulb.turn_on block.copper_bulb.turn_off
+block.copper_door.open block.copper_door.close block.copper_trapdoor.open block.copper_trapdoor.close
+block.bamboo_wood_door.open block.bamboo_wood_door.close block.bamboo_wood_trapdoor.open block.bamboo_wood_trapdoor.close
+block.bamboo_wood_fence_gate.open block.bamboo_wood_fence_gate.close
+block.bamboo_wood_button.click_on block.bamboo_wood_button.click_off
+block.bamboo_wood_pressure_plate.click_on block.bamboo_wood_pressure_plate.click_off
+block.cherry_wood_door.open block.cherry_wood_door.close block.cherry_wood_trapdoor.open block.cherry_wood_trapdoor.close
+block.cherry_wood_fence_gate.open block.cherry_wood_fence_gate.close
+block.cherry_wood_button.click_on block.cherry_wood_button.click_off
+block.cherry_wood_pressure_plate.click_on block.cherry_wood_pressure_plate.click_off
+block.big_dripleaf.tilt_down block.big_dripleaf.tilt_up block.cave_vines.pick_berries
+block.candle.extinguish block.candle.ambient
+block.decorated_pot.insert block.decorated_pot.insert_fail block.decorated_pot.shatter
+block.chiseled_bookshelf.insert block.chiseled_bookshelf.insert.enchanted
+block.chiseled_bookshelf.pickup block.chiseled_bookshelf.pickup.enchanted
+block.shelf.place_item block.shelf.take_item block.shelf.single_swap
+block.pointed_dripstone.drip_water block.pointed_dripstone.drip_lava
+item.book.page_turn item.book.put item.spyglass.use item.spyglass.stop_using
+item.glow_ink_sac.use item.ink_sac.use item.dye.use
+item.honeycomb.wax_on item.axe.wax_off item.axe.scrape item.axe.strip
+block.sign.waxed_interact_fail block.hanging_sign.waxed_interact_fail
+entity.glow_item_frame.add_item entity.glow_item_frame.remove_item entity.glow_item_frame.rotate_item
+entity.glow_item_frame.break entity.glow_item_frame.place
+block.firefly_bush.idle block.eyeblossom.open block.eyeblossom.close block.cake.add_candle
+""".split()
+
+# набори звуків 26.4 для блоків, яких не покривають правила sound_set(): узято з байткоду net.minecraft.world.level.block.Blocks
+# (javap -c: BlockSoundSets.X у властивостях блока, або набір базового блока для сходів/плит/стін)
+SOUND_SETS_26 = {
+    'amethyst_block': 'amethyst_block', 'budding_amethyst': 'amethyst_block',
+    'small_amethyst_bud': 'small_amethyst_bud', 'medium_amethyst_bud': 'medium_amethyst_bud',
+    'large_amethyst_bud': 'large_amethyst_bud', 'amethyst_cluster': 'amethyst_cluster', 'tinted_glass': 'glass',
+    'ochre_froglight': 'froglight', 'verdant_froglight': 'froglight', 'pearlescent_froglight': 'froglight',
+    'snow_bricks': 'snow', 'snow_brick_stairs': 'snow', 'snow_brick_slab': 'snow', 'snow_brick_wall': 'snow',
+    'lectern': 'wood', 'deepslate': 'deepslate', 'cobbled_deepslate': 'deepslate',
+    'polished_deepslate': 'polished_deepslate', 'deepslate_bricks': 'deepslate_bricks',
+    'cracked_deepslate_bricks': 'deepslate_bricks', 'deepslate_tiles': 'deepslate_tiles',
+    'cracked_deepslate_tiles': 'deepslate_tiles', 'chiseled_deepslate': 'deepslate_bricks', 'tuff': 'tuff',
+    'polished_tuff': 'polished_tuff', 'tuff_bricks': 'tuff_bricks', 'chiseled_tuff': 'tuff',
+    'chiseled_tuff_bricks': 'tuff_bricks', 'cobbled_deepslate_stairs': 'deepslate',
+    'cobbled_deepslate_slab': 'deepslate', 'cobbled_deepslate_wall': 'deepslate',
+    'polished_deepslate_stairs': 'polished_deepslate', 'polished_deepslate_slab': 'polished_deepslate',
+    'polished_deepslate_wall': 'polished_deepslate', 'deepslate_bricks_stairs': 'deepslate_bricks',
+    'deepslate_bricks_slab': 'deepslate_bricks', 'deepslate_bricks_wall': 'deepslate_bricks',
+    'deepslate_tiles_stairs': 'deepslate_tiles', 'deepslate_tiles_slab': 'deepslate_tiles',
+    'deepslate_tiles_wall': 'deepslate_tiles', 'tuff_stairs': 'tuff', 'tuff_slab': 'tuff', 'tuff_wall': 'tuff',
+    'polished_tuff_stairs': 'polished_tuff', 'polished_tuff_slab': 'polished_tuff',
+    'polished_tuff_wall': 'polished_tuff', 'tuff_bricks_stairs': 'tuff_bricks', 'tuff_bricks_slab': 'tuff_bricks',
+    'tuff_bricks_wall': 'tuff_bricks', 'sea_pickle': 'slime_block', 'seagrass': 'wet_grass',
+    'tall_seagrass': 'wet_grass', 'moss_block': 'moss', 'moss_carpet': 'moss_carpet', 'pale_moss_block': 'moss',
+    'pale_moss_carpet': 'moss_carpet', 'chiseled_bookshelf': 'chiseled_bookshelf', 'azalea': 'azalea',
+    'flowering_azalea': 'flowering_azalea', 'azalea_leaves': 'azalea_leaves',
+    'flowering_azalea_leaves': 'azalea_leaves', 'tube_coral_block': 'coral_block', 'tube_coral': 'wet_grass',
+    'tube_coral_fan': 'wet_grass', 'tube_coral_wall_fan': 'wet_grass', 'brain_coral_block': 'coral_block',
+    'brain_coral': 'wet_grass', 'brain_coral_fan': 'wet_grass', 'brain_coral_wall_fan': 'wet_grass',
+    'bubble_coral_block': 'coral_block', 'bubble_coral': 'wet_grass', 'bubble_coral_fan': 'wet_grass',
+    'bubble_coral_wall_fan': 'wet_grass', 'fire_coral_block': 'coral_block', 'fire_coral': 'wet_grass',
+    'fire_coral_fan': 'wet_grass', 'fire_coral_wall_fan': 'wet_grass', 'horn_coral_block': 'coral_block',
+    'horn_coral': 'wet_grass', 'horn_coral_fan': 'wet_grass', 'horn_coral_wall_fan': 'wet_grass',
+    'candle_cake': 'wool', 'dripstone_block': 'dripstone_block', 'mud': 'mud', 'packed_mud': 'packed_mud',
+    'mud_bricks': 'mud_bricks', 'mud_brick_stairs': 'mud_bricks', 'mud_brick_slab': 'mud_bricks',
+    'mud_brick_wall': 'mud_bricks', 'resin_clump': 'resin', 'resin_block': 'resin', 'resin_bricks': 'resin_bricks',
+    'resin_brick_stairs': 'resin_bricks', 'resin_brick_slab': 'resin_bricks', 'resin_brick_wall': 'resin_bricks',
+    'chiseled_resin_bricks': 'resin_bricks', 'short_dry_grass': 'grass', 'tall_dry_grass': 'grass', 'bush': 'grass',
+    'wildflowers': 'pink_petals', 'pink_petals': 'pink_petals', 'leaf_litter': 'leaf_litter',
+    'pale_hanging_moss': 'moss_carpet', 'hanging_roots': 'hanging_roots', 'big_dripleaf': 'big_dripleaf',
+    'big_dripleaf_waterlogged': 'big_dripleaf', 'big_dripleaf_stem': 'big_dripleaf',
+    'small_dripleaf': 'small_dripleaf', 'shelf_mushroom': 'shelf_mushroom', 'glow_lichen': 'glow_lichen',
+    'torchflower': 'grass', 'torchflower_crop': 'crop', 'cactus_flower': 'cactus_flower',
+    'firefly_bush': 'sweet_berry_bush', 'cave_vines': 'cave_vines', 'spore_blossom': 'spore_blossom',
+    'rooted_dirt': 'rooted_dirt', 'open_eyeblossom': 'grass', 'closed_eyeblossom': 'grass', 'kelp': 'wet_grass',
+    'dried_kelp_block': 'grass', 'pitcher_plant': 'crop', 'pitcher_crop': 'crop',
+    'pointed_dripstone': 'pointed_dripstone', 'cherry_leaves': 'cherry_leaves', 'pale_oak_leaves': 'grass',
+    'yellow_poplar_leaves': 'poplar_leaves', 'orange_poplar_leaves': 'poplar_leaves',
+    'red_poplar_leaves': 'poplar_leaves', 'poplar_sapling': 'grass', 'mangrove_leaves': 'grass',
+    'cherry_sapling': 'cherry_sapling', 'pale_oak_sapling': 'grass', 'mangrove_propagule': 'grass',
+    'mangrove_roots': 'mangrove_roots', 'muddy_mangrove_roots': 'muddy_mangrove_roots',
+}
+
+
+SOUND_WOODS = sorted(WOODS, key=len, reverse=True)
+
+
+def sound_set(name):
+    """Набір звуків 26.4 (data/minecraft/block_sound_set) для блока мода."""
+    n = name
+    if n.startswith('waxed_'):
+        n = n[6:]
+    for st in ('exposed_', 'weathered_', 'oxidized_'):
+        if n.startswith(st):
+            n = n[len(st):]
+    if n in SOUND_SETS_26:
+        return SOUND_SETS_26[n]
+    copper = {'copper_grate': 'copper_grate', 'copper_bulb': 'copper_bulb', 'copper_chain': 'chain',
+              'copper_lantern': 'lantern', 'copper_torch': 'wood'}
+    if n in copper:
+        return copper[n]
+    if 'copper' in n or n == 'lightning_rod':
+        return 'copper'
+    if n.endswith('hanging_sign'):  # у 26.4 — з WoodType.hangingSignSoundType()
+        return {'cherry': 'cherry_wood_hanging_sign', 'bamboo': 'bamboo_wood_hanging_sign'}.get(n.split('_')[0], 'hanging_sign')
+    if n.endswith('_shelf'):
+        return 'shelf'
+    for w in SOUND_WOODS:  # таблички, кнопки, двері тощо: звук породи (BlockSetType / WoodType)
+        if n.startswith(w + '_') or n.startswith('stripped_' + w + '_'):
+            return {'cherry': 'cherry_wood', 'bamboo': 'bamboo_wood'}.get(w, 'wood')
+    if n.endswith('_candle_cake'):
+        return 'wool'
+    if n.endswith('candle'):
+        return 'candle'
+    if n.startswith('dead_') and 'coral' in n:
+        return 'stone'
+    if n.startswith('polished_calcite') or n.startswith('calcite'):
+        return 'calcite'
+    return 'stone'
+
+
+def _asset(key):
+    h = ASSET_INDEX[key]['hash']
+    return os.path.join(ASSETS, 'objects', h[:2], h)
+
+
+ASSET_INDEX = {}
+SUBTITLES_EN = {}
+SUBTITLES_UK = {}
+
+
+def gen_sounds():
+    global ASSET_INDEX
+    shutil.rmtree(os.path.join(OUT, 'sounds'), ignore_errors=True)
+    ASSET_INDEX = json.load(open(os.path.join(ASSETS, 'indexes', '36.json')))['objects']
+    snd26 = json.load(open(_asset('minecraft/sounds.json')))
+    idx112 = json.load(open(os.path.join(ASSETS, 'indexes', '1.12.json')))['objects']
+    h = idx112['minecraft/sounds.json']['hash']
+    snd112 = json.load(open(os.path.join(ASSETS, 'objects', h[:2], h)))
+    blocks = [line.split('=')[0].split('.')[2] for line in EN_BLOCK_KEYS()]
+
+    sets, block_sets, events = {}, {}, set()
+    for b in blocks:
+        st = sound_set(b)
+        block_sets[b] = st
+        if st in sets:
+            continue
+        if st in VANILLA_SETS:
+            sets[st] = {'vanilla': VANILLA_SETS[st]}
+            continue
+        j = json.load(open(os.path.join(SOUND_SET_DIR, st + '.json')))
+        entry = {'volume': j.get('volume', 1.0), 'pitch': j.get('pitch', 1.0)}
+        for k in ('break', 'step', 'place', 'hit', 'fall'):
+            if k + '_sound' not in j:
+                entry[k] = 'empty'  # у 26.4 цього звуку в набору немає (тиша)
+                continue
+            e = j[k + '_sound'].split(':')[1]
+            entry[k] = e
+            events.add(e)
+        sets[st] = entry
+    events.update(EXTRA_SOUNDS)
+
+    out, copied = {}, set()
+
+    def sounds_of(e):
+        res = []
+        for x in snd26[e]['sounds']:
+            if isinstance(x, dict) and x.get('type') == 'event':
+                res += sounds_of(x['name'].split(':')[-1])
+                continue
+            x = {'name': x} if isinstance(x, str) else dict(x)
+            path = x['name'].split(':')[-1]
+            dst = os.path.join(OUT, 'sounds', path + '.ogg')
+            if path not in copied:
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copyfile(_asset('minecraft/sounds/' + path + '.ogg'), dst)
+                copied.add(path)
+            y = {'name': NS + ':' + path}
+            for k in ('volume', 'pitch', 'weight', 'stream'):  # інших полів 1.12 не знає
+                if k in x:
+                    y[k] = x[k]
+            res.append(y)
+        return res
+
+    own = []
+    for e in sorted(events):
+        if e in snd112:
+            continue  # така подія вже є в 1.12 — граємо ванільну
+        own.append(e)
+        entry = {'sounds': sounds_of(e)}
+        if 'subtitle' in snd26[e]:
+            entry['subtitle'] = snd26[e]['subtitle']
+        out[e] = entry
+    # тиша. Гучність 0 sounds.json 1.12 не приймає («Invalid volume» — і не читається весь файл), а подія без
+    # звуків пише попередження на кожен крок, тож — нечутно тихий звук
+    any_file = sorted(copied)[0]
+    out['empty'] = {'sounds': [{'name': NS + ':' + any_file, 'volume': 0.0001}]}
+    own.append('empty')
+    with open(os.path.join(OUT, 'sounds.json'), 'w') as f:
+        json.dump(out, f, indent=1, sort_keys=True)
+    # для Java (ModSounds): власні події, набори й блоки
+    with open(os.path.join(OUT, 'sound_sets.json'), 'w') as f:
+        json.dump({'events': own, 'sets': sets, 'blocks': block_sets}, f, indent=1, sort_keys=True)
+
+    # субтитри: переклади 26.4 для ключів, яких немає в 1.12
+    lang112 = {}
+    h = idx112['minecraft/lang/en_us.lang']['hash'] if 'minecraft/lang/en_us.lang' in idx112 else None
+    if h:
+        for line in open(os.path.join(ASSETS, 'objects', h[:2], h), encoding='utf-8'):
+            if '=' in line:
+                lang112[line.split('=', 1)[0]] = 1
+    else:
+        jar = os.path.expanduser('~/Library/Application Support/minecraft/versions/1.12.2/1.12.2.jar')
+        import zipfile
+        for line in zipfile.ZipFile(jar).read('assets/minecraft/lang/en_us.lang').decode('utf-8').splitlines():
+            if '=' in line:
+                lang112[line.split('=', 1)[0]] = 1
+    en26 = json.load(open(os.path.join(MC, 'lang', 'en_us.json'), encoding='utf-8'))
+    uk26 = json.load(open(_asset('minecraft/lang/uk_ua.json'), encoding='utf-8'))
+    for e in out.values():
+        k = e.get('subtitle')
+        if k and k not in lang112:
+            SUBTITLES_EN[k] = en26.get(k, k)
+            SUBTITLES_UK[k] = uk26.get(k, SUBTITLES_EN[k])
+    print('Звуки: %d подій, %d файлів, %d наборів' % (len(out), len(copied), len(sets)))
+
+
+def append_subtitles():
+    for lang, d in (('en_us', SUBTITLES_EN), ('uk_ua', SUBTITLES_UK)):
+        with open(os.path.join(OUT, 'lang', lang + '.lang'), 'a', encoding='utf-8') as f:
+            for k in sorted(d):
+                f.write('%s=%s\n' % (k, d[k]))
+
+
+def EN_BLOCK_KEYS():
+    """Ключі назв блоків (tile.<ns>.<шлях>.name) з уже згенерованого en_us.lang."""
+    return [l for l in open(os.path.join(OUT, 'lang', 'en_us.lang'), encoding='utf-8')
+            if l.startswith('tile.' + NS + '.')]
+
+# --------------------------------------------------------------------------------------------
+# досягнення: вкладка мода. Механіки — критерій futuremc_additional:mechanic (advancement/MechanicTrigger)
+# --------------------------------------------------------------------------------------------
+# id: (батько, іконка, рамка, критерій, англ. назва, англ. опис, укр. назва, укр. опис)
+ADVANCEMENTS = {
+    'amethyst': ('root', 'amethyst_shard', 'task', ('item', NS + ':amethyst_shard'),
+                 'Shiny!', 'Find an amethyst shard in a geode', 'Блищить!', 'Знайди уламок аметисту в жеоді'),
+    'use_spyglass': ('amethyst', 'spyglass', 'task', ('mechanic', 'use_spyglass'),
+                     'Is It a Bird?', 'Look through a spyglass', 'Це птах?', 'Подивися в підзорну трубу'),
+    'wax_copper': ('root', 'waxed_cut_copper', 'task', ('mechanic', 'wax_copper'),
+                   'Wax On', 'Apply honeycomb or beeswax to a copper block', 'Віск на', 'Навощи мідний блок сотами чи бджолиним воском'),
+    'wax_off': ('wax_copper', 'cut_copper', 'task', ('mechanic', 'wax_off'),
+                'Wax Off', 'Scrape the wax off a copper block with an axe', 'Віск геть', 'Зніми віск із мідного блока сокирою'),
+    'scrape_copper': ('wax_copper', 'oxidized_cut_copper', 'task', ('mechanic', 'scrape_copper'),
+                      'Like New', 'Scrape a stage of oxidation off copper with an axe', 'Як нова', 'Зніми сокирою стадію окиснення з міді'),
+    'lightning_rod': ('wax_copper', 'lightning_rod', 'goal', ('mechanic', 'lightning_rod'),
+                      'Lightning Catcher', 'Watch lightning strike a lightning rod', 'Ловець блискавок', 'Побач, як блискавка влучає в громовідвід'),
+    'glow_sign': ('root', 'glow_ink_sac', 'task', ('mechanic', 'glow_sign'),
+                  'Glow and Behold!', 'Make the text of a sign glow', 'Світись і сяй!', 'Зроби так, щоб текст на табличці світився'),
+    'wax_sign': ('glow_sign', 'oak_sign', 'task', ('mechanic', 'wax_sign'),
+                 'Sealed in Wax', 'Wax a sign so nobody can change it', 'Під воском', 'Навощи табличку, щоб ніхто її не змінив'),
+    'lectern_book': ('glow_sign', 'lectern', 'task', ('mechanic', 'lectern_book'),
+                     'Story Time', 'Place a written book on a lectern', 'Час читати', 'Поклади написану книгу на кафедру'),
+    'sherd_pot': ('root', 'decorated_pot', 'goal', ('mechanic', 'sherd_pot'),
+                  'Careful Restoration', 'Craft a decorated pot out of four pottery sherds', 'Дбайлива реставрація',
+                  'Скрафти оздоблений горщик із чотирьох гончарних черепків'),
+    'bonemeal_cactus': ('root', 'cactus_flower', 'task', ('mechanic', 'bonemeal_cactus'),
+                        'Desert Bloom', 'Grow a cactus flower with bone meal', 'Пустельний цвіт', 'Вирости квітку кактуса кістковим борошном'),
+    'bonemeal_mangrove': ('bonemeal_cactus', 'mangrove_propagule', 'task', ('mechanic', 'bonemeal_mangrove'),
+                          'Hanging Garden', 'Grow a propagule under mangrove leaves with bone meal', 'Висячий сад',
+                          'Вирости пропагул під мангровим листям кістковим борошном'),
+    'bonemeal_seagrass': ('bonemeal_cactus', 'seagrass', 'task', ('mechanic', 'bonemeal_seagrass'),
+                          'Underwater Gardener', 'Grow seagrass with bone meal', 'Підводний садівник', 'Вирости морську траву кістковим борошном'),
+    'make_mud': ('root', 'mud', 'task', ('mechanic', 'make_mud'),
+                 'Mud Pie', 'Turn dirt into mud with a water bottle', 'Брудна справа', 'Перетвори землю на багно пляшкою води'),
+    'candle_cake': ('make_mud', 'candle', 'task', ('mechanic', 'candle_cake'),
+                    'Happy Birthday!', 'Put a candle on a cake', 'З днем народження!', 'Постав свічку на торт'),
+}
+ADV_EN = {}
+ADV_UK = {}
+
+
+def gen_advancements():
+    d = os.path.join(OUT, 'advancements')
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    key = 'advancements.' + NS + '.'
+    ADV_EN[key + 'root.title'] = 'Future MC Additional'
+    ADV_EN[key + 'root.description'] = 'Blocks and mechanics from newer Minecraft'
+    ADV_UK[key + 'root.title'] = 'Future MC Additional'
+    ADV_UK[key + 'root.description'] = 'Блоки й механіки з новіших версій Minecraft'
+    root = {
+        'display': {'icon': {'item': NS + ':amethyst_cluster'},
+                    'title': {'translate': key + 'root.title'}, 'description': {'translate': key + 'root.description'},
+                    'background': NS + ':textures/blocks/calcite.png', 'show_toast': False, 'announce_to_chat': False},
+        'criteria': {'tick': {'trigger': 'minecraft:tick'}},
+    }
+    write('advancements/root.json', root)
+    for aid, (parent, icon, frame, (kind, val), en_t, en_d, uk_t, uk_d) in ADVANCEMENTS.items():
+        if kind == 'item':
+            crit = {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'item': val}]}}
+        else:
+            crit = {'trigger': NS + ':mechanic', 'conditions': {'mechanic': val}}
+        write('advancements/%s.json' % aid, {
+            'parent': NS + ':' + parent,
+            'display': {'icon': {'item': NS + ':' + icon}, 'frame': frame,
+                        'title': {'translate': key + aid + '.title'}, 'description': {'translate': key + aid + '.description'}},
+            'criteria': {aid: crit},
+        })
+        ADV_EN[key + aid + '.title'], ADV_EN[key + aid + '.description'] = en_t, en_d
+        ADV_UK[key + aid + '.title'], ADV_UK[key + aid + '.description'] = uk_t, uk_d
 
 
 V112 = os.environ.get('V112_ASSETS')
@@ -1249,8 +1571,8 @@ def gen_snow_glow():
     shaped('snow_brick_wall', ['XXX', 'XXX'], {'X': S + 'snow_bricks'}, S + 'snow_brick_wall', 6)
     for key, en, uk in (('snow_bricks', 'Snow Bricks', 'Снігова цегла'),
                         ('snow_brick_stairs', 'Snow Brick Stairs', 'Сходи зі снігової цегли'),
-                        ('snow_brick_slab', 'Snow Brick Slab', 'Напівблок зі снігової цегли'),
-                        ('snow_brick_wall', 'Snow Brick Wall', 'Мур зі снігової цегли')):
+                        ('snow_brick_slab', 'Snow Brick Slab', 'Плита зі снігової цегли'),
+                        ('snow_brick_wall', 'Snow Brick Wall', 'Стіна зі снігової цегли')):
         name(key, en, uk)
     item_generated('glow_ink_sac', tex('minecraft:item/glow_ink_sac'))
     item_generated('glow_item_frame', tex('minecraft:item/glow_item_frame'))
@@ -1503,7 +1825,7 @@ def add_slab_data(obj):
 # --------------------------------------------------------------------------------------------
 WOOD_NAMES = {
     'oak': ('Oak', 'Дубова', 'Дубовий', 'Дубова'),
-    'spruce': ('Spruce', 'Ялинова', 'Ялиновий', 'Ялинова'),
+    'spruce': ('Spruce', 'Смерекова', 'Смерековий', 'Смерекова'),
     'birch': ('Birch', 'Березова', 'Березовий', 'Березова'),
     'jungle': ('Jungle', 'Тропічна', 'Тропічний', 'Тропічна'),
     'acacia': ('Acacia', 'Акацієва', 'Акацієвий', 'Акацієва'),
@@ -1513,6 +1835,123 @@ WOOD_NAMES = {
     'mangrove': ('Mangrove', 'Мангрова', 'Мангровий', 'Мангрова'),
     'pale_oak': ('Pale Oak', 'Блідо-дубова', 'Блідо-дубовий', 'Блідо-дубова'),
     'poplar': ('Poplar', 'Тополева', 'Тополевий', 'Тополева'),
+}
+
+
+# HEI/JEI: сторінки «Інформація» (compat/HeiPlugin) — механіки, яких не видно з рецептів (англ., укр.)
+HEI_LANG = {
+    'cactus_flower': (
+        'Use bone meal on a cactus: a cactus flower grows on top of the column.',
+        'Кісткове борошно на кактус: на верхівці стовпа виростає квітка кактуса.'),
+    'mangrove_propagule': (
+        'Use bone meal on mangrove leaves with air below: a hanging propagule grows under them.',
+        'Кісткове борошно на мангрове листя з повітрям знизу: під ним виростає висячий пропагул.'),
+    'seagrass': (
+        'Use bone meal on a solid block under water: seagrass grows around it, and some of it becomes tall.',
+        'Кісткове борошно на твердий блок під водою: навколо виростає морська трава, частина — висока.'),
+    'mud': (
+        'Use a water bottle on dirt or coarse dirt to turn it into mud. The bottle becomes empty.',
+        'Пляшка води на землю чи грубу землю перетворює її на багно. Пляшка спорожніє.'),
+    'rooted_dirt': (
+        'Use a hoe on rooted dirt: it becomes dirt and drops hanging roots.',
+        'Мотика по вкоріненій землі: вона стає землею, а з неї випадає висяче коріння.'),
+    'stripping': (
+        'Right-click with an axe to strip the bark.',
+        'ПКМ сокирою знімає кору.'),
+    'sign': (
+        'Empty hand: edit the side you are facing. Dye: color the text. Glow ink sac: glowing text. Ink sac: removes the glow first. '
+        'Honeycomb or beeswax: wax the sign, after which it cannot be edited or dyed. Dye, glow and wax also work on the front of vanilla and Future MC signs.',
+        'Порожня рука: редагувати бік, на який дивишся. Барвник: колір тексту. Світляний чорнильний мішок: текст світиться. '
+        'Чорнильний мішок: спершу гасить світіння. Соти чи бджолиний віск: навощити табличку — її вже не змінити й не пофарбувати. '
+        'Барвник, світіння й віск працюють і з лицьовим боком ванільних табличок і табличок Future MC.'),
+    'glow_ink_sac': (
+        'Use on a sign to make its text glow. Crafted from an ink sac and glowstone dust, because 1.12 has no glow squid.',
+        'ПКМ по табличці — текст світиться. Крафтиться з чорнильного мішка й світлопилу, бо в 1.12 немає світляних кальмарів.'),
+    'copper': (
+        'Made from the pack\'s copper. Copper slowly oxidizes in four stages. Honeycomb or beeswax waxes it and stops oxidation. '
+        'An axe scrapes off the wax or one stage of oxidation.',
+        'Робиться з міді збірки. Мідь поволі окиснюється в чотири стадії. Соти чи бджолиний віск вощать її й зупиняють окиснення. '
+        'Сокира знімає віск або одну стадію окиснення.'),
+    'lightning_rod': (
+        'Lightning that strikes within 128 blocks hits the nearest rod with open sky above it instead. The rod gives a redstone signal when struck.',
+        'Блискавка, що вдарила в радіусі 128 блоків, натомість б\'є в найближчий громовідвід із відкритим небом над ним. Після удару він дає сигнал редстоуну.'),
+    'candle': (
+        'Up to four candles of the same color fit in one block. Light them with flint and steel or a fire charge; right-click with an empty hand to put them out. '
+        'Place a candle on an uneaten cake to make a candle cake.',
+        'В одному блоці вміщується до чотирьох свічок одного кольору. Запалити — кресалом чи вогняним зарядом, загасити — ПКМ порожньою рукою. '
+        'Свічка на цілий торт робить торт зі свічкою.'),
+    'lectern': (
+        'Place a written book on it. Right-click to read, sneak and right-click with an empty hand to take it. '
+        'A comparator reads how far the book is open; turning a page gives a short redstone pulse, also into the block below.',
+        'Поклади написану книгу. ПКМ — читати, присісти + ПКМ порожньою рукою — забрати. '
+        'Компаратор показує, наскільки далеко відкрита книга; перегортання сторінки дає короткий імпульс редстоуну, зокрема в блок під кафедрою.'),
+    'chiseled_bookshelf': (
+        'Holds six books, one per slot: click the slot on the front. Hoppers and pipes can insert and extract books. '
+        'A comparator outputs the number of the last slot used.',
+        'Вміщує шість книг, по одній у слот: клік по слоту на лицьовому боці. Лійки й труби можуть класти й забирати книги. '
+        'Компаратор видає номер останнього зміненого слота.'),
+    'shelf': (
+        'Holds three stacks. Right-click a slot to swap it with the item in your hand. Hoppers and pipes can insert and extract items.',
+        'Вміщує три стоси. ПКМ по слоту міняє його з предметом у руці. Лійки й труби можуть класти й забирати предмети.'),
+    'decorated_pot': (
+        'Craft from four bricks or pottery sherds in a diamond shape. Right-click with an item to store up to a stack of it. '
+        'Broken with a tool it shatters into its bricks and sherds; broken by hand or with Silk Touch it drops whole.',
+        'Крафт: чотири цеглини або гончарні черепки ромбом. ПКМ з предметом кладе його всередину (до одного стосу). '
+        'Розбитий інструментом розсипається на цеглини й черепки; рукою або з шовковим дотиком випадає цілим.'),
+    'pottery_sherd': (
+        'Found in chests of dungeons, desert and jungle temples, mineshafts, strongholds, igloos, woodland mansions and village blacksmiths.',
+        'Трапляються в скринях підземель, пустельних і тропічних храмів, шахт, фортець, іглу, особняків і сільських ковалів.'),
+    'amethyst': (
+        'Found in amethyst geodes underground. Budding amethyst slowly grows buds on its free faces: small, medium, large, then a cluster. '
+        'Budding amethyst cannot be picked up, even with Silk Touch.',
+        'Трапляються в аметистових жеодах під землею. Брунькуватий аметист поволі вирощує на вільних гранях бруньки: малу, середню, велику, потім друзу. '
+        'Брунькуватий аметист не добувається навіть із шовковим дотиком.'),
+    'glow_berries': (
+        'Right-click cave vines with berries to pick them. Planting glow berries under a block grows new cave vines.',
+        'ПКМ по печерних лозах з ягодами — зібрати їх. Світлі ягоди, посаджені під блок, дають нову лозу.'),
+    'eyeblossom': (
+        'Opens at night and closes during the day.',
+        'Розкривається вночі й закривається вдень.'),
+    'big_dripleaf': (
+        'Tilts down shortly after something stands on it, dropping it, then rises again. A redstone signal keeps it level.',
+        'Невдовзі після того, як на нього стали, нахиляється й скидає вниз, а потім підіймається. Сигнал редстоуну тримає його рівно.'),
+    'glow_item_frame': (
+        'Like an item frame, but the frame and the item in it always glow.',
+        'Як рамка для предметів, але сама рамка й предмет у ній завжди світяться.'),
+}
+
+# екран налаштувань у грі: назва й підказка кожного параметра ModConfig (англ. назва, англ. підказка, укр., укр.)
+CONFIG_LANG = {
+    'exclusiveWoodRecipes': (
+        'Exclusive wood recipes',
+        'Vanilla sign, button, pressure plate and trapdoor recipes step aside for this mod\'s recipes of a single wood. Planks from other mods work as in vanilla.',
+        'Окремі рецепти для порід',
+        'Ванільні рецепти таблички, кнопки, натискної плити й люка поступаються рецептам цього мода для дошок однієї породи. Дошки інших модів працюють як у ванілі.'),
+    'futureMcStonecutter': (
+        'Future MC stonecutter recipes',
+        'Add deepslate, tuff, calcite and granite recipes to the Future MC stonecutter.',
+        'Рецепти каменеріза Future MC',
+        'Додати рецепти глибокосланцю, туфу, кальциту та граніту в каменеріз Future MC.'),
+    'extraOreDictionary': (
+        'Extra OreDictionary entries',
+        'Cobbled deepslate counts as cobblestone, azalea leaves as treeLeaves.',
+        'Додаткові записи OreDictionary',
+        'Бруківка з глибокосланцю рахується як кругляк, листя азалії — як treeLeaves.'),
+    'fallingLeaves': (
+        'Falling leaves',
+        'Vanilla trees and mangrove drop falling leaf particles, as in 26.x. Client only.',
+        'Падаюче листя',
+        'З ванільних дерев і мангра падає листя, як у 26.x. Лише на клієнті.'),
+    'recheckOrphanLeaves': (
+        'Recheck orphan leaves',
+        'Mod leaves occasionally check for a nearby log and decay without one. Only for old worlds; adds server load.',
+        'Перевіряти листя без колод',
+        'Листя мода зрідка перевіряє, чи є поруч колода, і опадає без неї. Лише для старих світів; навантажує сервер.'),
+    'amethystGeodeChance': (
+        'Amethyst geode rarity',
+        'On average one geode per this many chunks. 0 disables geodes. New chunks only.',
+        'Рідкість аметистових жеод',
+        'У середньому одна жеода на стільки чанків. 0 — вимкнути. Лише нові чанки.'),
 }
 
 
@@ -1527,85 +1966,96 @@ def gen_lang():
                'itemGroup.futuremc_additional_nature': 'Future MC Additional: природні блоки',
                'itemGroup.futuremc_additional_functional': 'Future MC Additional: функціональні та предмети',
                'futuremc_additional.config.title': 'Future MC Additional'}
+    gen_advancements()
+    head_en.update(ADV_EN)
+    head_uk.update(ADV_UK)
+    for key, (en, uk) in HEI_LANG.items():
+        head_en[NS + '.jei.' + key] = en
+        head_uk[NS + '.jei.' + key] = uk
+    for key, (en, en_tip, uk, uk_tip) in CONFIG_LANG.items():
+        head_en['futuremc_additional.config.' + key] = en
+        head_en['futuremc_additional.config.' + key + '.tooltip'] = en_tip
+        head_uk['futuremc_additional.config.' + key] = uk
+        head_uk['futuremc_additional.config.' + key + '.tooltip'] = uk_tip
     rows = [
         ('lectern', 'Lectern', 'Кафедра'),
         ('deepslate', 'Deepslate', 'Глибокосланець'),
         ('cobbled_deepslate', 'Cobbled Deepslate', 'Бруківка з глибокосланцю'),
         ('polished_deepslate', 'Polished Deepslate', 'Полірований глибокосланець'),
         ('deepslate_bricks', 'Deepslate Bricks', 'Цегла з глибокосланцю'),
-        ('cracked_deepslate_bricks', 'Cracked Deepslate Bricks', 'Потріскана цегла з глибокосланцю'),
+        ('cracked_deepslate_bricks', 'Cracked Deepslate Bricks', 'Тріснута цегла з глибокосланцю'),
         ('deepslate_tiles', 'Deepslate Tiles', 'Плитка з глибокосланцю'),
-        ('cracked_deepslate_tiles', 'Cracked Deepslate Tiles', 'Потріскана плитка з глибокосланцю'),
-        ('chiseled_deepslate', 'Chiseled Deepslate', 'Різьблений глибокосланець'),
+        ('cracked_deepslate_tiles', 'Cracked Deepslate Tiles', 'Тріснута плитка з глибокосланцю'),
+        ('chiseled_deepslate', 'Chiseled Deepslate', 'Точений глибокосланець'),
         ('calcite', 'Calcite', 'Кальцит'),
         ('tuff', 'Tuff', 'Туф'),
         ('polished_tuff', 'Polished Tuff', 'Полірований туф'),
         ('tuff_bricks', 'Tuff Bricks', 'Туфова цегла'),
-        ('chiseled_tuff', 'Chiseled Tuff', 'Різьблений туф'),
-        ('chiseled_tuff_bricks', 'Chiseled Tuff Bricks', 'Різьблена туфова цегла'),
+        ('chiseled_tuff', 'Chiseled Tuff', 'Точений туф'),
+        ('chiseled_tuff_bricks', 'Chiseled Tuff Bricks', 'Точена туфова цегла'),
         ('cobbled_deepslate_stairs', 'Cobbled Deepslate Stairs', 'Сходи з бруківки з глибокосланцю'),
-        ('cobbled_deepslate_slab', 'Cobbled Deepslate Slab', 'Напівблок з бруківки з глибокосланцю'),
-        ('cobbled_deepslate_wall', 'Cobbled Deepslate Wall', 'Мур з бруківки з глибокосланцю'),
+        ('cobbled_deepslate_slab', 'Cobbled Deepslate Slab', 'Плита з бруківки з глибокосланцю'),
+        ('cobbled_deepslate_wall', 'Cobbled Deepslate Wall', 'Стіна з бруківки з глибокосланцю'),
         ('polished_deepslate_stairs', 'Polished Deepslate Stairs', 'Сходи з полірованого глибокосланцю'),
-        ('polished_deepslate_slab', 'Polished Deepslate Slab', 'Напівблок з полірованого глибокосланцю'),
-        ('polished_deepslate_wall', 'Polished Deepslate Wall', 'Мур з полірованого глибокосланцю'),
+        ('polished_deepslate_slab', 'Polished Deepslate Slab', 'Плита з полірованого глибокосланцю'),
+        ('polished_deepslate_wall', 'Polished Deepslate Wall', 'Стіна з полірованого глибокосланцю'),
         ('deepslate_bricks_stairs', 'Deepslate Brick Stairs', 'Сходи з цегли з глибокосланцю'),
-        ('deepslate_bricks_slab', 'Deepslate Brick Slab', 'Напівблок з цегли з глибокосланцю'),
-        ('deepslate_bricks_wall', 'Deepslate Brick Wall', 'Мур з цегли з глибокосланцю'),
+        ('deepslate_bricks_slab', 'Deepslate Brick Slab', 'Плита з цегли з глибокосланцю'),
+        ('deepslate_bricks_wall', 'Deepslate Brick Wall', 'Стіна з цегли з глибокосланцю'),
         ('deepslate_tiles_stairs', 'Deepslate Tile Stairs', 'Сходи з плитки з глибокосланцю'),
-        ('deepslate_tiles_slab', 'Deepslate Tile Slab', 'Напівблок з плитки з глибокосланцю'),
-        ('deepslate_tiles_wall', 'Deepslate Tile Wall', 'Мур з плитки з глибокосланцю'),
+        ('deepslate_tiles_slab', 'Deepslate Tile Slab', 'Плита з плитки з глибокосланцю'),
+        ('deepslate_tiles_wall', 'Deepslate Tile Wall', 'Стіна з плитки з глибокосланцю'),
         ('tuff_stairs', 'Tuff Stairs', 'Туфові сходи'),
-        ('tuff_slab', 'Tuff Slab', 'Туфовий напівблок'),
-        ('tuff_wall', 'Tuff Wall', 'Туфовий мур'),
+        ('tuff_slab', 'Tuff Slab', 'Туфова плита'),
+        ('tuff_wall', 'Tuff Wall', 'Туфова стіна'),
         ('polished_tuff_stairs', 'Polished Tuff Stairs', 'Сходи з полірованого туфу'),
-        ('polished_tuff_slab', 'Polished Tuff Slab', 'Напівблок з полірованого туфу'),
-        ('polished_tuff_wall', 'Polished Tuff Wall', 'Мур з полірованого туфу'),
+        ('polished_tuff_slab', 'Polished Tuff Slab', 'Плита з полірованого туфу'),
+        ('polished_tuff_wall', 'Polished Tuff Wall', 'Стіна з полірованого туфу'),
         ('tuff_bricks_stairs', 'Tuff Brick Stairs', 'Сходи з туфової цегли'),
-        ('tuff_bricks_slab', 'Tuff Brick Slab', 'Напівблок з туфової цегли'),
-        ('tuff_bricks_wall', 'Tuff Brick Wall', 'Мур з туфової цегли'),
+        ('tuff_bricks_slab', 'Tuff Brick Slab', 'Плита з туфової цегли'),
+        ('tuff_bricks_wall', 'Tuff Brick Wall', 'Стіна з туфової цегли'),
         # граніт
         ('granite_stairs', 'Granite Stairs', 'Гранітні сходи'),
-        ('granite_slab', 'Granite Slab', 'Гранітний напівблок'),
-        ('granite_wall', 'Granite Wall', 'Гранітний мур'),
+        ('granite_slab', 'Granite Slab', 'Гранітна плита'),
+        ('granite_wall', 'Granite Wall', 'Гранітна стіна'),
         ('polished_granite_stairs', 'Polished Granite Stairs', 'Сходи з полірованого граніту'),
-        ('polished_granite_slab', 'Polished Granite Slab', 'Напівблок з полірованого граніту'),
+        ('polished_granite_slab', 'Polished Granite Slab', 'Плита з полірованого граніту'),
         # кальцит
         ('calcite_stairs', 'Calcite Stairs', 'Кальцитові сходи'),
-        ('calcite_slab', 'Calcite Slab', 'Кальцитовий напівблок'),
-        ('calcite_wall', 'Calcite Wall', 'Кальцитовий мур'),
+        ('calcite_slab', 'Calcite Slab', 'Кальцитова плита'),
+        ('calcite_wall', 'Calcite Wall', 'Кальцитова стіна'),
         ('calcite_pillar', 'Calcite Pillar', 'Кальцитова колона'),
         ('polished_calcite', 'Polished Calcite', 'Полірований кальцит'),
         ('polished_calcite_stairs', 'Polished Calcite Stairs', 'Сходи з полірованого кальциту'),
-        ('polished_calcite_slab', 'Polished Calcite Slab', 'Напівблок з полірованого кальциту'),
-        ('polished_calcite_wall', 'Polished Calcite Wall', 'Мур з полірованого кальциту'),
+        ('polished_calcite_slab', 'Polished Calcite Slab', 'Плита з полірованого кальциту'),
+        ('polished_calcite_wall', 'Polished Calcite Wall', 'Стіна з полірованого кальциту'),
         ('polished_calcite_bricks', 'Polished Calcite Bricks', 'Цегла з полірованого кальциту'),
         ('polished_calcite_brick_stairs', 'Polished Calcite Brick Stairs', 'Сходи з цегли з полірованого кальциту'),
-        ('polished_calcite_brick_slab', 'Polished Calcite Brick Slab', 'Напівблок з цегли з полірованого кальциту'),
-        ('polished_calcite_brick_wall', 'Polished Calcite Brick Wall', 'Мур з цегли з полірованого кальциту'),
+        ('polished_calcite_brick_slab', 'Polished Calcite Brick Slab', 'Плита з цегли з полірованого кальциту'),
+        ('polished_calcite_brick_wall', 'Polished Calcite Brick Wall', 'Стіна з цегли з полірованого кальциту'),
         # море
         ('sea_pickle', 'Sea Pickle', 'Морський огірок'),
         ('seagrass', 'Seagrass', 'Морська трава'),
         ('tall_seagrass', 'Tall Seagrass', 'Висока морська трава'),
         # мох
         ('moss_block', 'Moss Block', 'Мох'),
-        ('moss_carpet', 'Moss Carpet', 'Моховий килимок'),
+        ('moss_carpet', 'Moss Carpet', 'Моховий килим'),
         ('pale_moss_block', 'Pale Moss Block', 'Блідий мох'),
-        ('pale_moss_carpet', 'Pale Moss Carpet', 'Блідий моховий килимок'),
+        ('pale_moss_carpet', 'Pale Moss Carpet', 'Блідий моховий килим'),
         # бамбук
         ('bamboo_block', 'Block of Bamboo', 'Блок бамбуку'),
         ('stripped_bamboo_block', 'Block of Stripped Bamboo', 'Блок обтесаного бамбуку'),
         ('bamboo_planks', 'Bamboo Planks', 'Бамбукові дошки'),
         ('bamboo_mosaic', 'Bamboo Mosaic', 'Бамбукова мозаїка'),
         ('bamboo_stairs', 'Bamboo Stairs', 'Бамбукові сходи'),
-        ('bamboo_slab', 'Bamboo Slab', 'Бамбуковий напівблок'),
+        ('bamboo_slab', 'Bamboo Slab', 'Бамбукова плита'),
         ('bamboo_mosaic_stairs', 'Bamboo Mosaic Stairs', 'Сходи з бамбукової мозаїки'),
-        ('bamboo_mosaic_slab', 'Bamboo Mosaic Slab', 'Напівблок з бамбукової мозаїки'),
+        ('bamboo_mosaic_slab', 'Bamboo Mosaic Slab', 'Плита з бамбукової мозаїки'),
         ('bamboo_fence', 'Bamboo Fence', 'Бамбуковий паркан'),
         ('bamboo_fence_gate', 'Bamboo Fence Gate', 'Бамбукова хвіртка'),
         ('bamboo_door', 'Bamboo Door', 'Бамбукові двері'),
         ('bamboo_trapdoor', 'Bamboo Trapdoor', 'Бамбуковий люк'),
-        ('chiseled_bookshelf', 'Chiseled Bookshelf', 'Різьблена книжкова шафа'),
+        ('chiseled_bookshelf', 'Chiseled Bookshelf', 'Точена книжкова полиця'),
         ('azalea', 'Azalea', 'Азалія'),
         ('flowering_azalea', 'Flowering Azalea', 'Квітуча азалія'),
         ('azalea_leaves', 'Azalea Leaves', 'Листя азалії'),
@@ -1649,13 +2099,13 @@ def gen_lang():
     for key, en, uk in (
             ('mud', 'Mud', 'Багно'), ('packed_mud', 'Packed Mud', 'Утрамбоване багно'),
             ('mud_bricks', 'Mud Bricks', 'Цегла з багна'), ('mud_brick_stairs', 'Mud Brick Stairs', 'Сходи з цегли з багна'),
-            ('mud_brick_slab', 'Mud Brick Slab', 'Напівблок з цегли з багна'),
-            ('mud_brick_wall', 'Mud Brick Wall', 'Мур з цегли з багна'),
+            ('mud_brick_slab', 'Mud Brick Slab', 'Плита з цегли з багна'),
+            ('mud_brick_wall', 'Mud Brick Wall', 'Стіна з цегли з багна'),
             ('resin_clump', 'Resin Clump', 'Грудка смоли'), ('resin_block', 'Block of Resin', 'Блок смоли'),
             ('resin_bricks', 'Resin Bricks', 'Цегла зі смоли'), ('resin_brick_stairs', 'Resin Brick Stairs', 'Сходи з цегли зі смоли'),
-            ('resin_brick_slab', 'Resin Brick Slab', 'Напівблок з цегли зі смоли'),
-            ('resin_brick_wall', 'Resin Brick Wall', 'Мур з цегли зі смоли'),
-            ('chiseled_resin_bricks', 'Chiseled Resin Bricks', 'Різьблена цегла зі смоли'),
+            ('resin_brick_slab', 'Resin Brick Slab', 'Плита з цегли зі смоли'),
+            ('resin_brick_wall', 'Resin Brick Wall', 'Стіна з цегли зі смоли'),
+            ('chiseled_resin_bricks', 'Chiseled Resin Bricks', 'Точена цегла зі смоли'),
             ('short_dry_grass', 'Short Dry Grass', 'Низька суха трава'),
             ('tall_dry_grass', 'Tall Dry Grass', 'Висока суха трава'),
             ('bush', 'Bush', 'Кущ'), ('wildflowers', 'Wildflowers', 'Польові квіти'),
@@ -1694,13 +2144,13 @@ def gen_lang():
              'oxidized_': ('окиснена ', 'окиснені ', 'окиснений ', 'окисненої ', 'окиснені ')}
     uk_wx = ('вощена ', 'вощені ', 'вощений ', 'вощеної ', 'вощені ')
     # (ключ, англ., рід: 0 жін. 1 мн. 2 чол. 3 род.відм. жін., укр. шаблон)
-    kinds = [('cut_copper', 'Cut Copper', 0, '{}різана мідь'), ('chiseled_copper', 'Chiseled Copper', 0, '{}різьблена мідь'),
+    kinds = [('cut_copper', 'Cut Copper', 0, '{}тесана мідь'), ('chiseled_copper', 'Chiseled Copper', 0, '{}точена мідь'),
              ('copper_grate', 'Copper Grate', 0, '{}мідна решітка'),
              ('copper_chain', 'Copper Chain', 2, '{}мідний ланцюг'), ('copper_lantern', 'Copper Lantern', 2, '{}мідний ліхтар'),
              ('copper_bars', 'Copper Bars', 1, '{}мідні ґрати'), ('lightning_rod', 'Lightning Rod', 2, '{}громовідвід'), ('copper_bulb', 'Copper Bulb', 0, '{}мідна лампа'),
              ('copper_door', 'Copper Door', 1, '{}мідні двері'), ('copper_trapdoor', 'Copper Trapdoor', 2, '{}мідний люк'),
-             ('cut_copper_stairs', 'Cut Copper Stairs', 3, 'Сходи з {}різаної міді'),
-             ('cut_copper_slab', 'Cut Copper Slab', 3, 'Напівблок з {}різаної міді')]
+             ('cut_copper_stairs', 'Cut Copper Stairs', 3, 'Сходи з {}тесаної міді'),
+             ('cut_copper_slab', 'Cut Copper Slab', 3, 'Плита з {}тесаної міді')]
     for w in ('', 'waxed_'):
         for st in COPPER_STAGES:
             for k, en, g, ukt in kinds:
@@ -1735,13 +2185,13 @@ def gen_lang():
         pl, m_, f_, gen, _ = tree_uk[w]
         cap = lambda x: x[0].upper() + x[1:]
         for key, e, u in (
-                (w + '_log', en + ' Log', cap(m_) + ' стовбур'),
+                (w + '_log', en + ' Log', cap(f_) + ' колода'),
                 (w + '_wood', en + ' Wood', cap(f_) + ' деревина'),
-                ('stripped_%s_log' % w, 'Stripped %s Log' % en, 'Обтесаний ' + m_ + ' стовбур'),
+                ('stripped_%s_log' % w, 'Stripped %s Log' % en, 'Обтесана ' + f_ + ' колода'),
                 ('stripped_%s_wood' % w, 'Stripped %s Wood' % en, 'Обтесана ' + f_ + ' деревина'),
                 (w + '_planks', en + ' Planks', cap(pl) + ' дошки'),
                 (w + '_stairs', en + ' Stairs', cap(pl) + ' сходи'),
-                (w + '_slab', en + ' Slab', cap(m_) + ' напівблок'),
+                (w + '_slab', en + ' Slab', cap(f_) + ' плита'),
                 (w + '_fence', en + ' Fence', cap(m_) + ' паркан'),
                 (w + '_fence_gate', en + ' Fence Gate', cap(f_) + ' хвіртка'),
                 (w + '_door', en + ' Door', cap(pl) + ' двері'),

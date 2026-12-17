@@ -53,9 +53,7 @@ public final class SignHelper {
             return r != null && r;
         }
         if (sign.isWaxed()) {
-            if (world.isRemote) {
-                FutureMCAdditional.proxy.spawnGlow(world, pos, 0);
-            }
+            waxedFail(world, pos);
             return true; // навощену табличку не редагують
         }
         if (world.isRemote) {
@@ -76,6 +74,18 @@ public final class SignHelper {
         }
         player.openEditSign(sign);
         return true;
+    }
+
+    /** Навощену табличку не змінити: звук відмови (сервер) і частинки воску (клієнт), як у 26.4. */
+    private static void waxedFail(World world, BlockPos pos) {
+        if (world.isRemote) {
+            FutureMCAdditional.proxy.spawnGlow(world, pos, 0);
+            return;
+        }
+        net.minecraft.block.Block b = world.getBlockState(pos).getBlock();
+        boolean hanging = b instanceof BlockCeilingHangingSign || b instanceof BlockWallHangingSign;
+        world.playSound(null, pos, com.futuremcadditional.registry.ModSounds.get(hanging ? "block.hanging_sign.waxed_interact_fail"
+                : "block.sign.waxed_interact_fail"), SoundCategory.BLOCKS, 1.0F, 1.0F);
     }
 
     /** Чи гравець перед лицьовим боком таблички. */
@@ -116,9 +126,7 @@ public final class SignHelper {
             return null;
         }
         if (look.isWaxed()) {
-            if (world.isRemote) {
-                FutureMCAdditional.proxy.spawnGlow(world, pos, 0);
-            }
+            waxedFail(world, pos);
             return true;
         }
         EnumDyeColor color = look.getColor(back);
@@ -138,8 +146,12 @@ public final class SignHelper {
         }
         if (!world.isRemote) {
             look.setLook(back, color, glow, wax);
-            world.playSound(null, pos, wax || glowSac ? SoundEvents.ENTITY_SLIME_SQUISH : SoundEvents.ENTITY_ITEMFRAME_ADD_ITEM,
-                    SoundCategory.BLOCKS, 1.0F, wax ? 1.2F : 1.0F);
+            if (wax || glowSac) {
+                com.futuremcadditional.advancement.MechanicTrigger.award(player, wax ? "wax_sign" : "glow_sign");
+            }
+            String sound = wax ? "item.honeycomb.wax_on" : glowSac ? "item.glow_ink_sac.use"
+                    : glow != look.isGlowing(back) ? "item.ink_sac.use" : "item.dye.use";
+            world.playSound(null, pos, com.futuremcadditional.registry.ModSounds.get(sound), SoundCategory.BLOCKS, 1.0F, 1.0F);
             if (!player.capabilities.isCreativeMode) {
                 held.shrink(1);
             }
@@ -170,6 +182,45 @@ public final class SignHelper {
         if (r != null && r) {
             event.setCanceled(true);
             event.setCancellationResult(EnumActionResult.SUCCESS);
+        }
+    }
+
+    /**
+     * Навощена ванільна табличка (чи табличка Future MC): ПКМ порожньою рукою нічого не відкриває. Подію скасовуємо
+     * раніше за моди, що дають повторно редагувати таблички. Клік-команди з тексту такої таблички теж не виконуються:
+     * виконувати їх самим тут не можна, бо цей обробник іде раніше за моди приватів.
+     */
+    @SubscribeEvent(priority = net.minecraftforge.fml.common.eventhandler.EventPriority.HIGH)
+    public static void onWaxedSignClick(PlayerInteractEvent.RightClickBlock event) {
+        if (!event.getItemStack().isEmpty() || com.futuremcadditional.event.Protection.denied(event)) {
+            return;
+        }
+        World world = event.getWorld();
+        TileEntity te = world.getTileEntity(event.getPos());
+        if (!(te instanceof TileEntitySign) || te instanceof TileEntityModSign) {
+            return;
+        }
+        VanillaSignLook look = te.getCapability(VanillaSignLook.CAP, null);
+        if (look == null || !look.isWaxed()) {
+            return;
+        }
+        waxedFail(world, event.getPos());
+        event.setCanceled(true);
+        event.setCancellationResult(EnumActionResult.SUCCESS);
+    }
+
+    /** Запобіжник: якщо інший мод усе ж відкрив редагування навощеної таблички, сервер знову її закриває. */
+    @SubscribeEvent(priority = net.minecraftforge.fml.common.eventhandler.EventPriority.LOWEST, receiveCanceled = true)
+    public static void relockWaxedSign(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getWorld().isRemote) {
+            return;
+        }
+        TileEntity te = event.getWorld().getTileEntity(event.getPos());
+        if (te instanceof TileEntitySign && !(te instanceof TileEntityModSign) && ((TileEntitySign) te).getIsEditable()) {
+            VanillaSignLook look = te.getCapability(VanillaSignLook.CAP, null);
+            if (look != null && look.isWaxed()) {
+                VanillaSignLook.lock((TileEntitySign) te);
+            }
         }
     }
 

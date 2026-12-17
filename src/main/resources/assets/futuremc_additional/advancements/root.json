@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "item": "futuremc_additional:amethyst_cluster"
+    },
+    "title": {
+      "translate": "advancements.futuremc_additional.root.title"
+    },
+    "description": {
+      "translate": "advancements.futuremc_additional.root.description"
+    },
+    "background": "futuremc_additional:textures/blocks/calcite.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

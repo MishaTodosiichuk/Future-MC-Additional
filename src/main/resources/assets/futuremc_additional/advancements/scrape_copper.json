@@ -1,0 +1,23 @@
+{
+  "parent": "futuremc_additional:wax_copper",
+  "display": {
+    "icon": {
+      "item": "futuremc_additional:oxidized_cut_copper"
+    },
+    "frame": "task",
+    "title": {
+      "translate": "advancements.futuremc_additional.scrape_copper.title"
+    },
+    "description": {
+      "translate": "advancements.futuremc_additional.scrape_copper.description"
+    }
+  },
+  "criteria": {
+    "scrape_copper": {
+      "trigger": "futuremc_additional:mechanic",
+      "conditions": {
+        "mechanic": "scrape_copper"
+      }
+    }
+  }
+}

@@ -1,5 +1,8 @@
 package com.futuremcadditional.item;
 
+import com.futuremcadditional.registry.ModSounds;
+
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumAction;
 import net.minecraft.item.Item;
@@ -27,7 +30,21 @@ public class ItemSpyglass extends Item {
 
     @Override
     public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {
+        player.playSound(ModSounds.get("item.spyglass.use"), 1.0F, 1.0F);
+        com.futuremcadditional.advancement.MechanicTrigger.award(player, "use_spyglass");
         player.setActiveHand(hand);
         return new ActionResult<>(EnumActionResult.SUCCESS, player.getHeldItem(hand));
+    }
+
+    /** Відпустив ПКМ (або минули 1200 тіків) — звук складання, як у 26.4. */
+    @Override
+    public void onPlayerStoppedUsing(ItemStack stack, World world, EntityLivingBase entity, int timeLeft) {
+        entity.playSound(ModSounds.get("item.spyglass.stop_using"), 1.0F, 1.0F);
+    }
+
+    @Override
+    public ItemStack onItemUseFinish(ItemStack stack, World world, EntityLivingBase entity) {
+        entity.playSound(ModSounds.get("item.spyglass.stop_using"), 1.0F, 1.0F);
+        return stack;
     }
 }

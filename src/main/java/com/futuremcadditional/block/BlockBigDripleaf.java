@@ -193,10 +193,11 @@ public class BlockBigDripleaf extends BlockWaterloggable implements IGrowable {
     private void setTilt(World world, BlockPos pos, IBlockState state, Tilt tilt) {
         world.setBlockState(pos, state.withProperty(TILT, tilt), 3);
         if (tilt == Tilt.PARTIAL || tilt == Tilt.FULL) {
-            world.playSound(null, pos, SoundEvents.BLOCK_GRASS_BREAK, SoundCategory.BLOCKS, 0.6F,
-                    tilt == Tilt.FULL ? 0.8F : 1.0F);
+            world.playSound(null, pos, com.futuremcadditional.registry.ModSounds.get("block.big_dripleaf.tilt_down"), SoundCategory.BLOCKS, 1.0F,
+                    0.8F + world.rand.nextFloat() * 0.4F);
         } else if (tilt == Tilt.NONE) {
-            world.playSound(null, pos, SoundEvents.BLOCK_GRASS_PLACE, SoundCategory.BLOCKS, 0.6F, 1.2F);
+            world.playSound(null, pos, com.futuremcadditional.registry.ModSounds.get("block.big_dripleaf.tilt_up"), SoundCategory.BLOCKS, 1.0F,
+                    0.8F + world.rand.nextFloat() * 0.4F);
         }
     }
 

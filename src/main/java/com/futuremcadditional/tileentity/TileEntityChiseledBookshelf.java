@@ -19,6 +19,22 @@ public class TileEntityChiseledBookshelf extends TileEntitySlots {
         this.setStack(slot, stack);
     }
 
+    // лійки: лише книги, по одній у слот; кожна зміна запам'ятовує слот для компаратора (як у 26.4)
+    @Override
+    protected boolean accepts(net.minecraft.item.ItemStack stack) {
+        return com.futuremcadditional.block.BlockChiseledBookshelf.isBook(stack);
+    }
+
+    @Override
+    protected int slotLimit() {
+        return 1;
+    }
+
+    @Override
+    protected void setStackByHandler(int slot, net.minecraft.item.ItemStack stack) {
+        this.setStackAndRemember(slot, stack);
+    }
+
     @Override
     public void readFromNBT(NBTTagCompound compound) {
         super.readFromNBT(compound);

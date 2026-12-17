@@ -1,0 +1,23 @@
+{
+  "parent": "futuremc_additional:glow_sign",
+  "display": {
+    "icon": {
+      "item": "futuremc_additional:oak_sign"
+    },
+    "frame": "task",
+    "title": {
+      "translate": "advancements.futuremc_additional.wax_sign.title"
+    },
+    "description": {
+      "translate": "advancements.futuremc_additional.wax_sign.description"
+    }
+  },
+  "criteria": {
+    "wax_sign": {
+      "trigger": "futuremc_additional:mechanic",
+      "conditions": {
+        "mechanic": "wax_sign"
+      }
+    }
+  }
+}

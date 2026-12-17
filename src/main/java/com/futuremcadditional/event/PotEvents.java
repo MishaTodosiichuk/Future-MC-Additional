@@ -35,6 +35,26 @@ public final class PotEvents {
         event.getRegistry().register(new DecoratedPotRecipe());
     }
 
+    /** Горщик із чотирьох черепків (жодної цеглини) — досягнення «Дбайлива реставрація». */
+    @SubscribeEvent
+    public static void onCrafted(net.minecraftforge.fml.common.gameevent.PlayerEvent.ItemCraftedEvent event) {
+        net.minecraft.item.ItemStack out = event.crafting;
+        if (out.isEmpty() || out.getItem() != net.minecraft.item.Item.getItemFromBlock(ModBlocks.DECORATED_POT)
+                || out.getTagCompound() == null) {
+            return;
+        }
+        String[] sides = com.futuremcadditional.tileentity.TileEntityDecoratedPot.readSherds(out.getTagCompound().getCompoundTag("BlockEntityTag"));
+        if (sides == null) {
+            return;
+        }
+        for (String side : sides) {
+            if (com.futuremcadditional.tileentity.TileEntityDecoratedPot.BRICK.equals(side)) {
+                return;
+            }
+        }
+        com.futuremcadditional.advancement.MechanicTrigger.award(event.player, "sherd_pot");
+    }
+
     @SubscribeEvent
     public static void onLootLoad(LootTableLoadEvent event) {
         boolean ours = false;

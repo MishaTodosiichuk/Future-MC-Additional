@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Mod ID | `futuremc_additional` |
-| Версія | 1.1.0 |
+| Версія | 1.2.0 |
 | Minecraft / Forge | 1.12.2 / 14.23.5.2864 (перевірено також на Cleanroom) |
 | Обов'язково | Future MC (і його залежність Forgelin) |
 

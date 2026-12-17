@@ -1,0 +1,23 @@
+{
+  "parent": "futuremc_additional:make_mud",
+  "display": {
+    "icon": {
+      "item": "futuremc_additional:candle"
+    },
+    "frame": "task",
+    "title": {
+      "translate": "advancements.futuremc_additional.candle_cake.title"
+    },
+    "description": {
+      "translate": "advancements.futuremc_additional.candle_cake.description"
+    }
+  },
+  "criteria": {
+    "candle_cake": {
+      "trigger": "futuremc_additional:mechanic",
+      "conditions": {
+        "mechanic": "candle_cake"
+      }
+    }
+  }
+}

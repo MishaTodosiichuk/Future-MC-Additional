@@ -16,9 +16,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 /** Брунькуватий аметист: випадковим тіком (1/5) на сусідній грані з'являється або підростає брунька. Не добувається. */
-public class BlockBuddingAmethyst extends ModBlock {
+public class BlockBuddingAmethyst extends BlockAmethyst {
     public BlockBuddingAmethyst() {
-        super(Material.ROCK, MapColor.PURPLE, SoundType.GLASS);
+        super();
         this.setTickRandomly(true);
     }
 

@@ -17,7 +17,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
-@Mod(modid = FutureMCAdditional.MODID, name = "Future MC Additional", version = "1.1.0", acceptedMinecraftVersions = "[1.12.2]",
+@Mod(modid = FutureMCAdditional.MODID, name = "Future MC Additional", version = "1.2.0", acceptedMinecraftVersions = "[1.12.2]",
         dependencies = "required-after:futuremc")
 public class FutureMCAdditional {
     public static final String MODID = "futuremc_additional";
@@ -40,6 +40,8 @@ public class FutureMCAdditional {
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new ResourceLocation(MODID, "glow_item_frame"),
                 com.futuremcadditional.entity.EntityGlowItemFrame.class, MODID + ".glow_item_frame", 0, this, 160, Integer.MAX_VALUE, false);
         com.futuremcadditional.sign.VanillaSignLook.register();
+        com.futuremcadditional.network.ModNetwork.init();
+        com.futuremcadditional.advancement.MechanicTrigger.register();
         proxy.preInit();
     }
 

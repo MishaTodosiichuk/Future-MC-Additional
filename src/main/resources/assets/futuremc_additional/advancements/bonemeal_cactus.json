@@ -1,0 +1,23 @@
+{
+  "parent": "futuremc_additional:root",
+  "display": {
+    "icon": {
+      "item": "futuremc_additional:cactus_flower"
+    },
+    "frame": "task",
+    "title": {
+      "translate": "advancements.futuremc_additional.bonemeal_cactus.title"
+    },
+    "description": {
+      "translate": "advancements.futuremc_additional.bonemeal_cactus.description"
+    }
+  },
+  "criteria": {
+    "bonemeal_cactus": {
+      "trigger": "futuremc_additional:mechanic",
+      "conditions": {
+        "mechanic": "bonemeal_cactus"
+      }
+    }
+  }
+}

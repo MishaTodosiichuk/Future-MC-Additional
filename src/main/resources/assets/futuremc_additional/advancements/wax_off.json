@@ -1,0 +1,23 @@
+{
+  "parent": "futuremc_additional:wax_copper",
+  "display": {
+    "icon": {
+      "item": "futuremc_additional:cut_copper"
+    },
+    "frame": "task",
+    "title": {
+      "translate": "advancements.futuremc_additional.wax_off.title"
+    },
+    "description": {
+      "translate": "advancements.futuremc_additional.wax_off.description"
+    }
+  },
+  "criteria": {
+    "wax_off": {
+      "trigger": "futuremc_additional:mechanic",
+      "conditions": {
+        "mechanic": "wax_off"
+      }
+    }
+  }
+}

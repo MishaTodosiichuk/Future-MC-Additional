@@ -1,0 +1,23 @@
+{
+  "parent": "futuremc_additional:root",
+  "display": {
+    "icon": {
+      "item": "futuremc_additional:decorated_pot"
+    },
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.futuremc_additional.sherd_pot.title"
+    },
+    "description": {
+      "translate": "advancements.futuremc_additional.sherd_pot.description"
+    }
+  },
+  "criteria": {
+    "sherd_pot": {
+      "trigger": "futuremc_additional:mechanic",
+      "conditions": {
+        "mechanic": "sherd_pot"
+      }
+    }
+  }
+}

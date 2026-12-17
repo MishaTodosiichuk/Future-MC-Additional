@@ -1,0 +1,23 @@
+{
+  "parent": "futuremc_additional:wax_copper",
+  "display": {
+    "icon": {
+      "item": "futuremc_additional:lightning_rod"
+    },
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.futuremc_additional.lightning_rod.title"
+    },
+    "description": {
+      "translate": "advancements.futuremc_additional.lightning_rod.description"
+    }
+  },
+  "criteria": {
+    "lightning_rod": {
+      "trigger": "futuremc_additional:mechanic",
+      "conditions": {
+        "mechanic": "lightning_rod"
+      }
+    }
+  }
+}

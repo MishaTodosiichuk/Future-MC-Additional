@@ -6,38 +6,64 @@ import net.minecraftforge.fml.client.event.ConfigChangedEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-/** config/futuremc_additional.cfg — перемикачі для авторів збірок. */
+/** config/futuremc_additional.cfg — перемикачі для авторів збірок (коментарі у файлі — англійською й українською). */
 @Config(modid = FutureMCAdditional.MODID)
 @Config.LangKey("futuremc_additional.config.title")
 public class ModConfig {
 
-    @Config.Comment({ "Ванільні рецепти таблички, дерев'яної кнопки, натискної плити й люка приймають будь-які дошки.",
+    @Config.Comment({ "Vanilla sign, wooden button, pressure plate and trapdoor recipes accept any planks.",
+            "If true, they only step aside when the grid holds planks of a single wood this mod has its own recipe for",
+            "(spruce, birch, jungle, acacia, dark oak, bamboo). Planks from other mods and mixed planks work as in vanilla.",
+            "false: vanilla recipes are not touched at all.",
+            "",
+            "Ванільні рецепти таблички, дерев'яної кнопки, натискної плити й люка приймають будь-які дошки.",
             "Якщо true — вони перестають спрацьовувати лише тоді, коли в сітці дошки однієї породи, для якої",
-            "цей мод має свій рецепт (ялина, береза, джунглі, акація, темний дуб, бамбук). Дошки інших модів",
+            "цей мод має свій рецепт (смерека, береза, джунглі, акація, темний дуб, бамбук). Дошки інших модів",
             "і змішані дошки працюють як у ванілі. false — ванільні рецепти не чіпаються взагалі." })
+    @Config.LangKey("futuremc_additional.config.exclusiveWoodRecipes")
     @Config.RequiresMcRestart
     public static boolean exclusiveWoodRecipes = true;
 
-    @Config.Comment("Додати рецепти глибокосланцю, туфу, кальциту та граніту в каменеріз Future MC.")
+    @Config.Comment({ "Add deepslate, tuff, calcite and granite recipes to the Future MC stonecutter.",
+            "",
+            "Додати рецепти глибокосланцю, туфу, кальциту та граніту в каменеріз Future MC." })
+    @Config.LangKey("futuremc_additional.config.futureMcStonecutter")
     @Config.RequiresMcRestart
     public static boolean futureMcStonecutter = true;
 
-    @Config.Comment({ "Додаткові записи OreDictionary: cobbled_deepslate -> cobblestone (як у ванілі 1.17+:",
+    @Config.Comment({ "Extra OreDictionary entries: cobbled_deepslate -> cobblestone (as in vanilla 1.17+:",
+            "stone tools, furnace), azalea leaves -> treeLeaves.",
+            "",
+            "Додаткові записи OreDictionary: cobbled_deepslate -> cobblestone (як у ванілі 1.17+:",
             "кам'яні інструменти, піч), листя азалії -> treeLeaves." })
+    @Config.LangKey("futuremc_additional.config.extraOreDictionary")
     @Config.RequiresMcRestart
     public static boolean extraOreDictionary = true;
 
-    @Config.Comment({ "Падаюче листя з ванільних дерев і мангра, як у 26.x (лише на клієнті, сервер не навантажує).",
+    @Config.Comment({ "Falling leaves from vanilla trees and mangrove, as in 26.x (client only, no server load).",
+            "Cherry, pale oak and poplar drop their own petals/leaves regardless of this option.",
+            "",
+            "Падаюче листя з ванільних дерев і мангра, як у 26.x (лише на клієнті, сервер не навантажує).",
             "Вишня, блідий дуб і тополя мають свої пелюстки/листочки незалежно від цього перемикача." })
+    @Config.LangKey("futuremc_additional.config.fallingLeaves")
     public static boolean fallingLeaves = true;
 
-    @Config.Comment({ "Листя вишні, мангра, блідого дуба й тополі зрідка саме перевіряє, чи є поруч колода, і опадає без неї.",
+    @Config.Comment({ "Cherry, mangrove, pale oak and poplar leaves now and then check for a nearby log themselves and decay without one.",
+            "Only needed for worlds where trees were cut before the leaf decay fix (the leaves were left hanging).",
+            "Adds constant server load, so turn it on only until the old leaves are gone.",
+            "",
+            "Листя вишні, мангра, блідого дуба й тополі зрідка саме перевіряє, чи є поруч колода, і опадає без неї.",
             "Потрібно лише для світів, де дерева рубали до версії з виправленим опаданням листя (тоді воно",
             "лишалося висіти). Додає постійне навантаження на сервер, тож увімкніть, доки старе листя не зникне." })
+    @Config.LangKey("futuremc_additional.config.recheckOrphanLeaves")
     public static boolean recheckOrphanLeaves = false;
 
-    @Config.Comment({ "Аметистові жеоди у звичайному світі: в середньому одна на стільки чанків (як у 26.x — 24).",
+    @Config.Comment({ "Amethyst geodes in the overworld: on average one per this many chunks (26.x uses 24).",
+            "0 disables them. Affects new chunks only.",
+            "",
+            "Аметистові жеоди у звичайному світі: в середньому одна на стільки чанків (як у 26.x — 24).",
             "0 — вимкнути. Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.amethystGeodeChance")
     @Config.RangeInt(min = 0, max = 10000)
     public static int amethystGeodeChance = 24;
 

@@ -147,8 +147,8 @@ public class BlockDecoratedPot extends Block {
         if (!world.isRemote) {
             ItemStack use = player.capabilities.isCreativeMode ? held.copy() : held;
             boolean ok = ((TileEntityDecoratedPot) te).insertOne(use);
-            world.playSound(null, pos, ok ? SoundEvents.BLOCK_STONE_HIT : SoundEvents.BLOCK_STONE_STEP, SoundCategory.BLOCKS,
-                    1.0F, ok ? 0.7F + 0.5F * ((TileEntityDecoratedPot) te).getStack().getCount() / 64.0F : 0.5F);
+            world.playSound(null, pos, com.futuremcadditional.registry.ModSounds.get(ok ? "block.decorated_pot.insert" : "block.decorated_pot.insert_fail"),
+                    SoundCategory.BLOCKS, 1.0F, ok ? 0.7F + 0.5F * ((TileEntityDecoratedPot) te).getStack().getCount() / 64.0F : 1.0F);
             if (ok) {
                 world.updateComparatorOutputLevel(pos, this);
             }
@@ -189,6 +189,10 @@ public class BlockDecoratedPot extends Block {
         boolean tool = stack.getItem() instanceof ItemSword || !stack.getItem().getToolClasses(stack).isEmpty();
         SHATTER.set(tool && EnchantmentHelper.getEnchantmentLevel(Enchantments.SILK_TOUCH, stack) == 0);
         SIDES.set(te instanceof TileEntityDecoratedPot ? ((TileEntityDecoratedPot) te).getSherds() : null);
+        if (SHATTER.get()) {
+            world.playSound(null, pos, com.futuremcadditional.registry.ModSounds.get("block.decorated_pot.shatter"),
+                    SoundCategory.BLOCKS, 1.0F, 1.0F);
+        }
         try {
             super.harvestBlock(world, player, pos, state, te, stack);
         } finally {

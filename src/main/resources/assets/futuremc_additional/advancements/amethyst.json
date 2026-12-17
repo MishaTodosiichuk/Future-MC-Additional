@@ -1,0 +1,27 @@
+{
+  "parent": "futuremc_additional:root",
+  "display": {
+    "icon": {
+      "item": "futuremc_additional:amethyst_shard"
+    },
+    "frame": "task",
+    "title": {
+      "translate": "advancements.futuremc_additional.amethyst.title"
+    },
+    "description": {
+      "translate": "advancements.futuremc_additional.amethyst.description"
+    }
+  },
+  "criteria": {
+    "amethyst": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "futuremc_additional:amethyst_shard"
+          }
+        ]
+      }
+    }
+  }
+}

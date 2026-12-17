@@ -70,8 +70,8 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
-    public void openBook(EntityPlayer player, ItemStack book) {
-        ClientHooks.openBook(player, book);
+    public void openLectern(net.minecraft.util.math.BlockPos pos, ItemStack book, int page) {
+        ClientHooks.openLectern(pos, book, page);
     }
 
     @Override

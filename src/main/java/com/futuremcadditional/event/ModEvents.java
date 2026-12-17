@@ -70,6 +70,7 @@ public class ModEvents {
                 event.setResult(Event.Result.ALLOW);
                 if (!world.isRemote) {
                     world.setBlockState(pos.down(), ((com.futuremcadditional.block.BlockMangrovePropagule) ModBlocks.TREE_SAPLINGS[1]).hanging(0), 3);
+                    com.futuremcadditional.advancement.MechanicTrigger.award(event.getEntityPlayer(), "bonemeal_mangrove");
                 }
             }
             return;
@@ -84,6 +85,7 @@ public class ModEvents {
                 event.setResult(Event.Result.ALLOW);
                 if (!world.isRemote) {
                     world.setBlockState(top.up(), ModBlocks.CACTUS_FLOWER.getDefaultState(), 3);
+                    com.futuremcadditional.advancement.MechanicTrigger.award(event.getEntityPlayer(), "bonemeal_cactus");
                 }
             }
             return;
@@ -95,6 +97,7 @@ public class ModEvents {
         event.setResult(Event.Result.ALLOW);
         if (!world.isRemote) {
             growSeagrass(world, water, world.rand);
+            com.futuremcadditional.advancement.MechanicTrigger.award(event.getEntityPlayer(), "bonemeal_seagrass");
         }
     }
 
@@ -143,9 +146,10 @@ public class ModEvents {
             return;
         }
         BlockCandle candle = (BlockCandle) ((ItemBlock) stack.getItem()).getBlock();
-        world.playSound(player, pos, SoundEvents.BLOCK_CLOTH_PLACE, SoundCategory.BLOCKS, 1.0F, 1.0F);
+        world.playSound(player, pos, com.futuremcadditional.registry.ModSounds.get("block.cake.add_candle"), SoundCategory.BLOCKS, 1.0F, 1.0F);
         if (!world.isRemote) {
             world.setBlockState(pos, candle.getCake().getDefaultState(), 3);
+            com.futuremcadditional.advancement.MechanicTrigger.award(player, "candle_cake");
             if (!player.capabilities.isCreativeMode) {
                 stack.shrink(1);
             }
@@ -217,8 +221,9 @@ public class ModEvents {
         }
         if (!world.isRemote) {
             com.futuremcadditional.block.Copper.replace(world, pos, state, to);
-            world.playSound(null, pos, wax ? SoundEvents.ENTITY_SLIME_SQUISH : SoundEvents.ENTITY_ITEMFRAME_REMOVE_ITEM,
-                    SoundCategory.BLOCKS, 1.0F, wax ? 1.2F : 0.8F);
+            com.futuremcadditional.advancement.MechanicTrigger.award(player, wax ? "wax_copper" : unwax ? "wax_off" : "scrape_copper");
+            world.playSound(null, pos, com.futuremcadditional.registry.ModSounds.get(wax ? "item.honeycomb.wax_on" : unwax ? "item.axe.wax_off" : "item.axe.scrape"),
+                    SoundCategory.BLOCKS, 1.0F, 1.0F);
             if (wax) {
                 if (!player.capabilities.isCreativeMode) {
                     stack.shrink(1);
@@ -276,6 +281,7 @@ public class ModEvents {
             }
         } else {
             world.setBlockState(pos, ModBlocks.MUD.getDefaultState(), 3);
+            com.futuremcadditional.advancement.MechanicTrigger.award(player, "make_mud");
             if (!player.capabilities.isCreativeMode) {
                 stack.shrink(1);
                 ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
@@ -312,7 +318,7 @@ public class ModEvents {
         if (!player.canPlayerEdit(pos, event.getFace(), stack)) {
             return; // приват-зони (FTB Utilities тощо) і пригодницький режим
         }
-        world.playSound(player, pos, SoundEvents.BLOCK_WOOD_HIT, SoundCategory.BLOCKS, 1.0F, 1.0F);
+        world.playSound(player, pos, com.futuremcadditional.registry.ModSounds.get("item.axe.strip"), SoundCategory.BLOCKS, 1.0F, 1.0F);
         if (!world.isRemote) {
             world.setBlockState(pos, stripped.getDefaultState()
                     .withProperty(BlockRotatedPillar.AXIS, state.getValue(BlockRotatedPillar.AXIS)), 11);
@@ -451,9 +457,14 @@ public class ModEvents {
         BlockPos top = rod.up();
         if (!top.equals(at)) {
             event.setCanceled(true);
-            // конструктор EntityLightningBolt уже підпалив точку удару і до 4 випадкових блоків у кубі 3×3×3 навколо
+            // конструктор EntityLightningBolt уже підпалив точку удару і до 4 випадкових блоків у кубі 3×3×3 навколо.
+            // Гасимо лише щойно поставлений вогонь (AGE 0): вогонь, що вже горів (камін на незераку), з часом старіє.
             for (BlockPos p : BlockPos.getAllInBoxMutable(at.add(-1, -1, -1), at.add(1, 1, 1))) {
-                if (world.isBlockLoaded(p) && world.getBlockState(p).getBlock() == Blocks.FIRE) {
+                if (!world.isBlockLoaded(p)) {
+                    continue;
+                }
+                IBlockState fire = world.getBlockState(p);
+                if (fire.getBlock() == Blocks.FIRE && fire.getValue(net.minecraft.block.BlockFire.AGE) == 0) {
                     world.setBlockToAir(p);
                 }
             }
@@ -461,5 +472,10 @@ public class ModEvents {
             return;
         }
         com.futuremcadditional.block.BlockLightningRod.afterStrike(world, top);
+        for (EntityPlayer p : world.playerEntities) { // свідки удару в громовідвід
+            if (p.getDistanceSqToCenter(top) <= 64.0D * 64.0D) {
+                com.futuremcadditional.advancement.MechanicTrigger.award(p, "lightning_rod");
+            }
+        }
     }
 }

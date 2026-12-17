@@ -88,8 +88,8 @@ public class BlockChiseledBookshelf extends BlockFacingWood {
     public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand,
                                     EnumFacing facing, float hitX, float hitY, float hitZ) {
         EnumFacing front = state.getValue(FACING);
-        if (facing != front) {
-            return false;
+        if (facing != front || !player.capabilities.allowEdit) {
+            return false; // у пригодницькому режимі предмети з полиць не беруть і не кладуть
         }
         TileEntity te = world.getTileEntity(pos);
         if (!(te instanceof TileEntityChiseledBookshelf)) {
@@ -108,7 +108,8 @@ public class BlockChiseledBookshelf extends BlockFacingWood {
                 if (!player.addItemStackToInventory(inSlot)) {
                     player.dropItem(inSlot, false);
                 }
-                world.playSound(null, pos, SoundEvents.ENTITY_ITEMFRAME_REMOVE_ITEM, SoundCategory.BLOCKS, 1.0F, 1.0F);
+                world.playSound(null, pos, com.futuremcadditional.registry.ModSounds.get(inSlot.getItem() == Items.ENCHANTED_BOOK ? "block.chiseled_bookshelf.pickup.enchanted"
+                        : "block.chiseled_bookshelf.pickup"), SoundCategory.BLOCKS, 1.0F, 1.0F);
             }
             return true;
         }
@@ -120,7 +121,8 @@ public class BlockChiseledBookshelf extends BlockFacingWood {
                 if (!player.capabilities.isCreativeMode) {
                     held.shrink(1);
                 }
-                world.playSound(null, pos, SoundEvents.ENTITY_ITEMFRAME_ADD_ITEM, SoundCategory.BLOCKS, 1.0F, 1.0F);
+                world.playSound(null, pos, com.futuremcadditional.registry.ModSounds.get(one.getItem() == Items.ENCHANTED_BOOK ? "block.chiseled_bookshelf.insert.enchanted"
+                        : "block.chiseled_bookshelf.insert"), SoundCategory.BLOCKS, 1.0F, 1.0F);
             }
             return true;
         }

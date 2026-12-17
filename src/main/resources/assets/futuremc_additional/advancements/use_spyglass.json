@@ -1,0 +1,23 @@
+{
+  "parent": "futuremc_additional:amethyst",
+  "display": {
+    "icon": {
+      "item": "futuremc_additional:spyglass"
+    },
+    "frame": "task",
+    "title": {
+      "translate": "advancements.futuremc_additional.use_spyglass.title"
+    },
+    "description": {
+      "translate": "advancements.futuremc_additional.use_spyglass.description"
+    }
+  },
+  "criteria": {
+    "use_spyglass": {
+      "trigger": "futuremc_additional:mechanic",
+      "conditions": {
+        "mechanic": "use_spyglass"
+      }
+    }
+  }
+}

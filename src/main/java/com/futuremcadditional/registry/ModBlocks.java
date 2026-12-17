@@ -201,7 +201,7 @@ public final class ModBlocks {
     public static final Block DECORATED_POT = register(new com.futuremcadditional.block.BlockDecoratedPot(), "decorated_pot", 0.0F, 0.0F, null, true);
 
     // ================= аметист =================
-    public static final Block AMETHYST_BLOCK = stone(new com.futuremcadditional.block.ModBlock(Material.ROCK, MapColor.PURPLE, SoundType.GLASS),
+    public static final Block AMETHYST_BLOCK = stone(new com.futuremcadditional.block.BlockAmethyst(),
             "amethyst_block", 1.5F, 1.5F);
     public static final Block BUDDING_AMETHYST = stone(new com.futuremcadditional.block.BlockBuddingAmethyst(), "budding_amethyst", 1.5F, 1.5F);
     public static final Block SMALL_AMETHYST_BUD = stone(new com.futuremcadditional.block.BlockAmethystCluster(3, 4, 1, false),

@@ -130,7 +130,7 @@ public class BlockCaveVines extends Block implements IGrowable {
             spawnAsEntity(world, pos, new ItemStack(ModBlocks.GLOW_BERRIES));
             world.setBlockState(pos, state.withProperty(BERRIES, false), 2);
         }
-        world.playSound(player, pos, SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 1.0F,
+        world.playSound(player, pos, com.futuremcadditional.registry.ModSounds.get("block.cave_vines.pick_berries"), SoundCategory.BLOCKS, 1.0F,
                 0.8F + world.rand.nextFloat() * 0.4F);
         return true;
     }
