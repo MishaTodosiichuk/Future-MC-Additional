@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "futuremc_additional:bamboo_block"
+    },
+    "axis=z": {
+      "model": "futuremc_additional:bamboo_block",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "futuremc_additional:bamboo_block",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

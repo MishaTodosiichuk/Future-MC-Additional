@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/template_fence_gate_wall_open",
+  "textures": {
+    "texture": "futuremc_additional:blocks/pale_oak_planks"
+  }
+}

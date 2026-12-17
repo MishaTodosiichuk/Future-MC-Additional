@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "futuremc_additional:weathered_cut_copper_slab",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:weathered_chiseled_copper",
+    "count": 1
+  }
+}

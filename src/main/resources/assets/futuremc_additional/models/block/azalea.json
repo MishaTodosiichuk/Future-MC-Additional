@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/template_azalea",
+  "textures": {
+    "side": "futuremc_additional:blocks/azalea_side",
+    "top": "futuremc_additional:blocks/azalea_top"
+  }
+}

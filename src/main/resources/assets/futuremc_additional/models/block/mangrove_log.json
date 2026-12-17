@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "futuremc_additional:blocks/mangrove_log_top",
+    "side": "futuremc_additional:blocks/mangrove_log"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/template_lantern",
+  "textures": {
+    "lantern": "futuremc_additional:blocks/weathered_copper_lantern"
+  }
+}

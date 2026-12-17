@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/cube_column_uv_locked_y",
+  "textures": {
+    "end": "futuremc_additional:blocks/cherry_log_top",
+    "side": "futuremc_additional:blocks/cherry_log"
+  }
+}

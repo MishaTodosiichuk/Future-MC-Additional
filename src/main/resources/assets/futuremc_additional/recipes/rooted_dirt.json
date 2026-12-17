@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:dirt",
+      "data": 0
+    },
+    {
+      "item": "futuremc_additional:hanging_roots"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:rooted_dirt",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/cube_column_horizontal",
+  "textures": {
+    "end": "futuremc_additional:blocks/pearlescent_froglight_top",
+    "side": "futuremc_additional:blocks/pearlescent_froglight_side"
+  }
+}

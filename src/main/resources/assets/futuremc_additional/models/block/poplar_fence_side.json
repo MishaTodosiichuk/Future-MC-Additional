@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/fence_side",
+  "textures": {
+    "texture": "futuremc_additional:blocks/poplar_planks"
+  }
+}

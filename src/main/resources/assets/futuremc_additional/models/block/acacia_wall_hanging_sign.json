@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/template_wall_hanging_sign",
+  "textures": {
+    "all": "futuremc_additional:blocks/acacia_hanging_sign",
+    "particle": "futuremc_additional:blocks/stripped_acacia_log"
+  }
+}

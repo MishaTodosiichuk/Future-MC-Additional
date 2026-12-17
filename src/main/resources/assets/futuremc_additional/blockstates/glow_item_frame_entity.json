@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "normal": {
+      "model": "futuremc_additional:glow_item_frame"
+    },
+    "map": {
+      "model": "futuremc_additional:glow_item_frame_map"
+    }
+  }
+}

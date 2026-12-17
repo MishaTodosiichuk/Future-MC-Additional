@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "surface=false,waterlogged=false": {
+      "model": "futuremc_additional:brain_coral_fan"
+    },
+    "surface=true,waterlogged=false": {
+      "model": "futuremc_additional:brain_coral_fan"
+    },
+    "surface=false,waterlogged=true": {
+      "model": "futuremc_additional:brain_coral_fan_water"
+    },
+    "surface=true,waterlogged=true": {
+      "model": "futuremc_additional:brain_coral_fan_water_surface"
+    }
+  }
+}

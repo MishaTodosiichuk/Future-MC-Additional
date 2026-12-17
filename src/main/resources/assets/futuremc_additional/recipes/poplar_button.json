@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "futuremc_additional:poplar_planks",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:poplar_button",
+    "count": 1
+  }
+}

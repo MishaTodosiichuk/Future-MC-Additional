@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "futuremc_additional:pale_oak_log"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:pale_oak_wood",
+    "count": 3
+  }
+}

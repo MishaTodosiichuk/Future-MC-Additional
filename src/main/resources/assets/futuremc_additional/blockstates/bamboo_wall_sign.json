@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "futuremc_additional:bamboo_wall_sign"
+    },
+    "facing=west": {
+      "model": "futuremc_additional:bamboo_wall_sign",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "futuremc_additional:bamboo_wall_sign",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "futuremc_additional:bamboo_wall_sign",
+      "y": 270
+    }
+  }
+}

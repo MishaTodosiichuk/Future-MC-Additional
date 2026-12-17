@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "futuremc_additional:short_dry_grass"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:tall_dry_grass",
+    "count": 1
+  }
+}

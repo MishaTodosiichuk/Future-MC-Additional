@@ -1,0 +1,6 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "futuremc_additional:blocks/pitcher_crop_top"
+  }
+}

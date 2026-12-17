@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "futuremc_additional:dripstone_block"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:pointed_dripstone",
+    "count": 4
+  }
+}

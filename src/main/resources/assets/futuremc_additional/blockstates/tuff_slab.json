@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=bottom,variant=default": {
+      "model": "futuremc_additional:tuff_slab"
+    },
+    "half=top,variant=default": {
+      "model": "futuremc_additional:tuff_slab_top"
+    }
+  }
+}

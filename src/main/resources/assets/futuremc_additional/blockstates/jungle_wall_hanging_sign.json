@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "futuremc_additional:jungle_wall_hanging_sign"
+    },
+    "facing=west": {
+      "model": "futuremc_additional:jungle_wall_hanging_sign",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "futuremc_additional:jungle_wall_hanging_sign",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "futuremc_additional:jungle_wall_hanging_sign",
+      "y": 270
+    }
+  }
+}

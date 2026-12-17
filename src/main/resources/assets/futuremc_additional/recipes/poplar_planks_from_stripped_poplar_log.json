@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "futuremc_additional:stripped_poplar_log"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:poplar_planks",
+    "count": 4
+  }
+}

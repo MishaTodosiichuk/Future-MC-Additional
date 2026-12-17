@@ -1,0 +1,10 @@
+{
+  "parent": "futuremc_additional:block/template_cake_with_candle",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/cake_bottom",
+    "candle": "futuremc_additional:blocks/candle",
+    "particle": "futuremc_additional:blocks/cake_side",
+    "side": "futuremc_additional:blocks/cake_side",
+    "top": "futuremc_additional:blocks/cake_top"
+  }
+}

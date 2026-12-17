@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "futuremc_additional:weathered_copper_grate"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "futuremcAdditionalWax"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:waxed_weathered_copper_grate",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/template_shelf_inventory",
+  "textures": {
+    "all": "futuremc_additional:blocks/jungle_shelf",
+    "particle": "futuremc_additional:blocks/stripped_jungle_log"
+  }
+}

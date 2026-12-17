@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "NTN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "type": "forge:ore_dict",
+      "ore": "nuggetCopper"
+    },
+    "T": {
+      "item": "futuremc_additional:copper_torch"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:copper_lantern",
+    "count": 1
+  }
+}

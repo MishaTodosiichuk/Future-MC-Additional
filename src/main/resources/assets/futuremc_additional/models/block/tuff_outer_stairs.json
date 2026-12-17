@@ -1,0 +1,9 @@
+{
+  "parent": "block/outer_stairs",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/tuff",
+    "top": "futuremc_additional:blocks/tuff",
+    "side": "futuremc_additional:blocks/tuff",
+    "particle": "futuremc_additional:blocks/tuff"
+  }
+}

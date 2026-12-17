@@ -1,0 +1,9 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/mangrove_planks",
+    "top": "futuremc_additional:blocks/mangrove_planks",
+    "side": "futuremc_additional:blocks/mangrove_planks",
+    "particle": "futuremc_additional:blocks/mangrove_planks"
+  }
+}

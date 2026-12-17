@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "futuremc_additional:stripped_pale_oak_wood"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:pale_oak_planks",
+    "count": 4
+  }
+}

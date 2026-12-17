@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,surface=false,waterlogged=false": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan"
+    },
+    "facing=north,surface=true,waterlogged=false": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan"
+    },
+    "facing=north,surface=false,waterlogged=true": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan_water"
+    },
+    "facing=north,surface=true,waterlogged=true": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan_water_surface"
+    },
+    "facing=east,surface=false,waterlogged=false": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan",
+      "y": 90
+    },
+    "facing=east,surface=true,waterlogged=false": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan",
+      "y": 90
+    },
+    "facing=east,surface=false,waterlogged=true": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan_water",
+      "y": 90
+    },
+    "facing=east,surface=true,waterlogged=true": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan_water_surface",
+      "y": 90
+    },
+    "facing=south,surface=false,waterlogged=false": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan",
+      "y": 180
+    },
+    "facing=south,surface=true,waterlogged=false": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan",
+      "y": 180
+    },
+    "facing=south,surface=false,waterlogged=true": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan_water",
+      "y": 180
+    },
+    "facing=south,surface=true,waterlogged=true": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan_water_surface",
+      "y": 180
+    },
+    "facing=west,surface=false,waterlogged=false": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan",
+      "y": 270
+    },
+    "facing=west,surface=true,waterlogged=false": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan",
+      "y": 270
+    },
+    "facing=west,surface=false,waterlogged=true": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan_water",
+      "y": 270
+    },
+    "facing=west,surface=true,waterlogged=true": {
+      "model": "futuremc_additional:dead_horn_coral_wall_fan_water_surface",
+      "y": 270
+    }
+  }
+}

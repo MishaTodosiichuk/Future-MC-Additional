@@ -1,0 +1,244 @@
+{
+  "variants": {
+    "facing=east,surface=false,tilt=full,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt",
+      "y": 90
+    },
+    "facing=east,surface=true,tilt=full,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt",
+      "y": 90
+    },
+    "facing=east,surface=false,tilt=full,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt_water",
+      "y": 90
+    },
+    "facing=east,surface=true,tilt=full,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt_water_surface",
+      "y": 90
+    },
+    "facing=east,surface=false,tilt=none,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf",
+      "y": 90
+    },
+    "facing=east,surface=true,tilt=none,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf",
+      "y": 90
+    },
+    "facing=east,surface=false,tilt=none,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water",
+      "y": 90
+    },
+    "facing=east,surface=true,tilt=none,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water_surface",
+      "y": 90
+    },
+    "facing=east,surface=false,tilt=partial,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt",
+      "y": 90
+    },
+    "facing=east,surface=true,tilt=partial,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt",
+      "y": 90
+    },
+    "facing=east,surface=false,tilt=partial,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt_water",
+      "y": 90
+    },
+    "facing=east,surface=true,tilt=partial,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt_water_surface",
+      "y": 90
+    },
+    "facing=east,surface=false,tilt=unstable,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf",
+      "y": 90
+    },
+    "facing=east,surface=true,tilt=unstable,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf",
+      "y": 90
+    },
+    "facing=east,surface=false,tilt=unstable,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water",
+      "y": 90
+    },
+    "facing=east,surface=true,tilt=unstable,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water_surface",
+      "y": 90
+    },
+    "facing=north,surface=false,tilt=full,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt"
+    },
+    "facing=north,surface=true,tilt=full,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt"
+    },
+    "facing=north,surface=false,tilt=full,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt_water"
+    },
+    "facing=north,surface=true,tilt=full,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt_water_surface"
+    },
+    "facing=north,surface=false,tilt=none,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf"
+    },
+    "facing=north,surface=true,tilt=none,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf"
+    },
+    "facing=north,surface=false,tilt=none,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water"
+    },
+    "facing=north,surface=true,tilt=none,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water_surface"
+    },
+    "facing=north,surface=false,tilt=partial,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt"
+    },
+    "facing=north,surface=true,tilt=partial,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt"
+    },
+    "facing=north,surface=false,tilt=partial,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt_water"
+    },
+    "facing=north,surface=true,tilt=partial,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt_water_surface"
+    },
+    "facing=north,surface=false,tilt=unstable,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf"
+    },
+    "facing=north,surface=true,tilt=unstable,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf"
+    },
+    "facing=north,surface=false,tilt=unstable,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water"
+    },
+    "facing=north,surface=true,tilt=unstable,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water_surface"
+    },
+    "facing=south,surface=false,tilt=full,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt",
+      "y": 180
+    },
+    "facing=south,surface=true,tilt=full,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt",
+      "y": 180
+    },
+    "facing=south,surface=false,tilt=full,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt_water",
+      "y": 180
+    },
+    "facing=south,surface=true,tilt=full,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt_water_surface",
+      "y": 180
+    },
+    "facing=south,surface=false,tilt=none,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf",
+      "y": 180
+    },
+    "facing=south,surface=true,tilt=none,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf",
+      "y": 180
+    },
+    "facing=south,surface=false,tilt=none,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water",
+      "y": 180
+    },
+    "facing=south,surface=true,tilt=none,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water_surface",
+      "y": 180
+    },
+    "facing=south,surface=false,tilt=partial,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt",
+      "y": 180
+    },
+    "facing=south,surface=true,tilt=partial,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt",
+      "y": 180
+    },
+    "facing=south,surface=false,tilt=partial,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt_water",
+      "y": 180
+    },
+    "facing=south,surface=true,tilt=partial,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt_water_surface",
+      "y": 180
+    },
+    "facing=south,surface=false,tilt=unstable,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf",
+      "y": 180
+    },
+    "facing=south,surface=true,tilt=unstable,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf",
+      "y": 180
+    },
+    "facing=south,surface=false,tilt=unstable,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water",
+      "y": 180
+    },
+    "facing=south,surface=true,tilt=unstable,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water_surface",
+      "y": 180
+    },
+    "facing=west,surface=false,tilt=full,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt",
+      "y": 270
+    },
+    "facing=west,surface=true,tilt=full,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt",
+      "y": 270
+    },
+    "facing=west,surface=false,tilt=full,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt_water",
+      "y": 270
+    },
+    "facing=west,surface=true,tilt=full,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_full_tilt_water_surface",
+      "y": 270
+    },
+    "facing=west,surface=false,tilt=none,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf",
+      "y": 270
+    },
+    "facing=west,surface=true,tilt=none,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf",
+      "y": 270
+    },
+    "facing=west,surface=false,tilt=none,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water",
+      "y": 270
+    },
+    "facing=west,surface=true,tilt=none,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water_surface",
+      "y": 270
+    },
+    "facing=west,surface=false,tilt=partial,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt",
+      "y": 270
+    },
+    "facing=west,surface=true,tilt=partial,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt",
+      "y": 270
+    },
+    "facing=west,surface=false,tilt=partial,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt_water",
+      "y": 270
+    },
+    "facing=west,surface=true,tilt=partial,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_partial_tilt_water_surface",
+      "y": 270
+    },
+    "facing=west,surface=false,tilt=unstable,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf",
+      "y": 270
+    },
+    "facing=west,surface=true,tilt=unstable,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf",
+      "y": 270
+    },
+    "facing=west,surface=false,tilt=unstable,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water",
+      "y": 270
+    },
+    "facing=west,surface=true,tilt=unstable,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_water_surface",
+      "y": 270
+    }
+  }
+}

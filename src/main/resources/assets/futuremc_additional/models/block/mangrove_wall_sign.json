@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/template_wall_sign",
+  "textures": {
+    "all": "futuremc_additional:blocks/mangrove_sign",
+    "particle": "futuremc_additional:blocks/mangrove_planks"
+  }
+}

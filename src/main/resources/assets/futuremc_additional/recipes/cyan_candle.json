@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "futuremc_additional:candle"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "dyeCyan"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:cyan_candle",
+    "count": 1
+  }
+}

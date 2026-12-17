@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/fence_inventory",
+  "textures": {
+    "texture": "futuremc_additional:blocks/mangrove_planks"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/leaves",
+  "textures": {
+    "all": "futuremc_additional:blocks/mangrove_leaves"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "block/upper_slab",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/cherry_planks",
+    "top": "futuremc_additional:blocks/cherry_planks",
+    "side": "futuremc_additional:blocks/cherry_planks",
+    "particle": "futuremc_additional:blocks/cherry_planks"
+  }
+}

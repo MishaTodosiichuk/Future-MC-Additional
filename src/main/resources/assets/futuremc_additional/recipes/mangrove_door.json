@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "futuremc_additional:mangrove_planks"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:mangrove_door",
+    "count": 3
+  }
+}

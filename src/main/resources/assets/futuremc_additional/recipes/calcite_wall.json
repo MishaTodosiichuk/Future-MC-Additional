@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "futuremc_additional:calcite"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:calcite_wall",
+    "count": 6
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/template_attached_hanging_sign_rot_1",
+  "textures": {
+    "all": "futuremc_additional:blocks/jungle_hanging_sign",
+    "particle": "futuremc_additional:blocks/stripped_jungle_log"
+  }
+}

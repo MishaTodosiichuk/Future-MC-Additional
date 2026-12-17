@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "futuremc_additional:decorated_pot"
+    },
+    "facing=east": {
+      "model": "futuremc_additional:decorated_pot",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "futuremc_additional:decorated_pot",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "futuremc_additional:decorated_pot",
+      "y": 270
+    }
+  }
+}

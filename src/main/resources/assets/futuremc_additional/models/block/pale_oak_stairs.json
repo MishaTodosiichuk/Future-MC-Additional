@@ -1,0 +1,9 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/pale_oak_planks",
+    "top": "futuremc_additional:blocks/pale_oak_planks",
+    "side": "futuremc_additional:blocks/pale_oak_planks",
+    "particle": "futuremc_additional:blocks/pale_oak_planks"
+  }
+}

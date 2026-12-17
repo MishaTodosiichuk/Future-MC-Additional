@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "futuremc_additional:brown_candle_cake"
+    },
+    "lit=true": {
+      "model": "futuremc_additional:brown_candle_cake_lit"
+    }
+  }
+}

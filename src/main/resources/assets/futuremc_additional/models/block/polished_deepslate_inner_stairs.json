@@ -1,0 +1,9 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/polished_deepslate",
+    "top": "futuremc_additional:blocks/polished_deepslate",
+    "side": "futuremc_additional:blocks/polished_deepslate",
+    "particle": "futuremc_additional:blocks/polished_deepslate"
+  }
+}

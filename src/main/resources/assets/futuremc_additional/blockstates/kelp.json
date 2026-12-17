@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "surface=false,tip=true": {
+      "model": "futuremc_additional:kelp_water"
+    },
+    "surface=true,tip=true": {
+      "model": "futuremc_additional:kelp_water_surface"
+    },
+    "surface=false,tip=false": {
+      "model": "futuremc_additional:kelp_plant_water"
+    },
+    "surface=true,tip=false": {
+      "model": "futuremc_additional:kelp_plant_water_surface"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "futuremc_additional:blocks/horn_coral_block"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/template_three_candles",
+  "textures": {
+    "all": "futuremc_additional:blocks/black_candle",
+    "particle": "futuremc_additional:blocks/black_candle"
+  }
+}

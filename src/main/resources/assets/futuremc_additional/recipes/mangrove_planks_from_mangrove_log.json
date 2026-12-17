@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "futuremc_additional:mangrove_log"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:mangrove_planks",
+    "count": 4
+  }
+}

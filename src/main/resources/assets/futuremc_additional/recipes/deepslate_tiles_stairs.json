@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "futuremc_additional:deepslate_tiles"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:deepslate_tiles_stairs",
+    "count": 4
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "futuremc_additional:pale_oak_planks"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:pale_oak_slab",
+    "count": 6,
+    "data": 0
+  }
+}

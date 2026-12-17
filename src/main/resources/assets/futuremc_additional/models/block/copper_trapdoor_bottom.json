@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/template_trapdoor_bottom",
+  "textures": {
+    "texture": "futuremc_additional:blocks/copper_trapdoor"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "futuremc_additional:exposed_copper_chain"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "futuremcAdditionalWax"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:waxed_exposed_copper_chain",
+    "count": 1
+  }
+}

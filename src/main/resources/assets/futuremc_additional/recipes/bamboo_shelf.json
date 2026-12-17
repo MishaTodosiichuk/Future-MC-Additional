@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "   ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "futuremc_additional:stripped_bamboo_block",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:bamboo_shelf",
+    "count": 6
+  }
+}

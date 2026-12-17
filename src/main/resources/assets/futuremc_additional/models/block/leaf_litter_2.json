@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/template_leaf_litter_2",
+  "textures": {
+    "texture": "futuremc_additional:blocks/leaf_litter"
+  }
+}

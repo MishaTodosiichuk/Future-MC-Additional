@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRR",
+    "RRR",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "futuremc_additional:resin_clump"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:resin_block",
+    "count": 1
+  }
+}

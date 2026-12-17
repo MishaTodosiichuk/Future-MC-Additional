@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "futuremc_additional:bamboo_mosaic"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:bamboo_mosaic_slab",
+    "count": 6,
+    "data": 0
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "N",
+    "C",
+    "S"
+  ],
+  "key": {
+    "N": {
+      "type": "forge:ore_dict",
+      "ore": "nuggetCopper"
+    },
+    "C": {
+      "item": "minecraft:coal",
+      "data": 32767
+    },
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "stickWood"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:copper_torch",
+    "count": 4
+  }
+}

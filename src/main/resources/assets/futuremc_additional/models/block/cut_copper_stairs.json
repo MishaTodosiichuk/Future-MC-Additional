@@ -1,0 +1,9 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/cut_copper",
+    "top": "futuremc_additional:blocks/cut_copper",
+    "side": "futuremc_additional:blocks/cut_copper",
+    "particle": "futuremc_additional:blocks/cut_copper"
+  }
+}

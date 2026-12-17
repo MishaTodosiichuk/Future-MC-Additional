@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/template_hanging_sign_rot_2",
+  "textures": {
+    "all": "futuremc_additional:blocks/pale_oak_hanging_sign",
+    "particle": "futuremc_additional:blocks/stripped_pale_oak_log"
+  }
+}

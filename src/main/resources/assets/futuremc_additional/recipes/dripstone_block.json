@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CT",
+    "TC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:cobblestone"
+    },
+    "T": {
+      "item": "minecraft:hardened_clay"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:dripstone_block",
+    "count": 4
+  }
+}

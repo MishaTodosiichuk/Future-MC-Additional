@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "futuremc_additional:amethyst_shard"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:amethyst_block",
+    "count": 1
+  }
+}

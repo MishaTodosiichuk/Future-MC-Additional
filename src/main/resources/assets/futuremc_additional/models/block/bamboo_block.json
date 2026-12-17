@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "futuremc_additional:blocks/bamboo_block_top",
+    "side": "futuremc_additional:blocks/bamboo_block"
+  }
+}

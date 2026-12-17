@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "KKK",
+    "KKK",
+    "KKK"
+  ],
+  "key": {
+    "K": {
+      "item": "futuremc_additional:dried_kelp"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:dried_kelp_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:tallgrass",
+      "data": 1
+    },
+    {
+      "item": "minecraft:tallgrass",
+      "data": 1
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "treeLeaves"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:bush",
+    "count": 1
+  }
+}

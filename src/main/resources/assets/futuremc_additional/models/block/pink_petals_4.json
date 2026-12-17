@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/flowerbed_4",
+  "textures": {
+    "flowerbed": "futuremc_additional:blocks/pink_petals",
+    "stem": "futuremc_additional:blocks/pink_petals_stem"
+  }
+}

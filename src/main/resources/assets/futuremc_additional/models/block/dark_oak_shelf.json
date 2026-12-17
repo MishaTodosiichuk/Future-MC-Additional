@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/template_shelf",
+  "textures": {
+    "all": "futuremc_additional:blocks/dark_oak_shelf",
+    "particle": "futuremc_additional:blocks/stripped_dark_oak_log"
+  }
+}

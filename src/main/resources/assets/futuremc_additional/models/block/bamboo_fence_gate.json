@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/template_custom_fence_gate",
+  "textures": {
+    "particle": "futuremc_additional:blocks/bamboo_fence_gate_particle",
+    "texture": "futuremc_additional:blocks/bamboo_fence_gate"
+  }
+}

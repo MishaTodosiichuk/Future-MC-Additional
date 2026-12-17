@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/coral_fan",
+  "textures": {
+    "fan": "futuremc_additional:blocks/bubble_coral_fan"
+  }
+}

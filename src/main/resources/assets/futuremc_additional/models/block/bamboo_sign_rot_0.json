@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/template_sign_rot_0",
+  "textures": {
+    "all": "futuremc_additional:blocks/bamboo_sign",
+    "particle": "futuremc_additional:blocks/bamboo_planks"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "berries=false,tip=true": {
+      "model": "futuremc_additional:cave_vines"
+    },
+    "berries=true,tip=true": {
+      "model": "futuremc_additional:cave_vines_lit"
+    },
+    "berries=false,tip=false": {
+      "model": "futuremc_additional:cave_vines_plant"
+    },
+    "berries=true,tip=false": {
+      "model": "futuremc_additional:cave_vines_plant_lit"
+    }
+  }
+}

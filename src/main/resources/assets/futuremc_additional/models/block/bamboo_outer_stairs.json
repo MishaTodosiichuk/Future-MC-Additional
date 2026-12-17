@@ -1,0 +1,9 @@
+{
+  "parent": "block/outer_stairs",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/bamboo_planks",
+    "top": "futuremc_additional:blocks/bamboo_planks",
+    "side": "futuremc_additional:blocks/bamboo_planks",
+    "particle": "futuremc_additional:blocks/bamboo_planks"
+  }
+}

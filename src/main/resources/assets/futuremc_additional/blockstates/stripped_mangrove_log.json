@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "futuremc_additional:stripped_mangrove_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "futuremc_additional:stripped_mangrove_log"
+    },
+    "axis=z": {
+      "model": "futuremc_additional:stripped_mangrove_log_horizontal",
+      "x": 90
+    }
+  }
+}

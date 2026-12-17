@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "C"
+  ],
+  "key": {
+    "C": {
+      "item": "futuremc_additional:pale_moss_carpet"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:pale_hanging_moss",
+    "count": 2
+  }
+}

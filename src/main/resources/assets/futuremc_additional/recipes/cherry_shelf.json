@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "   ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "futuremc_additional:stripped_cherry_log",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:cherry_shelf",
+    "count": 6
+  }
+}

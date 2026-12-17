@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "futuremc_additional:blocks/poplar_log",
+    "side": "futuremc_additional:blocks/poplar_log"
+  }
+}

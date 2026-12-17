@@ -1,0 +1,9 @@
+{
+  "parent": "block/half_slab",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/bamboo_mosaic",
+    "top": "futuremc_additional:blocks/bamboo_mosaic",
+    "side": "futuremc_additional:blocks/bamboo_mosaic",
+    "particle": "futuremc_additional:blocks/bamboo_mosaic"
+  }
+}

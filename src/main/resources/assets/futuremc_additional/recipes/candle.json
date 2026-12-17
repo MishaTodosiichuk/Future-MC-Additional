@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "H"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "H": {
+      "item": "futuremc:honeycomb"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:candle",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "minecraft:item_exists",
+      "item": "futuremc:honeycomb"
+    }
+  ]
+}

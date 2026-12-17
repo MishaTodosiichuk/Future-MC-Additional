@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/tinted_cross",
+  "textures": {
+    "cross": "futuremc_additional:blocks/bush"
+  }
+}

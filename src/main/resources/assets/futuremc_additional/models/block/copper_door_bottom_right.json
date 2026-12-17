@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/door_bottom_right",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/copper_door_bottom",
+    "top": "futuremc_additional:blocks/copper_door_top"
+  }
+}

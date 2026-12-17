@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "futuremc_additional:pale_hanging_moss"
+    },
+    "tip=true": {
+      "model": "futuremc_additional:pale_hanging_moss_tip"
+    }
+  }
+}

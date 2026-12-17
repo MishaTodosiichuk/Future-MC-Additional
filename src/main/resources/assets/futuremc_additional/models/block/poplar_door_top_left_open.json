@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/door_top_left_open",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/poplar_door_bottom",
+    "top": "futuremc_additional:blocks/poplar_door_top"
+  }
+}

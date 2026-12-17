@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/template_lightning_rod",
+  "textures": {
+    "texture": "futuremc_additional:blocks/exposed_lightning_rod"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:red_flower",
+      "data": 7
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:pink_petals",
+    "count": 4
+  }
+}

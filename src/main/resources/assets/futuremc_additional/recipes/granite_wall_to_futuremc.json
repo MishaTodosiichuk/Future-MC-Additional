@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "minecraft:item_exists",
+      "item": "futuremc:granite_wall"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "futuremc_additional:granite_wall"
+    }
+  ],
+  "result": {
+    "item": "futuremc:granite_wall",
+    "count": 1
+  }
+}

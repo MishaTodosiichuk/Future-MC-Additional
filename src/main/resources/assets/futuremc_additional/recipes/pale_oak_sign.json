@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    " X "
+  ],
+  "key": {
+    "#": {
+      "item": "futuremc_additional:pale_oak_planks",
+      "data": 0
+    },
+    "X": {
+      "type": "forge:ore_dict",
+      "ore": "stickWood"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:pale_oak_sign",
+    "count": 3
+  }
+}

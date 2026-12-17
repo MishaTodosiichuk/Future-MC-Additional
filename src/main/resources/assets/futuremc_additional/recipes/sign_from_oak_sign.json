@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "futuremc_additional:oak_sign"
+    }
+  ],
+  "result": {
+    "item": "minecraft:sign",
+    "count": 1
+  }
+}

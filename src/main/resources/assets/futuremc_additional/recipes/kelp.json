@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "futuremc_additional:seagrass"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:kelp",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/custom_fence_side_north",
+  "textures": {
+    "texture": "futuremc_additional:blocks/bamboo_fence"
+  }
+}

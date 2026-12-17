@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/pointed_dripstone",
+  "textures": {
+    "cross": "futuremc_additional:blocks/pointed_dripstone_up_base"
+  }
+}

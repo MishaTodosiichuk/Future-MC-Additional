@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X X",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "futuremc_additional:stripped_bamboo_block",
+      "data": 0
+    },
+    "X": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:bamboo_hanging_sign",
+    "count": 6
+  }
+}

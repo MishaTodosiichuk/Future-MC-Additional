@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "surface=false": {
+      "model": "futuremc_additional:seagrass_water"
+    },
+    "surface=true": {
+      "model": "futuremc_additional:seagrass_water_surface"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,surface=false,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_stem",
+      "y": 90
+    },
+    "facing=east,surface=true,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_stem",
+      "y": 90
+    },
+    "facing=east,surface=false,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_stem_water",
+      "y": 90
+    },
+    "facing=east,surface=true,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_stem_water_surface",
+      "y": 90
+    },
+    "facing=north,surface=false,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_stem"
+    },
+    "facing=north,surface=true,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_stem"
+    },
+    "facing=north,surface=false,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_stem_water"
+    },
+    "facing=north,surface=true,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_stem_water_surface"
+    },
+    "facing=south,surface=false,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_stem",
+      "y": 180
+    },
+    "facing=south,surface=true,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_stem",
+      "y": 180
+    },
+    "facing=south,surface=false,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_stem_water",
+      "y": 180
+    },
+    "facing=south,surface=true,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_stem_water_surface",
+      "y": 180
+    },
+    "facing=west,surface=false,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_stem",
+      "y": 270
+    },
+    "facing=west,surface=true,waterlogged=false": {
+      "model": "futuremc_additional:big_dripleaf_stem",
+      "y": 270
+    },
+    "facing=west,surface=false,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_stem_water",
+      "y": 270
+    },
+    "facing=west,surface=true,waterlogged=true": {
+      "model": "futuremc_additional:big_dripleaf_stem_water_surface",
+      "y": 270
+    }
+  }
+}

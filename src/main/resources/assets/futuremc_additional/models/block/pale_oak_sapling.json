@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "futuremc_additional:blocks/pale_oak_sapling"
+  }
+}

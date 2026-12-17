@@ -1,0 +1,9 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/calcite",
+    "top": "futuremc_additional:blocks/calcite",
+    "side": "futuremc_additional:blocks/calcite",
+    "particle": "futuremc_additional:blocks/calcite"
+  }
+}

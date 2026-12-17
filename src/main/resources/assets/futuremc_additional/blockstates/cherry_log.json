@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "futuremc_additional:cherry_log_x"
+    },
+    "axis=y": {
+      "model": "futuremc_additional:cherry_log_y"
+    },
+    "axis=z": {
+      "model": "futuremc_additional:cherry_log_z"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "futuremc_additional:stripped_poplar_log"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:stripped_poplar_wood",
+    "count": 3
+  }
+}

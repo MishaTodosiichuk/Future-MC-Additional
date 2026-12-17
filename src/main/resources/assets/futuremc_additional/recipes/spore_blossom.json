@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "futuremc_additional:moss_carpet"
+    },
+    {
+      "item": "futuremc_additional:moss_carpet"
+    },
+    {
+      "item": "futuremc_additional:pink_petals"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:spore_blossom",
+    "count": 1
+  }
+}

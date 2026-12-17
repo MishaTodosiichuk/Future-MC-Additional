@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "futuremc_additional:polished_tuff"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:polished_tuff_stairs",
+    "count": 4
+  }
+}

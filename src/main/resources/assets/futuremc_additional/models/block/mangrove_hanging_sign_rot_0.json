@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/template_hanging_sign_rot_0",
+  "textures": {
+    "all": "futuremc_additional:blocks/mangrove_hanging_sign",
+    "particle": "futuremc_additional:blocks/stripped_mangrove_log"
+  }
+}

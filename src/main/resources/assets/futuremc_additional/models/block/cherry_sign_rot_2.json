@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/template_sign_rot_2",
+  "textures": {
+    "all": "futuremc_additional:blocks/cherry_sign",
+    "particle": "futuremc_additional:blocks/cherry_planks"
+  }
+}

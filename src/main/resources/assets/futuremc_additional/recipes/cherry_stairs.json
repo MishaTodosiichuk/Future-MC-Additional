@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "futuremc_additional:cherry_planks"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:cherry_stairs",
+    "count": 4
+  }
+}

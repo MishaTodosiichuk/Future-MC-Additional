@@ -1,0 +1,9 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/polished_calcite_bricks",
+    "top": "futuremc_additional:blocks/polished_calcite_bricks",
+    "side": "futuremc_additional:blocks/polished_calcite_bricks",
+    "particle": "futuremc_additional:blocks/polished_calcite_bricks"
+  }
+}

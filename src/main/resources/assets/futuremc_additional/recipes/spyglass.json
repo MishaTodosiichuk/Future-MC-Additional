@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "A",
+    "C",
+    "C"
+  ],
+  "key": {
+    "A": {
+      "item": "futuremc_additional:amethyst_shard"
+    },
+    "C": {
+      "type": "forge:ore_dict",
+      "ore": "ingotCopper"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:spyglass",
+    "count": 1
+  }
+}

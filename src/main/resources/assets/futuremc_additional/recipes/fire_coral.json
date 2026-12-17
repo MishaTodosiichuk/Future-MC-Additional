@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "futuremc_additional:fire_coral_block"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:fire_coral",
+    "count": 4
+  }
+}

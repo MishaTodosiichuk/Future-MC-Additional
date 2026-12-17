@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "futuremc_additional:cactus_flower"
+    }
+  ],
+  "result": {
+    "item": "minecraft:dye",
+    "count": 1,
+    "data": 9
+  }
+}

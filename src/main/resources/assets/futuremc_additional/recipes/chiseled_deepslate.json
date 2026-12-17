@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X",
+    "X"
+  ],
+  "key": {
+    "X": {
+      "item": "futuremc_additional:cobbled_deepslate_slab",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:chiseled_deepslate",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:sapling",
+      "data": 0
+    },
+    {
+      "item": "futuremc_additional:pink_petals"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:cherry_sapling",
+    "count": 1
+  }
+}

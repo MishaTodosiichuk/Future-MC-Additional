@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:sapling",
+      "data": 5
+    },
+    {
+      "item": "futuremc_additional:pale_moss_block"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:pale_oak_sapling",
+    "count": 1
+  }
+}

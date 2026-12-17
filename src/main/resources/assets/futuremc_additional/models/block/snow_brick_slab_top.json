@@ -1,0 +1,9 @@
+{
+  "parent": "block/upper_slab",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/snow_bricks",
+    "top": "futuremc_additional:blocks/snow_bricks",
+    "side": "futuremc_additional:blocks/snow_bricks",
+    "particle": "futuremc_additional:blocks/snow_bricks"
+  }
+}

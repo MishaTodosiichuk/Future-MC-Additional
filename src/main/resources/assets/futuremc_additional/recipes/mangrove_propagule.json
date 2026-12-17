@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:sapling",
+      "data": 3
+    },
+    {
+      "item": "futuremc_additional:mud"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:mangrove_propagule",
+    "count": 1
+  }
+}

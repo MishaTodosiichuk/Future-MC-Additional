@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/template_torch",
+  "textures": {
+    "torch": "futuremc_additional:blocks/copper_torch"
+  }
+}

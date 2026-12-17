@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/cross_emissive",
+  "textures": {
+    "cross": "futuremc_additional:blocks/firefly_bush",
+    "cross_emissive": "futuremc_additional:blocks/firefly_bush_emissive"
+  }
+}

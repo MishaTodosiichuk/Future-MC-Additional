@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/template_orientable_trapdoor_bottom",
+  "textures": {
+    "texture": "futuremc_additional:blocks/poplar_trapdoor"
+  }
+}

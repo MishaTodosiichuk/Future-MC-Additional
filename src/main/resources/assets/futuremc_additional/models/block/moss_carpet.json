@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/carpet",
+  "textures": {
+    "wool": "futuremc_additional:blocks/moss_block"
+  }
+}

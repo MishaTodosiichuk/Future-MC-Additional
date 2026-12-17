@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/template_chain",
+  "textures": {
+    "texture": "futuremc_additional:blocks/weathered_copper_chain"
+  }
+}

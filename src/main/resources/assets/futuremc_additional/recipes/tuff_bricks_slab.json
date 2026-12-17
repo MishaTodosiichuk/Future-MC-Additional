@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "futuremc_additional:tuff_bricks"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:tuff_bricks_slab",
+    "count": 6,
+    "data": 0
+  }
+}

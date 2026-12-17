@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "futuremc_additional:calcite"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:polished_calcite",
+    "count": 4
+  }
+}
