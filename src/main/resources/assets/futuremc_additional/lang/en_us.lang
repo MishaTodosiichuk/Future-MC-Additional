@@ -584,6 +584,7 @@ subtitles.block.copper_bulb.turn_on=Copper Bulb turns on
 subtitles.block.decorated_pot.insert=Decorated Pot fills
 subtitles.block.decorated_pot.insert_fail=Decorated Pot wobbles
 subtitles.block.decorated_pot.shatter=Decorated Pot shatters
+subtitles.block.dry_grass.ambient=Windy sounds
 subtitles.block.eyeblossom.close=Eyeblossom closes
 subtitles.block.eyeblossom.open=Eyeblossom opens
 subtitles.block.firefly_bush.idle=Fireflies buzz

@@ -601,6 +601,7 @@
   "block.dripstone_block.hit",
   "block.dripstone_block.place",
   "block.dripstone_block.step",
+  "block.dry_grass.ambient",
   "block.eyeblossom.close",
   "block.eyeblossom.open",
   "block.firefly_bush.idle",

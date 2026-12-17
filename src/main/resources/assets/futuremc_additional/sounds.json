@@ -3850,6 +3850,47 @@
   ],
   "subtitle": "subtitles.block.generic.footsteps"
  },
+ "block.dry_grass.ambient": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/dry_grass/wind1"
+   },
+   {
+    "name": "futuremc_additional:block/dry_grass/wind2"
+   },
+   {
+    "name": "futuremc_additional:block/dry_grass/wind3"
+   },
+   {
+    "name": "futuremc_additional:block/dry_grass/wind4"
+   },
+   {
+    "name": "futuremc_additional:block/dry_grass/wind5"
+   },
+   {
+    "name": "futuremc_additional:block/dry_grass/wind6"
+   },
+   {
+    "name": "futuremc_additional:block/dry_grass/wind7"
+   },
+   {
+    "name": "futuremc_additional:block/dry_grass/wind8"
+   },
+   {
+    "name": "futuremc_additional:block/dry_grass/wind9"
+   },
+   {
+    "name": "futuremc_additional:block/dry_grass/wind10"
+   },
+   {
+    "name": "futuremc_additional:block/dry_grass/wind11"
+   },
+   {
+    "name": "futuremc_additional:block/dry_grass/wind12"
+   }
+  ],
+  "subtitle": "subtitles.block.dry_grass.ambient"
+ },
  "block.eyeblossom.close": {
   "sounds": [
    {

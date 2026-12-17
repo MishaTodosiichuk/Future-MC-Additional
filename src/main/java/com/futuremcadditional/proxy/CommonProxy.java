@@ -17,6 +17,10 @@ public class CommonProxy {
     }
 
     /** Частинки сяйва навколо блока (вощення міді тощо); на сервері нічого. color — ParticleGlow.WAX_ON/WAX_OFF/SCRAPE. */
+    /** Звук у самого гравця, без загасання з відстанню (Level.playPlayerSound у 26.4). Лише клієнт. */
+    public void playAtPlayer(net.minecraft.util.SoundEvent sound, net.minecraft.util.SoundCategory category) {
+    }
+
     public void spawnGlow(net.minecraft.world.World world, net.minecraft.util.math.BlockPos pos, int kind) {
     }
 

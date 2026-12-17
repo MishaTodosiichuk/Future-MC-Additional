@@ -584,6 +584,7 @@ subtitles.block.copper_bulb.turn_on=Мідна жарівка вмикаєтьс
 subtitles.block.decorated_pot.insert=Оздоблений горщик заповнюється
 subtitles.block.decorated_pot.insert_fail=Оздоблений горщик хитається
 subtitles.block.decorated_pot.shatter=Оздоблений горщик розбивається
+subtitles.block.dry_grass.ambient=Вітряні звуки
 subtitles.block.eyeblossom.close=Окоцвіт закривається
 subtitles.block.eyeblossom.open=Окоцвіт розкривається
 subtitles.block.firefly_bush.idle=Світляки гудуть

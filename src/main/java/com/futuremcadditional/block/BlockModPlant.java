@@ -37,6 +37,27 @@ public class BlockModPlant extends BlockModBush implements IShearable, IGrowable
         this.replaceable = replaceable;
     }
 
+    /**
+     * Суха трава в пустелі: шум вітру, як AmbientDesertBlockSoundsPlayer.playAmbientDryGrassSounds у 26.4
+     * (1/200 за тік відображення, під травою два блоки піску чи теракоти; звучить у гравця, без загасання).
+     */
+    @Override
+    @net.minecraftforge.fml.relauncher.SideOnly(net.minecraftforge.fml.relauncher.Side.CLIENT)
+    public void randomDisplayTick(IBlockState state, World world, BlockPos pos, Random rand) {
+        if ((this == com.futuremcadditional.registry.ModBlocks.SHORT_DRY_GRASS || this == com.futuremcadditional.registry.ModBlocks.TALL_DRY_GRASS)
+                && rand.nextInt(200) == 0
+                && desertGround(world.getBlockState(pos.down())) && desertGround(world.getBlockState(pos.down(2)))) {
+            com.futuremcadditional.FutureMCAdditional.proxy.playAtPlayer(
+                    com.futuremcadditional.registry.ModSounds.get("block.dry_grass.ambient"), net.minecraft.util.SoundCategory.AMBIENT);
+        }
+    }
+
+    /** Тег triggers_ambient_desert_dry_vegetation_block_sounds: пісок (і червоний), теракота. */
+    private static boolean desertGround(IBlockState state) {
+        Block b = state.getBlock();
+        return b == Blocks.SAND || b == Blocks.HARDENED_CLAY || b == Blocks.STAINED_HARDENED_CLAY;
+    }
+
     @Override
     protected boolean canPlaceOn(IBlockAccess world, BlockPos below, IBlockState state) {
         Block b = state.getBlock();

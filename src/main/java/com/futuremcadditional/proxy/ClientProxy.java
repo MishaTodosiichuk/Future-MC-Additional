@@ -75,6 +75,12 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void playAtPlayer(net.minecraft.util.SoundEvent sound, net.minecraft.util.SoundCategory category) {
+        net.minecraft.client.Minecraft.getMinecraft().getSoundHandler().playSound(new net.minecraft.client.audio.PositionedSoundRecord(
+                sound.getSoundName(), category, 1.0F, 1.0F, false, 0, net.minecraft.client.audio.ISound.AttenuationType.NONE, 0.0F, 0.0F, 0.0F));
+    }
+
+    @Override
     public void spawnGlow(net.minecraft.world.World world, net.minecraft.util.math.BlockPos pos, int kind) {
         com.futuremcadditional.client.ParticleGlow.spawnOnFaces(world, pos, kind == 0 ? com.futuremcadditional.client.ParticleGlow.WAX_ON
                 : kind == 1 ? com.futuremcadditional.client.ParticleGlow.WAX_OFF : com.futuremcadditional.client.ParticleGlow.SCRAPE);

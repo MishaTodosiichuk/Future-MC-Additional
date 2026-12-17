@@ -1129,7 +1129,7 @@ VANILLA_SETS = {'stone': 'STONE', 'wood': 'WOOD', 'grass': 'PLANT', 'glass': 'GL
                 'anvil': 'ANVIL'}
 # звуки взаємодій, які мод програє сам (ModSounds.get)
 EXTRA_SOUNDS = """
-block.amethyst_block.chime
+block.amethyst_block.chime block.dry_grass.ambient
 block.copper_bulb.turn_on block.copper_bulb.turn_off
 block.copper_door.open block.copper_door.close block.copper_trapdoor.open block.copper_trapdoor.close
 block.bamboo_wood_door.open block.bamboo_wood_door.close block.bamboo_wood_trapdoor.open block.bamboo_wood_trapdoor.close
