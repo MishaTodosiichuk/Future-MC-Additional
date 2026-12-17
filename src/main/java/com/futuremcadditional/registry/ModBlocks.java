@@ -217,6 +217,13 @@ public final class ModBlocks {
     public static final Item SPYGLASS = item(new com.futuremcadditional.item.ItemSpyglass(), "spyglass");
     public static final Item GLOW_INK_SAC = item(new Item(), "glow_ink_sac");
     public static final Item GLOW_ITEM_FRAME = item(new com.futuremcadditional.item.ItemGlowItemFrame(), "glow_item_frame");
+
+    // ================= археологія (1.20) =================
+    public static final Block SUSPICIOUS_SAND = register(new com.futuremcadditional.block.BlockSuspicious(Blocks.SAND, "sand",
+            net.minecraft.block.material.MapColor.SAND), "suspicious_sand", 0.25F, 0.25F, "shovel", true);
+    public static final Block SUSPICIOUS_GRAVEL = register(new com.futuremcadditional.block.BlockSuspicious(Blocks.GRAVEL, "gravel",
+            net.minecraft.block.material.MapColor.STONE), "suspicious_gravel", 0.25F, 0.25F, "shovel", true);
+    public static final Item BRUSH = item(new com.futuremcadditional.item.ItemBrush(), "brush");
     /** Гончарні черепки (узори для граней горщика). */
     public static final String[] SHERDS = { "angler", "archer", "arms_up", "blade", "brewer", "burn", "danger", "explorer",
             "flow", "friend", "guster", "heart", "heartbreak", "howl", "miner", "mourner", "plenty", "prize", "scrape", "sheaf",

@@ -1,0 +1,58 @@
+{
+  "pools": [
+    {
+      "name": "archaeology0",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "futuremc_additional:archer_pottery_sherd",
+          "weight": 1,
+          "entryName": "futuremc_additional:archer_pottery_sherd"
+        },
+        {
+          "type": "item",
+          "name": "futuremc_additional:miner_pottery_sherd",
+          "weight": 1,
+          "entryName": "futuremc_additional:miner_pottery_sherd"
+        },
+        {
+          "type": "item",
+          "name": "futuremc_additional:prize_pottery_sherd",
+          "weight": 1,
+          "entryName": "futuremc_additional:prize_pottery_sherd"
+        },
+        {
+          "type": "item",
+          "name": "futuremc_additional:skull_pottery_sherd",
+          "weight": 1,
+          "entryName": "futuremc_additional:skull_pottery_sherd"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:diamond",
+          "weight": 1,
+          "entryName": "minecraft:diamond"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:tnt",
+          "weight": 1,
+          "entryName": "minecraft:tnt"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:gunpowder",
+          "weight": 1,
+          "entryName": "minecraft:gunpowder"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:emerald",
+          "weight": 1,
+          "entryName": "minecraft:emerald"
+        }
+      ]
+    }
+  ]
+}

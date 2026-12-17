@@ -46,6 +46,8 @@ public class HeiPlugin implements IModPlugin {
         info(registry, "eyeblossom", p -> p.endsWith("eyeblossom"));
         info(registry, "big_dripleaf", p -> p.equals("big_dripleaf"));
         info(registry, "glow_item_frame", p -> p.equals("glow_item_frame"));
+        info(registry, "brush", p -> p.equals("brush"));
+        info(registry, "suspicious", p -> p.startsWith("suspicious_"));
     }
 
     /** Сторінка з текстом futuremc_additional.jei.&lt;key&gt; для всіх предметів мода, чия реєстрова назва підходить. */

@@ -721,7 +721,7 @@ def main():
     if not os.path.isdir(MC):
         raise SystemExit('Не знайдено ресурсів 26.4: ' + MC)
     # чистимо згенероване
-    for d in ('blockstates', 'models', 'textures'):
+    for d in ('blockstates', 'models', 'textures', 'loot_tables'):
         shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
 
     # ---------------- повні кам'яні блоки ----------------
@@ -1110,6 +1110,7 @@ def main():
     gen_amethyst()
     gen_froglights_pot()
     gen_snow_glow()
+    gen_archaeology()
     gen_recipes()
     gen_lang()
     gen_sounds()  # бере список блоків з en_us.lang, а субтитри дописує в мовні файли
@@ -1130,6 +1131,8 @@ VANILLA_SETS = {'stone': 'STONE', 'wood': 'WOOD', 'grass': 'PLANT', 'glass': 'GL
 # звуки взаємодій, які мод програє сам (ModSounds.get)
 EXTRA_SOUNDS = """
 block.amethyst_block.chime block.dry_grass.ambient
+item.brush.brushing.generic item.brush.brushing.sand item.brush.brushing.gravel
+item.brush.brushing.sand.complete item.brush.brushing.gravel.complete
 block.copper_bulb.turn_on block.copper_bulb.turn_off
 block.copper_door.open block.copper_door.close block.copper_trapdoor.open block.copper_trapdoor.close
 block.bamboo_wood_door.open block.bamboo_wood_door.close block.bamboo_wood_trapdoor.open block.bamboo_wood_trapdoor.close
@@ -1159,6 +1162,7 @@ block.firefly_bush.idle block.eyeblossom.open block.eyeblossom.close block.cake.
 # набори звуків 26.4 для блоків, яких не покривають правила sound_set(): узято з байткоду net.minecraft.world.level.block.Blocks
 # (javap -c: BlockSoundSets.X у властивостях блока, або набір базового блока для сходів/плит/стін)
 SOUND_SETS_26 = {
+    'suspicious_sand': 'suspicious_sand', 'suspicious_gravel': 'suspicious_gravel',
     'amethyst_block': 'amethyst_block', 'budding_amethyst': 'amethyst_block',
     'small_amethyst_bud': 'small_amethyst_bud', 'medium_amethyst_bud': 'medium_amethyst_bud',
     'large_amethyst_bud': 'large_amethyst_bud', 'amethyst_cluster': 'amethyst_cluster', 'tinted_glass': 'glass',
@@ -1437,6 +1441,9 @@ ADVANCEMENTS = {
                           'Вирости пропагул під мангровим листям кістковим борошном'),
     'bonemeal_seagrass': ('bonemeal_cactus', 'seagrass', 'task', ('mechanic', 'bonemeal_seagrass'),
                           'Underwater Gardener', 'Grow seagrass with bone meal', 'Підводний садівник', 'Вирости морську траву кістковим борошном'),
+    'brush_sherd': ('root', 'brush', 'task', ('mechanic', 'brush_sherd'),
+                    'Respecting the Remnants', 'Brush a Suspicious block to obtain a Pottery Sherd', 'Спадщина',
+                    'Розчисти підозрілий блок, щоб отримати гончарний черепок'),
     'make_mud': ('root', 'mud', 'task', ('mechanic', 'make_mud'),
                  'Mud Pie', 'Turn dirt into mud with a water bottle', 'Брудна справа', 'Перетвори землю на багно пляшкою води'),
     'candle_cake': ('make_mud', 'candle', 'task', ('mechanic', 'candle_cake'),
@@ -1634,6 +1641,55 @@ def gen_snow_glow():
     for w in ('oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'bamboo', 'cherry', 'mangrove', 'pale_oak', 'poplar'):
         shutil.copyfile(os.path.join(MC, 'textures', 'gui', 'hanging_signs', w + '.png'),
                         os.path.join(OUT, 'textures', 'gui', 'hanging_signs', w + '.png'))
+
+
+# археологія 26.x: таблиці здобичі (у 1.12 — loot_tables), 26.4 -> 1.12 назви предметів
+ARCH_ITEMS = {'minecraft:suspicious_stew': None}  # у 1.12 немає — запис пропускаємо
+
+
+def arch_item(name):
+    if name in ARCH_ITEMS:
+        return ARCH_ITEMS[name]
+    if name.endswith('_pottery_sherd'):
+        return NS + ':' + name.split(':')[1]
+    return name
+
+
+def gen_archaeology():
+    """Щітка, підозрілий пісок і гравій (1.20) з чотирма стадіями розчищення, таблиці здобичі археології."""
+    S = NS + ':'
+    for b in ('suspicious_sand', 'suspicious_gravel'):
+        variants = {}
+        for i in range(4):
+            write('models/block/%s_%d.json' % (b, i), {'parent': 'block/cube_all', 'textures': {'all': btex('%s_%d' % (b, i))}})
+            variants['dusted=%d' % i] = {'model': m('%s_%d' % (b, i))}
+        blockstate(b, {'variants': variants})
+        item_parent(b, b + '_0')
+    brush_tex = tex('minecraft:item/brush')
+    for n in ('brush', 'brush_brushing_0', 'brush_brushing_1', 'brush_brushing_2'):
+        mdl = load('models/item/%s.json' % n)
+        mdl['parent'] = 'item/generated'
+        mdl['textures'] = {'layer0': brush_tex}
+        if n == 'brush':
+            # 26.4 перемикає модель за фазою руху (use_cycle, період 10 тіків); у 1.12 — властивість предмета brushing
+            mdl['overrides'] = [{'predicate': {S + 'brushing': (i + 1) * 0.25}, 'model': S + 'item/brush_brushing_%d' % i}
+                                for i in range(3)]
+        write('models/item/%s.json' % n, mdl)
+    shaped('brush', ['X', '#', 'I'], {'X': 'minecraft:feather', '#': 'ore:ingotCopper', 'I': 'minecraft:stick'}, S + 'brush')
+    for t in ('desert_pyramid', 'desert_well', 'ocean_ruin_cold'):
+        src = json.load(open(os.path.join(MC, '..', '..', 'data', 'minecraft', 'loot_table', 'archaeology', t + '.json')))
+        pools = []
+        for i, pool in enumerate(src['pools']):
+            entries = []
+            for e in pool['entries']:
+                item = arch_item(e['name'])
+                if item:
+                    entries.append({'type': 'item', 'name': item, 'weight': e.get('weight', 1), 'entryName': item})
+            pools.append({'name': 'archaeology%d' % i, 'rolls': pool.get('rolls', 1), 'entries': entries})
+        write('loot_tables/archaeology/%s.json' % t, {'pools': pools})
+    name('brush', 'Brush', 'Щітка', item=True)
+    name('suspicious_sand', 'Suspicious Sand', 'Підозрілий пісок')
+    name('suspicious_gravel', 'Suspicious Gravel', 'Підозрілий гравій')
 
 
 def gen_recipes():
@@ -1955,6 +2011,18 @@ HEI_LANG = {
     'big_dripleaf': (
         'Tilts down shortly after something stands on it, dropping it, then rises again. A redstone signal keeps it level.',
         'Невдовзі після того, як на нього стали, нахиляється й скидає вниз, а потім підіймається. Сигнал редстоуну тримає його рівно.'),
+    'brush': (
+        'Hold right-click on suspicious sand or gravel to brush it: after ten strokes the hidden item falls out and the block '
+        'turns into plain sand or gravel. Brushing other blocks does nothing.',
+        'Затисни ПКМ на підозрілому піску чи гравії, щоб розчистити його: після десяти помахів схований предмет випадає, '
+        'а блок стає звичайним піском чи гравієм. Інші блоки щітка не змінює.'),
+    'suspicious': (
+        'Only a brush gets the item out: any tool, even Silk Touch, breaks the block and loses it. Without support below it crumbles. '
+        'Suspicious sand is found under desert wells and in the walls of the shaft down to a desert pyramid\'s treasure room. '
+        'Suspicious gravel does not generate: in 26.x it is only in ruins that 1.12 does not have.',
+        'Дістати предмет можна лише щіткою: будь-який інструмент, навіть із шовковим дотиком, ламає блок разом зі знахідкою. '
+        'Без опори знизу блок розсипається. Підозрілий пісок трапляється під пустельними криницями й у стінах шахти до скарбниці '
+        'пустельної піраміди. Підозрілий гравій не генерується: у 26.x він лише в руїнах, яких у 1.12 немає.'),
     'glow_item_frame': (
         'Like an item frame, but the frame and the item in it always glow.',
         'Як рамка для предметів, але сама рамка й предмет у ній завжди світяться.'),
@@ -1962,6 +2030,11 @@ HEI_LANG = {
 
 # екран налаштувань у грі: назва й підказка кожного параметра ModConfig (англ. назва, англ. підказка, укр., укр.)
 CONFIG_LANG = {
+    'archaeology': (
+        'Suspicious sand in the world',
+        'Suspicious sand in desert pyramids (in the walls of the shaft down to the treasure room) and under desert wells. New chunks only.',
+        'Підозрілий пісок у світі',
+        'Підозрілий пісок у пустельних пірамідах (у стінах шахти до скарбниці) і під пустельними криницями. Лише нові чанки.'),
     'blockSounds': (
         'Block sounds from 26.4',
         'Minecraft 26.4 sounds for breaking, placing and walking on this mod\'s blocks, and for its doors, trapdoors and glow item frames. Off: plain 1.12 sounds, and no amethyst chime. Needs a restart.',

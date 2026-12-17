@@ -121,8 +121,8 @@ public class AdditionalTab extends CreativeTabs {
                 add(r, 3, wood + "_" + kind);
             }
         }
-        for (String n : new String[] { "chiseled_bookshelf", "lectern", "decorated_pot", "ochre_froglight", "verdant_froglight",
-                "pearlescent_froglight", "candle" }) {
+        for (String n : new String[] { "chiseled_bookshelf", "lectern", "decorated_pot", "brush", "suspicious_sand", "suspicious_gravel",
+                "ochre_froglight", "verdant_froglight", "pearlescent_froglight", "candle" }) {
             add(r, 3, n);
         }
         for (String n : ModBlocks.SHERDS) {

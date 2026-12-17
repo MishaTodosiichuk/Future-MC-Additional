@@ -83,6 +83,14 @@ public class ModConfig {
     @Config.LangKey("futuremc_additional.config.recheckOrphanLeaves")
     public static boolean recheckOrphanLeaves = false;
 
+    @Config.Comment({ "Suspicious sand in desert pyramids (in the walls of the shaft down to the treasure room) and under desert wells,",
+            "as in 26.x. Off: wells and pyramids generate as in vanilla 1.12. Affects new chunks only.",
+            "",
+            "Підозрілий пісок у пустельних пірамідах (у стінах шахти до скарбниці) і під пустельними криницями, як у 26.x.",
+            "Вимкнено: криниці й піраміди генеруються як у ванільній 1.12. Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.archaeology")
+    public static boolean archaeology = true;
+
     @Config.Comment({ "Amethyst geodes in the overworld: on average one per this many chunks (26.x uses 24).",
             "0 disables them. Affects new chunks only.",
             "",

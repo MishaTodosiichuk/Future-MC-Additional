@@ -17,7 +17,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
-@Mod(modid = FutureMCAdditional.MODID, name = "Future MC Additional", version = "1.3.0", acceptedMinecraftVersions = "[1.12.2]",
+@Mod(modid = FutureMCAdditional.MODID, name = "Future MC Additional", version = "1.4.0", acceptedMinecraftVersions = "[1.12.2]",
         dependencies = "required-after:futuremc")
 public class FutureMCAdditional {
     public static final String MODID = "futuremc_additional";
@@ -35,6 +35,8 @@ public class FutureMCAdditional {
         GameRegistry.registerTileEntity(TileEntityShelf.class, new ResourceLocation(MODID, "shelf"));
         GameRegistry.registerTileEntity(com.futuremcadditional.tileentity.TileEntityDecoratedPot.class, new ResourceLocation(MODID, "decorated_pot"));
         GameRegistry.registerTileEntity(com.futuremcadditional.tileentity.TileEntityLightningRod.class, new ResourceLocation(MODID, "lightning_rod"));
+        GameRegistry.registerTileEntity(com.futuremcadditional.tileentity.TileEntitySuspicious.class, new ResourceLocation(MODID, "suspicious"));
+        com.futuremcadditional.world.Archaeology.register();
         GameRegistry.registerTileEntity(TileEntityChiseledBookshelf.class, new ResourceLocation(MODID, "chiseled_bookshelf"));
         GameRegistry.registerTileEntity(com.futuremcadditional.tileentity.TileEntityGlowLichen.class, new ResourceLocation(MODID, "glow_lichen"));
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new ResourceLocation(MODID, "glow_item_frame"),

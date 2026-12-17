@@ -1,0 +1,23 @@
+{
+  "parent": "futuremc_additional:root",
+  "display": {
+    "icon": {
+      "item": "futuremc_additional:brush"
+    },
+    "frame": "task",
+    "title": {
+      "translate": "advancements.futuremc_additional.brush_sherd.title"
+    },
+    "description": {
+      "translate": "advancements.futuremc_additional.brush_sherd.description"
+    }
+  },
+  "criteria": {
+    "brush_sherd": {
+      "trigger": "futuremc_additional:mechanic",
+      "conditions": {
+        "mechanic": "brush_sherd"
+      }
+    }
+  }
+}

@@ -27,6 +27,8 @@ public class ClientProxy extends CommonProxy {
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityModSign.class, new ModSignRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityShelf.class, new ShelfRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityLectern.class, new LecternRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(com.futuremcadditional.tileentity.TileEntitySuspicious.class,
+                new com.futuremcadditional.client.SuspiciousRenderer());
         net.minecraftforge.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(
                 com.futuremcadditional.entity.EntityGlowItemFrame.class, com.futuremcadditional.client.RenderGlowItemFrame::new);
     }

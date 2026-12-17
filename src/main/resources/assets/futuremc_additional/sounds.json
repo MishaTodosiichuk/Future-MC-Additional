@@ -7347,6 +7347,204 @@
   ],
   "subtitle": "subtitles.block.generic.footsteps"
  },
+ "block.suspicious_gravel.break": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/break1"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/break2"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/break3"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/break4"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/break5"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/break6"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.break"
+ },
+ "block.suspicious_gravel.fall": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/step1"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/step2"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/step3"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/step4"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.fall"
+ },
+ "block.suspicious_gravel.hit": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/step1",
+    "volume": 0.8
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/step2",
+    "volume": 0.8
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/step3",
+    "volume": 0.8
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/step4",
+    "volume": 0.8
+   }
+  ],
+  "subtitle": "subtitles.block.generic.hit"
+ },
+ "block.suspicious_gravel.place": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/place1"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/place2"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/place3"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/place4"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.place"
+ },
+ "block.suspicious_gravel.step": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/step1"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/step2"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/step3"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_gravel/step4"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.footsteps"
+ },
+ "block.suspicious_sand.break": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/suspicious_sand/break1"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/break2"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/break3"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/break4"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/break5"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/break6"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.break"
+ },
+ "block.suspicious_sand.fall": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/suspicious_sand/step1"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/step2"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/step3"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/step4"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/step5"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.fall"
+ },
+ "block.suspicious_sand.hit": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/suspicious_sand/step1"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/step2"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/step3"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/step4"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/step5"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.hit"
+ },
+ "block.suspicious_sand.place": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/suspicious_sand/place1"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/place2"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/place3"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/place4"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/place5"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.place"
+ },
+ "block.suspicious_sand.step": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/suspicious_sand/step1"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/step2"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/step3"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/step4"
+   },
+   {
+    "name": "futuremc_additional:block/suspicious_sand/step5"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.footsteps"
+ },
  "block.sweet_berry_bush.break": {
   "sounds": [
    {
@@ -7974,6 +8172,118 @@
    }
   ],
   "subtitle": "subtitles.item.book.put"
+ },
+ "item.brush.brushing.generic": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:item/brush/brushing_generic1",
+    "pitch": 0.8,
+    "volume": 0.4
+   },
+   {
+    "name": "futuremc_additional:item/brush/brushing_generic2",
+    "pitch": 0.8,
+    "volume": 0.4
+   },
+   {
+    "name": "futuremc_additional:item/brush/brushing_generic3",
+    "pitch": 0.8,
+    "volume": 0.4
+   },
+   {
+    "name": "futuremc_additional:item/brush/brushing_generic4",
+    "pitch": 0.8,
+    "volume": 0.4
+   }
+  ],
+  "subtitle": "subtitles.item.brush.brushing.generic"
+ },
+ "item.brush.brushing.gravel": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:item/brush/brushing_gravel1",
+    "pitch": 0.6,
+    "volume": 0.6
+   },
+   {
+    "name": "futuremc_additional:item/brush/brushing_gravel2",
+    "pitch": 0.6,
+    "volume": 0.6
+   },
+   {
+    "name": "futuremc_additional:item/brush/brushing_gravel3",
+    "pitch": 0.6,
+    "volume": 0.6
+   },
+   {
+    "name": "futuremc_additional:item/brush/brushing_gravel4",
+    "pitch": 0.6,
+    "volume": 0.6
+   }
+  ],
+  "subtitle": "subtitles.item.brush.brushing.gravel"
+ },
+ "item.brush.brushing.gravel.complete": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:item/brush/brushing_gravel_complete1"
+   },
+   {
+    "name": "futuremc_additional:item/brush/brushing_gravel_complete2"
+   },
+   {
+    "name": "futuremc_additional:item/brush/brushing_gravel_complete3"
+   },
+   {
+    "name": "futuremc_additional:item/brush/brushing_gravel_complete4"
+   }
+  ],
+  "subtitle": "subtitles.item.brush.brushing.gravel.complete"
+ },
+ "item.brush.brushing.sand": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:item/brush/brushing_sand1",
+    "pitch": 0.6,
+    "volume": 0.6
+   },
+   {
+    "name": "futuremc_additional:item/brush/brushing_sand2",
+    "pitch": 0.6,
+    "volume": 0.6
+   },
+   {
+    "name": "futuremc_additional:item/brush/brushing_sand3",
+    "pitch": 0.6,
+    "volume": 0.6
+   },
+   {
+    "name": "futuremc_additional:item/brush/brushing_sand4",
+    "pitch": 0.6,
+    "volume": 0.6
+   }
+  ],
+  "subtitle": "subtitles.item.brush.brushing.sand"
+ },
+ "item.brush.brushing.sand.complete": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:item/brush/brush_sand_complete1"
+   },
+   {
+    "name": "futuremc_additional:item/brush/brush_sand_complete2"
+   },
+   {
+    "name": "futuremc_additional:item/brush/brush_sand_complete3"
+   },
+   {
+    "name": "futuremc_additional:item/brush/brush_sand_complete4"
+   },
+   {
+    "name": "futuremc_additional:item/brush/brush_sand_complete5"
+   }
+  ],
+  "subtitle": "subtitles.item.brush.brushing.sand.complete"
  },
  "item.crop.plant": {
   "sounds": [
