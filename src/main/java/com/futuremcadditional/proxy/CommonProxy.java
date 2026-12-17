@@ -13,7 +13,7 @@ public class CommonProxy {
     public void postInit() {
     }
 
-    /** Відкрити книгу з кафедри (лише клієнт; на сервері нічого не робить). */
+    /** Відкрити книгу з кафедри (лише клієнт; на сервері нічого не робить). player == null — локальний гравець. */
     public void openBook(EntityPlayer player, ItemStack book) {
     }
 

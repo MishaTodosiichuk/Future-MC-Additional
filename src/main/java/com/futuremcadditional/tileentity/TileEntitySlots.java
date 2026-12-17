@@ -67,9 +67,38 @@ public abstract class TileEntitySlots extends TileEntity {
         return compound;
     }
 
+    /**
+     * Клієнту — лише те, що потрібно для рендеру: без сторінок книг, вмісту шалкерів тощо. Інакше кілька полиць
+     * з книгами чи набитими шалкерами роздувають пакет чанка понад 2 МБ і гравців викидає з сервера.
+     */
     @Override
     public NBTTagCompound getUpdateTag() {
-        return this.writeToNBT(new NBTTagCompound());
+        NBTTagCompound compound = super.writeToNBT(new NBTTagCompound());
+        NonNullList<ItemStack> light = NonNullList.withSize(this.items.size(), ItemStack.EMPTY);
+        for (int i = 0; i < this.items.size(); i++) {
+            light.set(i, forClient(this.items.get(i)));
+        }
+        ItemStackHelper.saveAllItems(compound, light, true);
+        return compound;
+    }
+
+    /** Найбільший NBT предмета (у символах toString), який ще надсилаємо клієнту як є. */
+    private static final int MAX_CLIENT_TAG = 1024;
+
+    /** Копія предмета для клієнта: без важких тегів; якщо решта NBT все одно велика — без NBT взагалі. */
+    public static ItemStack forClient(ItemStack stack) {
+        if (stack.isEmpty() || !stack.hasTagCompound()) {
+            return stack;
+        }
+        ItemStack copy = stack.copy();
+        NBTTagCompound tag = copy.getTagCompound();
+        tag.removeTag("pages");
+        tag.removeTag("BlockEntityTag");
+        tag.removeTag("Items");
+        if (tag.hasNoTags() || tag.toString().length() > MAX_CLIENT_TAG) {
+            copy.setTagCompound(null);
+        }
+        return copy;
     }
 
     @Nullable

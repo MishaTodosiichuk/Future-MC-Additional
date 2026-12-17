@@ -1,6 +1,5 @@
 package com.futuremcadditional.block;
 
-import com.futuremcadditional.FutureMCAdditional;
 import com.futuremcadditional.tileentity.TileEntityLectern;
 
 import net.minecraft.block.Block;
@@ -149,8 +148,9 @@ public class BlockLectern extends Block {
             return true;
         }
 
-        if (world.isRemote) {
-            FutureMCAdditional.proxy.openBook(player, lectern.getBook());
+        // клієнти знають лише обкладинку (без сторінок); повну книгу сервер надсилає тому, хто читає, і клієнт її відкриває
+        if (!world.isRemote && player instanceof net.minecraft.entity.player.EntityPlayerMP) {
+            ((net.minecraft.entity.player.EntityPlayerMP) player).connection.sendPacket(lectern.getOpenPacket());
         }
         return true;
     }

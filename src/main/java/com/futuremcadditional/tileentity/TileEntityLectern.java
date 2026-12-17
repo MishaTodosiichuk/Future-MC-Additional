@@ -46,10 +46,13 @@ public class TileEntityLectern extends TileEntity {
         return oldState.getBlock() != newState.getBlock();
     }
 
-    // синхронізація з клієнтом (потрібна, щоб відкрити книгу на клієнті)
+    // Синхронізація з клієнтом. Усім — книга без сторінок (для рендеру досить), щоб кафедри з книгами не роздували
+    // пакет чанка. Повну книгу отримує лише гравець, який її відкриває (getOpenPacket).
     @Override
     public NBTTagCompound getUpdateTag() {
-        return this.writeToNBT(new NBTTagCompound());
+        NBTTagCompound compound = super.writeToNBT(new NBTTagCompound());
+        compound.setTag("Book", TileEntitySlots.forClient(this.book).writeToNBT(new NBTTagCompound()));
+        return compound;
     }
 
     @Nullable
@@ -58,8 +61,19 @@ public class TileEntityLectern extends TileEntity {
         return new SPacketUpdateTileEntity(this.pos, 0, this.getUpdateTag());
     }
 
+    /** Пакет для одного гравця: повна книга й прапорець «відкрити». */
+    public SPacketUpdateTileEntity getOpenPacket() {
+        NBTTagCompound compound = this.writeToNBT(new NBTTagCompound());
+        compound.setBoolean("Open", true);
+        return new SPacketUpdateTileEntity(this.pos, 0, compound);
+    }
+
     @Override
     public void onDataPacket(NetworkManager net, SPacketUpdateTileEntity pkt) {
-        this.readFromNBT(pkt.getNbtCompound());
+        NBTTagCompound compound = pkt.getNbtCompound();
+        this.readFromNBT(compound);
+        if (compound.getBoolean("Open") && !this.book.isEmpty()) {
+            com.futuremcadditional.FutureMCAdditional.proxy.openBook(null, this.book);
+        }
     }
 }
