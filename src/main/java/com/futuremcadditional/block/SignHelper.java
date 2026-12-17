@@ -53,7 +53,15 @@ public final class SignHelper {
             return r != null && r;
         }
         if (sign.isWaxed()) {
-            waxedFail(world, pos);
+            // як у 26.4: навощена табличка з клік-командами їх виконує, без команд — звук відмови.
+            // Це onBlockActivated, тобто моди приватів уже дозволили клік. Ваніль 1.12 виконує лише лицьовий бік.
+            if (!back && !sign.isSwapped() && hasClickCommands(sign.signText)) {
+                if (!world.isRemote) {
+                    sign.executeCommand(player);
+                }
+            } else {
+                waxedFail(world, pos);
+            }
             return true; // навощену табличку не редагують
         }
         if (world.isRemote) {
@@ -187,8 +195,10 @@ public final class SignHelper {
 
     /**
      * Навощена ванільна табличка (чи табличка Future MC): ПКМ порожньою рукою нічого не відкриває. Подію скасовуємо
-     * раніше за моди, що дають повторно редагувати таблички. Клік-команди з тексту такої таблички теж не виконуються:
-     * виконувати їх самим тут не можна, бо цей обробник іде раніше за моди приватів.
+     * раніше за моди, що дають повторно редагувати таблички.
+     * Табличку з клік-командами не чіпаємо: виконувати команди тут не можна (обробник іде раніше за моди приватів),
+     * тож пропускаємо подію далі — команди виконає ванільний BlockSign.onBlockActivated, якщо клік дозволять.
+     * Редагувати її однаково не вийде: relockWaxedSign знову закриє табличку.
      */
     @SubscribeEvent(priority = net.minecraftforge.fml.common.eventhandler.EventPriority.HIGH)
     public static void onWaxedSignClick(PlayerInteractEvent.RightClickBlock event) {
@@ -201,7 +211,7 @@ public final class SignHelper {
             return;
         }
         VanillaSignLook look = te.getCapability(VanillaSignLook.CAP, null);
-        if (look == null || !look.isWaxed()) {
+        if (look == null || !look.isWaxed() || hasClickCommands(((TileEntitySign) te).signText)) {
             return;
         }
         waxedFail(world, event.getPos());
@@ -222,6 +232,17 @@ public final class SignHelper {
                 VanillaSignLook.lock((TileEntitySign) te);
             }
         }
+    }
+
+    /** Чи є в тексті клік-команда — та сама перевірка, що й у TileEntitySign.executeCommand. */
+    static boolean hasClickCommands(net.minecraft.util.text.ITextComponent[] lines) {
+        for (net.minecraft.util.text.ITextComponent line : lines) {
+            net.minecraft.util.text.event.ClickEvent click = line == null ? null : line.getStyle().getClickEvent();
+            if (click != null && click.getAction() == net.minecraft.util.text.event.ClickEvent.Action.RUN_COMMAND) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private SignHelper() {}
