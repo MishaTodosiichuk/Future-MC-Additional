@@ -50,6 +50,10 @@ public class GeodeGenerator implements IWorldGenerator {
         IBlockState budding = ModBlocks.BUDDING_AMETHYST.getDefaultState();
         IBlockState calcite = ModBlocks.CALCITE.getDefaultState();
         IBlockState basalt = this.outer.getDefaultState();
+        // Спершу збираємо зміни: жеода, що зачепила б рідину (печерне озеро, лаву, водоносний шар), не ставиться,
+        // інакше рідина витекла б у порожнину. Руди, блоки інших модів і структур лишаються як є.
+        List<BlockPos> positions = new ArrayList<>();
+        List<IBlockState> states = new ArrayList<>();
         List<BlockPos> buddings = new ArrayList<>();
         for (int dx = -7; dx <= 7; dx++) {
             for (int dy = -7; dy <= 7; dy++) {
@@ -65,7 +69,10 @@ public class GeodeGenerator implements IWorldGenerator {
                         continue;
                     }
                     IBlockState old = world.getBlockState(p);
-                    if (old.getBlock() == Blocks.BEDROCK || old.getBlock().hasTileEntity(old)) {
+                    if (old.getMaterial().isLiquid()) {
+                        return;
+                    }
+                    if (!canReplace(world, p, old)) {
                         continue;
                     }
                     IBlockState s;
@@ -82,9 +89,15 @@ public class GeodeGenerator implements IWorldGenerator {
                     } else {
                         s = basalt;
                     }
-                    world.setBlockState(p, s, 2);
+                    if (old != s) {
+                        positions.add(p);
+                        states.add(s);
+                    }
                 }
             }
+        }
+        for (int i = 0; i < positions.size(); i++) {
+            world.setBlockState(positions.get(i), states.get(i), 2);
         }
         Block[] buds = { ModBlocks.SMALL_AMETHYST_BUD, ModBlocks.MEDIUM_AMETHYST_BUD, ModBlocks.LARGE_AMETHYST_BUD,
                 ModBlocks.AMETHYST_CLUSTER };
@@ -97,6 +110,24 @@ public class GeodeGenerator implements IWorldGenerator {
             }
         }
     }
+
+    /**
+     * Що жеода може вирізати: повітря, земля, гравій і камінь, зокрема кам'яні блоки інших модів, які
+     * погоджуються на заміну рудою в камені (isReplaceableOreGen). Руди, бедрок і блоки з tile entity — ні.
+     */
+    private static boolean canReplace(World world, BlockPos p, IBlockState old) {
+        Block b = old.getBlock();
+        if (b == Blocks.BEDROCK || b.hasTileEntity(old)) {
+            return false;
+        }
+        if (old.getMaterial() == net.minecraft.block.material.Material.AIR || b == Blocks.DIRT || b == Blocks.GRAVEL) {
+            return true;
+        }
+        return b.isReplaceableOreGen(old, world, p, STONE);
+    }
+
+    private static final com.google.common.base.Predicate<IBlockState> STONE =
+            net.minecraft.block.state.pattern.BlockMatcher.forBlock(Blocks.STONE);
 
     private static double sq(double v) {
         return v * v;

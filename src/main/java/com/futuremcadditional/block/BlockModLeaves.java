@@ -44,7 +44,7 @@ public class BlockModLeaves extends BlockAzaleaLeaves {
 
     /**
      * Замість BlockLeaves.updateTick (радіус 4 — замалий для крон мангра й блідого дуба).
-     * Листя, що лишилося без колоди ще до виправлення, зрідка саме позначає себе для перевірки.
+     * Листя, що лишилося без колоди ще до виправлення, зрідка саме позначає себе для перевірки (ModConfig.recheckOrphanLeaves).
      */
     @Override
     public void updateTick(World world, BlockPos pos, IBlockState state, Random rand) {
@@ -52,7 +52,7 @@ public class BlockModLeaves extends BlockAzaleaLeaves {
             return;
         }
         if (!state.getValue(CHECK_DECAY)) {
-            if (rand.nextInt(16) == 0) {
+            if (com.futuremcadditional.ModConfig.recheckOrphanLeaves && rand.nextInt(16) == 0) {
                 world.setBlockState(pos, state.withProperty(CHECK_DECAY, true), 4);
             }
             return;

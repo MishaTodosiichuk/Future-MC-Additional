@@ -51,10 +51,13 @@ public final class VanillaLeafParticles {
         int samples = mc.gameSettings.particleSetting == 1 ? SAMPLES / 2 : SAMPLES;
         int px = (int) Math.floor(player.posX), py = (int) Math.floor(player.posY), pz = (int) Math.floor(player.posZ);
         for (int i = 0; i < samples; i++) {
+            if (RAND.nextFloat() >= CHANCE) {
+                continue; // шанс — до вибору позиції: 90% вибірок не витрачають шість випадкових чисел
+            }
             int r = (i & 1) == 0 ? 16 : 32; // як у ванілі: половина ближче, половина далі
             POS.setPos(px + RAND.nextInt(r) - RAND.nextInt(r), py + RAND.nextInt(r) - RAND.nextInt(r),
                     pz + RAND.nextInt(r) - RAND.nextInt(r));
-            if (RAND.nextFloat() >= CHANCE || !world.isBlockLoaded(POS)) {
+            if (!world.isBlockLoaded(POS)) {
                 continue;
             }
             IBlockState state = world.getBlockState(POS);
