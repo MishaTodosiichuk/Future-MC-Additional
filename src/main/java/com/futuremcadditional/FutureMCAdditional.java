@@ -1,0 +1,62 @@
+package com.futuremcadditional;
+
+import org.apache.logging.log4j.Logger;
+
+import com.futuremcadditional.compat.FutureMcCompat;
+import com.futuremcadditional.proxy.CommonProxy;
+import com.futuremcadditional.registry.ModRecipes;
+import com.futuremcadditional.tileentity.TileEntityChiseledBookshelf;
+import com.futuremcadditional.tileentity.TileEntityLectern;
+import com.futuremcadditional.tileentity.TileEntityModSign;
+import com.futuremcadditional.tileentity.TileEntityShelf;
+
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.SidedProxy;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.registry.GameRegistry;
+
+@Mod(modid = FutureMCAdditional.MODID, name = "Future MC Additional", version = "1.1.0", acceptedMinecraftVersions = "[1.12.2]",
+        dependencies = "required-after:futuremc")
+public class FutureMCAdditional {
+    public static final String MODID = "futuremc_additional";
+
+    @SidedProxy(clientSide = "com.futuremcadditional.proxy.ClientProxy", serverSide = "com.futuremcadditional.proxy.CommonProxy")
+    public static CommonProxy proxy;
+
+    private static Logger log;
+
+    @Mod.EventHandler
+    public void preInit(FMLPreInitializationEvent event) {
+        log = event.getModLog();
+        GameRegistry.registerTileEntity(TileEntityLectern.class, new ResourceLocation(MODID, "lectern"));
+        GameRegistry.registerTileEntity(TileEntityModSign.class, new ResourceLocation(MODID, "sign"));
+        GameRegistry.registerTileEntity(TileEntityShelf.class, new ResourceLocation(MODID, "shelf"));
+        GameRegistry.registerTileEntity(com.futuremcadditional.tileentity.TileEntityDecoratedPot.class, new ResourceLocation(MODID, "decorated_pot"));
+        GameRegistry.registerTileEntity(com.futuremcadditional.tileentity.TileEntityLightningRod.class, new ResourceLocation(MODID, "lightning_rod"));
+        GameRegistry.registerTileEntity(TileEntityChiseledBookshelf.class, new ResourceLocation(MODID, "chiseled_bookshelf"));
+        GameRegistry.registerTileEntity(com.futuremcadditional.tileentity.TileEntityGlowLichen.class, new ResourceLocation(MODID, "glow_lichen"));
+        net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new ResourceLocation(MODID, "glow_item_frame"),
+                com.futuremcadditional.entity.EntityGlowItemFrame.class, MODID + ".glow_item_frame", 0, this, 160, Integer.MAX_VALUE, false);
+        com.futuremcadditional.sign.VanillaSignLook.register();
+        proxy.preInit();
+    }
+
+    @Mod.EventHandler
+    public void init(FMLInitializationEvent event) {
+        ModRecipes.init(log);
+        net.minecraftforge.fml.common.registry.GameRegistry.registerWorldGenerator(new com.futuremcadditional.world.GeodeGenerator(), 10);
+        FutureMcCompat.init(log);
+        proxy.init();
+    }
+
+    @Mod.EventHandler
+    public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent event) {
+        proxy.postInit();
+    }
+
+    public static Logger log() {
+        return log != null ? log : org.apache.logging.log4j.LogManager.getLogger(MODID);
+    }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "futuremc_additional",
+    "name": "Future MC Additional",
+    "description": "Addon for Future MC: deepslate, tuff, calcite and granite sets (cuttable in the Future MC stonecutter), sea pickles, seagrass, corals, moss, azalea, signs and hanging signs for every wood, buttons, pressure plates, shelves, chiseled bookshelf, bamboo wood set and lectern with Minecraft 26.4 textures.",
+    "version": "1.1.0",
+    "mcversion": "1.12.2",
+    "authorList": [],
+    "requiredMods": [
+      "futuremc"
+    ],
+    "dependencies": [
+      "futuremc"
+    ]
+  }
+]
