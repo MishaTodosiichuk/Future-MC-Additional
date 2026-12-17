@@ -99,7 +99,8 @@ public class GuiEditHangingSign extends GuiEditSign {
 
     private int editLine() {
         Object v = get(this, lineField());
-        return v instanceof Integer ? (Integer) v : 0;
+        // & 3: якщо поле визначилось не те (інший порядок полів у збірці), не впасти з ArrayIndexOutOfBounds
+        return v instanceof Integer ? (Integer) v & 3 : 0;
     }
 
     @Override

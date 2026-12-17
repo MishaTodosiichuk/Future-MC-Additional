@@ -137,6 +137,9 @@ public class BlockLectern extends Block {
         }
 
         if (player.isSneaking() && held.isEmpty()) {
+            if (!player.capabilities.allowEdit) {
+                return false; // як у ванілі 1.14+: у пригодницькому режимі книгу з кафедри не забрати
+            }
             if (!world.isRemote) {
                 ItemStack book = lectern.getBook();
                 lectern.setBook(ItemStack.EMPTY);
@@ -150,10 +153,21 @@ public class BlockLectern extends Block {
 
         // клієнти знають лише обкладинку (без сторінок); повну книгу сервер надсилає тому, хто читає, і клієнт її відкриває
         if (!world.isRemote && player instanceof net.minecraft.entity.player.EntityPlayerMP) {
-            ((net.minecraft.entity.player.EntityPlayerMP) player).connection.sendPacket(lectern.getOpenPacket());
+            // Пакет із повною книгою може бути великим. Модифікований клієнт, що шле ПКМ кілька разів за тік,
+            // змусив би сервер надсилати його щоразу, тому одному гравцю — не частіше ніж раз на OPEN_COOLDOWN тіків.
+            long now = world.getTotalWorldTime();
+            Long last = LAST_OPEN.get(player);
+            if (last == null || now - last >= OPEN_COOLDOWN || now < last) {
+                LAST_OPEN.put(player, now);
+                ((net.minecraft.entity.player.EntityPlayerMP) player).connection.sendPacket(lectern.getOpenPacket());
+            }
         }
         return true;
     }
+
+    private static final int OPEN_COOLDOWN = 10;
+    /** Лише серверний потік; слабкі ключі — гравці, що вийшли, не тримаються в пам'яті. */
+    private static final java.util.Map<EntityPlayer, Long> LAST_OPEN = new java.util.WeakHashMap<>();
 
     @Override
     public void breakBlock(World worldIn, BlockPos pos, IBlockState state) {
