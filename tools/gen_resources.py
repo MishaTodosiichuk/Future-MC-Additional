@@ -15,6 +15,7 @@ import struct
 import zlib
 import math
 import os
+import re
 import shutil
 import sys
 
@@ -1256,6 +1257,44 @@ SUBTITLES_EN = {}
 SUBTITLES_UK = {}
 
 
+def check_sounds_json(data):
+    """Ті самі перевірки, що й SoundListSerializer 1.12: одна хибна подія — і клієнт ігнорує ВЕСЬ sounds.json
+    («Invalid sounds.json», жодного звуку мода). Сервер цього файлу не читає, тож димовий тест такого не помітить."""
+    errors = []
+    for event, entry in data.items():
+        if not re.fullmatch(r'[a-z0-9_.\-/]+', event):
+            errors.append('%s: недопустима назва події' % event)
+        if not isinstance(entry.get('sounds'), list):
+            errors.append('%s: немає списку sounds' % event)
+            continue
+        if 'subtitle' in entry and not isinstance(entry['subtitle'], str):
+            errors.append('%s: subtitle не рядок' % event)
+        for x in entry['sounds']:
+            x = {'name': x} if isinstance(x, str) else x
+            name = x.get('name')
+            if not isinstance(name, str) or not name:
+                errors.append('%s: звук без name' % event)
+                continue
+            for k in ('volume', 'pitch'):
+                v = x.get(k, 1.0)
+                if not isinstance(v, (int, float)) or isinstance(v, bool) or v <= 0:
+                    errors.append('%s: %s=%r (має бути > 0)' % (event, k, v))
+            w = x.get('weight', 1)
+            if not isinstance(w, int) or isinstance(w, bool) or w <= 0:
+                errors.append('%s: weight=%r (ціле > 0)' % (event, w))
+            if not isinstance(x.get('stream', False), bool):
+                errors.append('%s: stream не bool' % event)
+            kind = x.get('type', 'file')
+            if kind not in ('file', 'event'):
+                errors.append('%s: type=%r' % (event, kind))
+            elif kind == 'file':
+                ns, _, path = name.rpartition(':')
+                if ns == NS and not os.path.isfile(os.path.join(OUT, 'sounds', path + '.ogg')):
+                    errors.append('%s: немає файлу sounds/%s.ogg' % (event, path))
+    if errors:
+        sys.exit('sounds.json не завантажиться в 1.12:\n  ' + '\n  '.join(errors))
+
+
 def gen_sounds():
     global ASSET_INDEX
     shutil.rmtree(os.path.join(OUT, 'sounds'), ignore_errors=True)
@@ -1323,6 +1362,7 @@ def gen_sounds():
     any_file = sorted(copied)[0]
     out['empty'] = {'sounds': [{'name': NS + ':' + any_file, 'volume': 0.0001}]}
     own.append('empty')
+    check_sounds_json(out)
     with open(os.path.join(OUT, 'sounds.json'), 'w') as f:
         json.dump(out, f, indent=1, sort_keys=True)
     # для Java (ModSounds): власні події, набори й блоки
