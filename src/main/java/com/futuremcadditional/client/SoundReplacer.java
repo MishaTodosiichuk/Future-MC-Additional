@@ -31,6 +31,9 @@ public final class SoundReplacer {
 
     @SubscribeEvent
     public static void onPlaySound(PlaySoundEvent event) {
+        if (!com.futuremcadditional.ModConfig.blockSounds) {
+            return;
+        }
         ISound sound = event.getSound();
         World world = Minecraft.getMinecraft().world;
         if (sound == null || world == null) {

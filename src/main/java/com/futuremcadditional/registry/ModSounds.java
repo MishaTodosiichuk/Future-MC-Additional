@@ -86,7 +86,7 @@ public final class ModSounds {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void applyBlockSounds(RegistryEvent.Register<Block> event) {
         JsonObject t = table();
-        if (!t.has("sets") || !t.has("blocks")) {
+        if (!com.futuremcadditional.ModConfig.blockSounds || !t.has("sets") || !t.has("blocks")) {
             return;
         }
         Map<String, SoundType> types = new HashMap<>();
@@ -162,7 +162,7 @@ public final class ModSounds {
         static void onStep() {
             Entity e = STEPPING.get();
             STEPPING.remove();
-            if (e == null || e.world == null) {
+            if (e == null || e.world == null || !com.futuremcadditional.ModConfig.amethystChime) {
                 return;
             }
             float[] s = STATE.computeIfAbsent(e, k -> new float[] { 0.0F, -1000.0F });

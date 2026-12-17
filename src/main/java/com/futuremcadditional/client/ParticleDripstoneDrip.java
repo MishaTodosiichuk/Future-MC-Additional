@@ -91,9 +91,11 @@ public class ParticleDripstoneDrip extends Particle {
         this.setExpired();
         // як DripstoneFallAndLandParticle у 26.4: тихий плюскіт води чи лави при падінні
         float volume = 0.3F + this.rand.nextFloat() * 0.7F;
-        this.world.playSound(this.posX, this.posY, this.posZ, com.futuremcadditional.registry.ModSounds.get(
-                this.lava ? "block.pointed_dripstone.drip_lava" : "block.pointed_dripstone.drip_water"),
-                net.minecraft.util.SoundCategory.BLOCKS, volume, 1.0F, false);
+        if (com.futuremcadditional.ModConfig.ambientSounds) {
+            this.world.playSound(this.posX, this.posY, this.posZ, com.futuremcadditional.registry.ModSounds.get(
+                    this.lava ? "block.pointed_dripstone.drip_lava" : "block.pointed_dripstone.drip_water"),
+                    net.minecraft.util.SoundCategory.BLOCKS, volume, 1.0F, false);
+        }
         if (!this.lava) {
             this.world.spawnParticle(EnumParticleTypes.WATER_SPLASH, this.posX, this.posY + 0.05D, this.posZ, 0.0D, 0.0D, 0.0D);
         } else {

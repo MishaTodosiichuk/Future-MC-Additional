@@ -1962,6 +1962,21 @@ HEI_LANG = {
 
 # екран налаштувань у грі: назва й підказка кожного параметра ModConfig (англ. назва, англ. підказка, укр., укр.)
 CONFIG_LANG = {
+    'blockSounds': (
+        'Block sounds from 26.4',
+        'Minecraft 26.4 sounds for breaking, placing and walking on this mod\'s blocks, and for its doors, trapdoors and glow item frames. Off: plain 1.12 sounds, and no amethyst chime. Needs a restart.',
+        'Звуки блоків з 26.4',
+        'Звуки Minecraft 26.4 для ламання, встановлення й кроків по блоках мода, а також його дверей, люків і рамок, що світяться. Вимкнено: звичайні звуки 1.12 і без дзвону аметисту. Потрібен перезапуск.'),
+    'amethystChime': (
+        'Amethyst chime',
+        'Chime when walking on amethyst blocks, as in 26.x.',
+        'Дзвін аметисту',
+        'Дзвін під час ходьби по аметистових блоках, як у 26.x.'),
+    'ambientSounds': (
+        'Ambient block sounds',
+        'Candle crackle, firefly bush at night, wind in dry grass, dripstone drips.',
+        'Фонові звуки блоків',
+        'Потріскування свічок, кущ світлячків уночі, вітер у сухій траві, краплі з крапельника.'),
     'exclusiveWoodRecipes': (
         'Exclusive wood recipes',
         'Vanilla sign, button, pressure plate and trapdoor recipes step aside for this mod\'s recipes of a single wood. Planks from other mods work as in vanilla.',

@@ -33,7 +33,7 @@ public class BlockFireflyBush extends BlockSimpleFlower implements IGrowable {
     @SideOnly(Side.CLIENT)
     public void randomDisplayTick(IBlockState state, World world, BlockPos pos, Random rand) {
         // дзижчання вночі під відкритим небом (FireflyBushBlock.animateTick у 26.4)
-        if (rand.nextInt(30) == 0 && world.provider.isSurfaceWorld() && world.calculateSkylightSubtracted(1.0F) >= 4
+        if (rand.nextInt(30) == 0 && com.futuremcadditional.ModConfig.ambientSounds && world.provider.isSurfaceWorld() && world.calculateSkylightSubtracted(1.0F) >= 4
                 && world.getPrecipitationHeight(pos).getY() <= pos.getY()) {
             world.playSound(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D,
                     com.futuremcadditional.registry.ModSounds.get("block.firefly_bush.idle"),

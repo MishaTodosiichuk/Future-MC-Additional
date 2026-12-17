@@ -48,6 +48,31 @@ public class ModConfig {
     @Config.LangKey("futuremc_additional.config.fallingLeaves")
     public static boolean fallingLeaves = true;
 
+    @Config.Comment({ "Minecraft 26.4 sounds for this mod's blocks: breaking, placing and footsteps (calcite, amethyst, deepslate,",
+            "copper, moss, woods...) and the sounds of its doors, trapdoors and glow item frames.",
+            "Off: the blocks use the plain vanilla 1.12 sounds (stone, wood, grass...) and the amethyst chime is gone too.",
+            "",
+            "Звуки Minecraft 26.4 для блоків мода: ламання, встановлення й кроки (кальцит, аметист, глибокосланець, мідь,",
+            "мох, дерева...) і звуки його дверей, люків і рамок, що світяться.",
+            "Вимкнено: блоки звучать звичайними звуками 1.12 (камінь, дерево, трава...), зникає й дзвін аметисту." })
+    @Config.LangKey("futuremc_additional.config.blockSounds")
+    @Config.RequiresMcRestart
+    public static boolean blockSounds = true;
+
+    @Config.Comment({ "Chime when walking on amethyst blocks and budding amethyst, as in 26.x.",
+            "",
+            "Дзвін під час ходьби по аметистових і брунькуватих аметистових блоках, як у 26.x." })
+    @Config.LangKey("futuremc_additional.config.amethystChime")
+    public static boolean amethystChime = true;
+
+    @Config.Comment({ "Ambient block sounds, as in 26.x: candle crackle, firefly bush at night, wind in dry grass,",
+            "drips from pointed dripstone. Client only.",
+            "",
+            "Фонові звуки блоків, як у 26.x: потріскування свічок, кущ світлячків уночі, вітер у сухій траві,",
+            "краплі з загостреного крапельника. Лише на клієнті." })
+    @Config.LangKey("futuremc_additional.config.ambientSounds")
+    public static boolean ambientSounds = true;
+
     @Config.Comment({ "Cherry, mangrove, pale oak and poplar leaves now and then check for a nearby log themselves and decay without one.",
             "Only needed for worlds where trees were cut before the leaf decay fix (the leaves were left hanging).",
             "Adds constant server load, so turn it on only until the old leaves are gone.",

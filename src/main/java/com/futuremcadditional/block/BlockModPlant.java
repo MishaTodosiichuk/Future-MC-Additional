@@ -45,7 +45,7 @@ public class BlockModPlant extends BlockModBush implements IShearable, IGrowable
     @net.minecraftforge.fml.relauncher.SideOnly(net.minecraftforge.fml.relauncher.Side.CLIENT)
     public void randomDisplayTick(IBlockState state, World world, BlockPos pos, Random rand) {
         if ((this == com.futuremcadditional.registry.ModBlocks.SHORT_DRY_GRASS || this == com.futuremcadditional.registry.ModBlocks.TALL_DRY_GRASS)
-                && rand.nextInt(200) == 0
+                && rand.nextInt(200) == 0 && com.futuremcadditional.ModConfig.ambientSounds
                 && desertGround(world.getBlockState(pos.down())) && desertGround(world.getBlockState(pos.down(2)))) {
             com.futuremcadditional.FutureMCAdditional.proxy.playAtPlayer(
                     com.futuremcadditional.registry.ModSounds.get("block.dry_grass.ambient"), net.minecraft.util.SoundCategory.AMBIENT);

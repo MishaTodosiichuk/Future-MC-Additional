@@ -155,7 +155,7 @@ public class BlockCandle extends Block {
             float f = rand.nextFloat();
             if (f < 0.3F) {
                 world.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, x, y, z, 0.0D, 0.0D, 0.0D);
-                if (f < 0.17F) { // потріскування, як у 26.4 (AbstractCandleBlock.addParticlesAndSound)
+                if (f < 0.17F && com.futuremcadditional.ModConfig.ambientSounds) { // потріскування, як у 26.4 (AbstractCandleBlock.addParticlesAndSound)
                     world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, com.futuremcadditional.registry.ModSounds.get("block.candle.ambient"),
                             SoundCategory.BLOCKS, 1.0F + rand.nextFloat(), rand.nextFloat() * 0.7F + 0.3F, false);
                 }
