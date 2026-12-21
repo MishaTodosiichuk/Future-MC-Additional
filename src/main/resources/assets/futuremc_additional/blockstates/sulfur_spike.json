@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "surface=false,thickness=tip_merge,vertical_direction=up,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_up_tip_merge"
+    },
+    "surface=true,thickness=tip_merge,vertical_direction=up,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_up_tip_merge"
+    },
+    "surface=false,thickness=tip_merge,vertical_direction=up,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_up_tip_merge_water"
+    },
+    "surface=true,thickness=tip_merge,vertical_direction=up,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_up_tip_merge_water_surface"
+    },
+    "surface=false,thickness=tip_merge,vertical_direction=down,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_down_tip_merge"
+    },
+    "surface=true,thickness=tip_merge,vertical_direction=down,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_down_tip_merge"
+    },
+    "surface=false,thickness=tip_merge,vertical_direction=down,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_down_tip_merge_water"
+    },
+    "surface=true,thickness=tip_merge,vertical_direction=down,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_down_tip_merge_water_surface"
+    },
+    "surface=false,thickness=tip,vertical_direction=up,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_up_tip"
+    },
+    "surface=true,thickness=tip,vertical_direction=up,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_up_tip"
+    },
+    "surface=false,thickness=tip,vertical_direction=up,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_up_tip_water"
+    },
+    "surface=true,thickness=tip,vertical_direction=up,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_up_tip_water_surface"
+    },
+    "surface=false,thickness=tip,vertical_direction=down,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_down_tip"
+    },
+    "surface=true,thickness=tip,vertical_direction=down,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_down_tip"
+    },
+    "surface=false,thickness=tip,vertical_direction=down,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_down_tip_water"
+    },
+    "surface=true,thickness=tip,vertical_direction=down,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_down_tip_water_surface"
+    },
+    "surface=false,thickness=frustum,vertical_direction=up,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_up_frustum"
+    },
+    "surface=true,thickness=frustum,vertical_direction=up,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_up_frustum"
+    },
+    "surface=false,thickness=frustum,vertical_direction=up,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_up_frustum_water"
+    },
+    "surface=true,thickness=frustum,vertical_direction=up,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_up_frustum_water_surface"
+    },
+    "surface=false,thickness=frustum,vertical_direction=down,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_down_frustum"
+    },
+    "surface=true,thickness=frustum,vertical_direction=down,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_down_frustum"
+    },
+    "surface=false,thickness=frustum,vertical_direction=down,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_down_frustum_water"
+    },
+    "surface=true,thickness=frustum,vertical_direction=down,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_down_frustum_water_surface"
+    },
+    "surface=false,thickness=middle,vertical_direction=up,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_up_middle"
+    },
+    "surface=true,thickness=middle,vertical_direction=up,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_up_middle"
+    },
+    "surface=false,thickness=middle,vertical_direction=up,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_up_middle_water"
+    },
+    "surface=true,thickness=middle,vertical_direction=up,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_up_middle_water_surface"
+    },
+    "surface=false,thickness=middle,vertical_direction=down,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_down_middle"
+    },
+    "surface=true,thickness=middle,vertical_direction=down,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_down_middle"
+    },
+    "surface=false,thickness=middle,vertical_direction=down,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_down_middle_water"
+    },
+    "surface=true,thickness=middle,vertical_direction=down,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_down_middle_water_surface"
+    },
+    "surface=false,thickness=base,vertical_direction=up,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_up_base"
+    },
+    "surface=true,thickness=base,vertical_direction=up,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_up_base"
+    },
+    "surface=false,thickness=base,vertical_direction=up,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_up_base_water"
+    },
+    "surface=true,thickness=base,vertical_direction=up,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_up_base_water_surface"
+    },
+    "surface=false,thickness=base,vertical_direction=down,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_down_base"
+    },
+    "surface=true,thickness=base,vertical_direction=down,waterlogged=false": {
+      "model": "futuremc_additional:sulfur_spike_down_base"
+    },
+    "surface=false,thickness=base,vertical_direction=down,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_down_base_water"
+    },
+    "surface=true,thickness=base,vertical_direction=down,waterlogged=true": {
+      "model": "futuremc_additional:sulfur_spike_down_base_water_surface"
+    }
+  }
+}

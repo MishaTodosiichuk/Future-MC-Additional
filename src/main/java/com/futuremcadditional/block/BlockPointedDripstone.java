@@ -52,14 +52,26 @@ public class BlockPointedDripstone extends BlockWaterloggable {
     private static final AxisAlignedBB MIDDLE = BlockCandle.box(3, 0, 3, 13, 16, 13);
     private static final AxisAlignedBB BASE = BlockCandle.box(2, 0, 2, 14, 16, 14);
 
-    private static final int MAX_GROWTH_LENGTH = 7;
     private static final int MAX_DRIP_DISTANCE = 11;
     private static final int MAX_STALAGMITE_SEARCH = 10;
     private static final float WATER_DRIP_CHANCE = 0.17578125F;
     private static final float GROWTH_CHANCE = 0.011377778F;
 
     public BlockPointedDripstone() {
-        super(Material.ROCK, MapColor.BROWN_STAINED_HARDENED_CLAY);
+        this(MapColor.BROWN_STAINED_HARDENED_CLAY);
+    }
+
+    protected int maxGrowthLength() {
+        return 7;
+    }
+
+    /** Блок, під яким росте сталактит. */
+    protected Block growthBase() {
+        return ModBlocks.DRIPSTONE_BLOCK;
+    }
+
+    protected BlockPointedDripstone(MapColor color) {
+        super(Material.ROCK, color);
         this.setSoundType(SoundType.STONE);
         this.setTickRandomly(true);
         this.setDefaultState(this.withWaterDefaults(this.blockState.getBaseState())
@@ -99,12 +111,12 @@ public class BlockPointedDripstone extends BlockWaterloggable {
 
     // ---------------- форма ----------------
 
-    private static boolean isDripstone(IBlockState state, EnumFacing dir) {
-        return state.getBlock() instanceof BlockPointedDripstone && state.getValue(TIP_DIRECTION) == dir;
+    private boolean isDripstone(IBlockState state, EnumFacing dir) {
+        return state.getBlock() == this && state.getValue(TIP_DIRECTION) == dir;
     }
 
     /** Ванільний розрахунок товщини (зрощуються завжди, як без Shift). */
-    public static Thickness thickness(IBlockAccess world, BlockPos pos, EnumFacing dir) {
+    public Thickness thickness(IBlockAccess world, BlockPos pos, EnumFacing dir) {
         BlockPos next = pos.offset(dir);
         IBlockState n = world.getBlockState(next);
         if (isDripstone(n, dir.getOpposite())) {
@@ -146,7 +158,7 @@ public class BlockPointedDripstone extends BlockWaterloggable {
     // ---------------- розміщення / опора ----------------
 
     /** Опора: твердий бік блоку з протилежного від вістря боку або такий самий крапельний камінь. */
-    private static boolean canSurvive(IBlockAccess world, BlockPos pos, EnumFacing dir) {
+    private boolean canSurvive(IBlockAccess world, BlockPos pos, EnumFacing dir) {
         BlockPos support = pos.offset(dir.getOpposite());
         IBlockState s = world.getBlockState(support);
         return s.getBlockFaceShape(world, support, dir) == BlockFaceShape.SOLID || isDripstone(s, dir);
@@ -235,7 +247,7 @@ public class BlockPointedDripstone extends BlockWaterloggable {
     // ---------------- крапання / ріст ----------------
 
     /** Корінь сталактита: найвищий блок вістрям униз; null, якщо pos не в сталактиті. */
-    private static BlockPos findRoot(IBlockAccess world, BlockPos pos) {
+    private BlockPos findRoot(IBlockAccess world, BlockPos pos) {
         BlockPos p = pos;
         for (int i = 0; i < MAX_DRIP_DISTANCE && isDripstone(world.getBlockState(p.up()), EnumFacing.DOWN); i++) {
             p = p.up();
@@ -243,7 +255,7 @@ public class BlockPointedDripstone extends BlockWaterloggable {
         return isDripstone(world.getBlockState(p), EnumFacing.DOWN) ? p : null;
     }
 
-    private static BlockPos findTip(IBlockAccess world, BlockPos root) {
+    private BlockPos findTip(IBlockAccess world, BlockPos root) {
         BlockPos p = root;
         for (int i = 0; i < MAX_DRIP_DISTANCE && isDripstone(world.getBlockState(p.down()), EnumFacing.DOWN); i++) {
             p = p.down();
@@ -274,9 +286,9 @@ public class BlockPointedDripstone extends BlockWaterloggable {
         if (rand.nextFloat() < WATER_DRIP_CHANCE) {
             fillCauldronBelow(world, tip);
         }
-        if (rand.nextFloat() < GROWTH_CHANCE && world.getBlockState(pos.up()).getBlock() == ModBlocks.DRIPSTONE_BLOCK) {
+        if (rand.nextFloat() < GROWTH_CHANCE && world.getBlockState(pos.up()).getBlock() == this.growthBase()) {
             if (rand.nextBoolean()) {
-                if (tip.getY() - pos.getY() + 1 < MAX_GROWTH_LENGTH) {
+                if (tip.getY() - pos.getY() + 1 < this.maxGrowthLength()) {
                     this.growInto(world, tip.down(), EnumFacing.DOWN);
                 }
             } else {

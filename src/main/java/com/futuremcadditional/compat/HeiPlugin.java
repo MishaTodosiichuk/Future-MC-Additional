@@ -48,6 +48,8 @@ public class HeiPlugin implements IModPlugin {
         info(registry, "glow_item_frame", p -> p.equals("glow_item_frame"));
         info(registry, "brush", p -> p.equals("brush"));
         info(registry, "chest_boat", p -> p.endsWith("_chest_boat"));
+        info(registry, "potent_sulfur", p -> p.equals("potent_sulfur"));
+        info(registry, "sulfur", p -> p.equals("sulfur") || p.equals("cinnabar") || p.equals("sulfur_spike"));
         info(registry, "suspicious", p -> p.startsWith("suspicious_"));
     }
 

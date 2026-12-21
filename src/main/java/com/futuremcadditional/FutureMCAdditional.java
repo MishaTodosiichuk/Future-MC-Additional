@@ -17,7 +17,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
-@Mod(modid = FutureMCAdditional.MODID, name = "Future MC Additional", version = "1.13.0", acceptedMinecraftVersions = "[1.12.2]",
+@Mod(modid = FutureMCAdditional.MODID, name = "Future MC Additional", version = "1.14.0", acceptedMinecraftVersions = "[1.12.2]",
         dependencies = "required-after:futuremc")
 public class FutureMCAdditional {
     public static final String MODID = "futuremc_additional";
@@ -37,6 +37,7 @@ public class FutureMCAdditional {
         GameRegistry.registerTileEntity(com.futuremcadditional.tileentity.TileEntityLightningRod.class, new ResourceLocation(MODID, "lightning_rod"));
         GameRegistry.registerTileEntity(com.futuremcadditional.tileentity.TileEntitySuspicious.class, new ResourceLocation(MODID, "suspicious"));
         com.futuremcadditional.world.Archaeology.register();
+        GameRegistry.registerTileEntity(com.futuremcadditional.tileentity.TileEntityPotentSulfur.class, new ResourceLocation(MODID, "potent_sulfur"));
         GameRegistry.registerTileEntity(TileEntityChiseledBookshelf.class, new ResourceLocation(MODID, "chiseled_bookshelf"));
         GameRegistry.registerTileEntity(com.futuremcadditional.tileentity.TileEntityGlowLichen.class, new ResourceLocation(MODID, "glow_lichen"));
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new ResourceLocation(MODID, "glow_item_frame"),
@@ -56,6 +57,7 @@ public class FutureMCAdditional {
         ModRecipes.init(log);
         net.minecraftforge.fml.common.registry.GameRegistry.registerWorldGenerator(new com.futuremcadditional.world.GeodeGenerator(), 10);
         // якомога пізніше: після руд усіх модів
+        net.minecraftforge.fml.common.registry.GameRegistry.registerWorldGenerator(new com.futuremcadditional.world.SulfurCaves(), 999999);
         net.minecraftforge.fml.common.registry.GameRegistry.registerWorldGenerator(new com.futuremcadditional.world.DeepslateGenerator(), 1000000);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.futuremcadditional.world.OceanRuins.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.futuremcadditional.world.TrailRuins.class);

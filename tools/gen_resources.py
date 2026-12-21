@@ -737,6 +737,9 @@ def main():
             'tuff_bricks', 'chiseled_tuff', 'chiseled_tuff_bricks', 'polished_calcite', 'polished_calcite_bricks',
             'moss_block', 'pale_moss_block', 'bamboo_planks', 'bamboo_mosaic', 'mud', 'packed_mud', 'mud_bricks',
             'resin_block', 'resin_bricks', 'chiseled_resin_bricks']
+    for s_ in ('sulfur', 'cinnabar'):
+        full += [s_, 'polished_' + s_, s_ + '_bricks', 'chiseled_' + s_]
+    full.append('potent_sulfur')
     for b in full:
         simple_block(b)
     pillar_block('calcite_pillar', btex('calcite_pillar_top'), btex('calcite_pillar_side'))
@@ -764,6 +767,9 @@ def main():
         ('mud_bricks', 'mud_brick_stairs', 'mud_brick_slab', 'mud_brick_wall'),
         ('resin_bricks', 'resin_brick_stairs', 'resin_brick_slab', 'resin_brick_wall'),
     ]
+    for s_ in ('sulfur', 'cinnabar'):
+        for base, v in ((s_, s_), ('polished_' + s_, 'polished_' + s_), (s_ + '_bricks', s_ + '_brick')):
+            sets.append((base, v + '_stairs', v + '_slab', v + '_wall'))
     for base, st, sl, wa in sets:
         t = btex(base)
         gen_stairs(st, t, t, t)
@@ -944,14 +950,15 @@ def main():
 
     # ---------------- крапельний камінь ----------------
     simple_block('dripstone_block')
-    dv = {}
-    for th in ('tip_merge', 'tip', 'frustum', 'middle', 'base'):
-        for d in ('up', 'down'):
-            mname = 'pointed_dripstone_%s_%s' % (d, th)
-            dry = bs_ref(port_block_model(mname))
-            dv.update(water_variants(dry, mname, mname + '_water', 'thickness=%s,vertical_direction=%s' % (th, d)))
-    blockstate('pointed_dripstone', {'variants': dv})
-    item_from_26('pointed_dripstone')
+    for spike in ('pointed_dripstone', 'sulfur_spike'):
+        dv = {}
+        for th in ('tip_merge', 'tip', 'frustum', 'middle', 'base'):
+            for d in ('up', 'down'):
+                mname = '%s_%s_%s' % (spike, d, th)
+                dry = bs_ref(port_block_model(mname))
+                dv.update(water_variants(dry, mname, mname + '_water', 'thickness=%s,vertical_direction=%s' % (th, d)))
+        blockstate(spike, {'variants': dv})
+        item_from_26(spike)
 
     # ---------------- корали ----------------
     for c in CORALS:
@@ -1120,6 +1127,7 @@ def main():
     gen_archaeology()
     gen_ocean_ruins()
     gen_trail_ruins()
+    gen_springs()
     gen_boats_pots()
     gen_recipes()
     gen_lang()
@@ -1140,6 +1148,8 @@ VANILLA_SETS = {'stone': 'STONE', 'wood': 'WOOD', 'grass': 'PLANT', 'glass': 'GL
                 'anvil': 'ANVIL'}
 # звуки взаємодій, які мод програє сам (ModSounds.get)
 EXTRA_SOUNDS = """
+block.potent_sulfur.noxious_gas block.potent_sulfur.geyser_eruption block.potent_sulfur.geyser_eruption_active
+block.potent_sulfur.geyser_continuous_eruption block.potent_sulfur.geyser_continuous_eruption_active
 block.amethyst_block.chime block.dry_grass.ambient
 item.brush.brushing.generic item.brush.brushing.sand item.brush.brushing.gravel
 item.brush.brushing.sand.complete item.brush.brushing.gravel.complete
@@ -1172,6 +1182,10 @@ block.firefly_bush.idle block.eyeblossom.open block.eyeblossom.close block.cake.
 # набори звуків 26.4 для блоків, яких не покривають правила sound_set(): узято з байткоду net.minecraft.world.level.block.Blocks
 # (javap -c: BlockSoundSets.X у властивостях блока, або набір базового блока для сходів/плит/стін)
 SOUND_SETS_26 = {
+    'potent_sulfur': 'potent_sulfur', 'sulfur_spike': 'sulfur_spike',
+    **{p_ + s_ + v: s_ for s_ in ('sulfur', 'cinnabar') for p_, v in (
+        [('', ''), ('polished_', ''), ('chiseled_', ''), ('', '_bricks')]
+        + [(q, w + k) for q, w in (('', ''), ('polished_', ''), ('', '_brick')) for k in ('_stairs', '_slab', '_wall')])},
     'suspicious_sand': 'suspicious_sand', 'suspicious_gravel': 'suspicious_gravel',
     'amethyst_block': 'amethyst_block', 'budding_amethyst': 'amethyst_block',
     'small_amethyst_bud': 'small_amethyst_bud', 'medium_amethyst_bud': 'medium_amethyst_bud',
@@ -1902,6 +1916,34 @@ def gen_boats_pots():
         port_variants('potted_' + p_, 'potted_' + p_, set())
 
 
+def gen_springs():
+    """structures/spring: сірчані джерела 26.4 у форматі 1.12."""
+    src = os.path.join(MC, '..', '..', 'data', 'minecraft', 'structure', 'spring')
+    names = {'air': ('air', {}), 'stone': ('stone', {'variant': 'stone'}), 'granite': ('stone', {'variant': 'granite'}),
+             'magma_block': ('magma', {}), 'water': ('water', {'level': '0'}), 'tuff': (NS + ':tuff', {}),
+             'sulfur': (NS + ':sulfur', {}), 'cinnabar': (NS + ':cinnabar', {})}
+    for f in sorted(os.listdir(src)):
+        s = nbt_read(os.path.join(src, f))
+        palette = []
+        for old in s['palette']:
+            block, props = old['id'].split(':')[1], old.get('properties', {})
+            if block == 'sulfur_spike':
+                new, p = NS + ':sulfur_spike', {k: props[k] for k in ('vertical_direction', 'waterlogged')}
+            elif block == 'potent_sulfur':
+                new, p = NS + ':potent_sulfur', props
+            else:
+                new, p = names[block]
+            e = {'Name': new if ':' in new else 'minecraft:' + new}
+            if p:
+                e['Properties'] = p
+            palette.append(e)
+        # спершу опора, тоді шпичаки (від землі вгору): так жоден не стоїть у повітрі ані миті
+        spike = lambda b: palette[b['state']]['Name'].endswith('sulfur_spike')
+        blocks = sorted(({'pos': b['pos'], 'state': b['state']} for b in s['blocks']), key=lambda b: (spike(b), b['pos'][1]))
+        nbt_write(os.path.join(OUT, 'structures', 'spring', f), {'DataVersion': 1343, 'author': '', 'size': s['size'],
+                                                                 'palette': palette, 'blocks': blocks, 'entities': []})
+
+
 def gen_trail_ruins():
     """structures/trail_ruins: частини з блоками 1.12 і з'єднувачами (joints) окремо; pools.json — набори частин."""
     data = os.path.join(MC, '..', '..', 'data', 'minecraft')
@@ -1946,6 +1988,20 @@ def gen_recipes():
 
     def wall(base, out):
         shaped(out, ['XXX', 'XXX'], {'X': base}, S + out, 6)
+
+    # --- сірка й кіновар: і в старих світах, де сірчаних печер ще немає ---
+    shaped('sulfur', ['SDS', 'S S'], {'S': ('minecraft:stone', 0), 'D': 'ore:dyeYellow'}, S + 'sulfur', 4)
+    shaped('cinnabar', ['SDS', 'S S'], {'S': ('minecraft:stone', 0), 'D': 'ore:dustRedstone'}, S + 'cinnabar', 4)
+    for s_ in ('sulfur', 'cinnabar'):
+        shaped('polished_' + s_, ['##', '##'], {'#': S + s_}, S + 'polished_' + s_, 4)
+        shaped(s_ + '_bricks', ['##', '##'], {'#': S + 'polished_' + s_}, S + s_ + '_bricks', 4)
+        shaped('chiseled_' + s_, ['#', '#'], {'#': S + s_ + '_slab'}, S + 'chiseled_' + s_)
+        for base, v in ((s_, s_), ('polished_' + s_, 'polished_' + s_), (s_ + '_bricks', s_ + '_brick')):
+            stairs(S + base, v + '_stairs')
+            slab(S + base, v + '_slab')
+            wall(S + base, v + '_wall')
+    shapeless('potent_sulfur', [S + 'sulfur'] * 9, S + 'potent_sulfur')
+    shaped('sulfur_from_spikes', ['##', '##'], {'#': S + 'sulfur_spike'}, S + 'sulfur')
 
     # --- граніт ---
     granite, pgranite = ('minecraft:stone', 1), ('minecraft:stone', 2)
@@ -2182,6 +2238,14 @@ WOOD_NAMES = {
 
 # HEI/JEI: сторінки «Інформація» (compat/HeiPlugin) — механіки, яких не видно з рецептів (англ., укр.)
 HEI_LANG = {
+    'sulfur': (
+        'Found in sulfur caves, where the stone is banded with sulfur and cinnabar. A sulfur spring with a geyser on the surface means that such caves are below.',
+        'Трапляється в сірчаних печерах, де камінь поділено на смуги сірки й кіновару. Сірчане джерело з гейзером на поверхні видає, що такі печери просто під ним.'),
+    'potent_sulfur': (
+        'Under a water source it gives off gas that causes nausea just above the water. With a magma block directly below it becomes a geyser that erupts from time to time, '
+        'with a lava source it erupts constantly. The more water above it (up to 4 blocks), the higher it throws, and there is no fall damage inside the jet.',
+        'Під джерелом води пускає газ, від якого паморочиться в голові просто над водою. Якщо під нею блок магми, це гейзер, що час від часу вивергається, '
+        'а над джерелом лави — безперервно. Що більше води над нею (до 4 блоків), то вище підкидає, а падіння всередині струменя не шкодить.'),
     'chest_boat': (
         'Seats one and holds 27 stacks. Sneak and right-click to open the chest; if the seat is taken, a plain right-click opens it. '
         'Hoppers can insert and extract items.',
@@ -2300,6 +2364,16 @@ COMPAT_LANG = {
 
 # екран налаштувань у грі: назва й підказка кожного параметра ModConfig (англ. назва, англ. підказка, укр., укр.)
 CONFIG_LANG = {
+    'sulfurCavesShare': (
+        'Sulfur caves share',
+        'Percent of the world with sulfur caves. New chunks only.',
+        'Частка сірчаних печер',
+        'Відсоток площі світу із сірчаними печерами. Лише нові чанки.'),
+    'sulfurCaves': (
+        'Sulfur caves',
+        'Sulfur caves: bands of sulfur and cinnabar underground, gas pools, sulfur spikes and springs with geysers on the surface. New chunks only.',
+        'Сірчані печери',
+        'Сірчані печери: смуги сірки й кіновару під землею, озерця з газом, шпичаки, а на поверхні — джерела з гейзерами. Лише нові чанки.'),
     'dappledForest': (
         'Dappled forest biome',
         'Poplar groves are a biome of their own, the dappled forest: orange grass and red shrubs. If off, they are just groves in plains. New chunks only.',
@@ -2661,6 +2735,20 @@ def gen_lang():
                     name(key, ('Waxed ' if w else '') + en_st[st] + en, uk, item=True)
     name('copper_torch', 'Copper Torch', 'Мідний факел')
     name('pitcher_pod', 'Pitcher Pod', 'Стручок глечикової рослини', item=True)
+    for s_, en, adj, noun, gen in (('sulfur', 'Sulfur', 'Сірчан', 'сірка', 'сірки'), ('cinnabar', 'Cinnabar', 'Кіноварн', 'кіновар', 'кіновару')):
+        low, of = adj[0].lower() + adj[1:], 'із ' if s_ == 'sulfur' else 'з '
+        male = s_ == 'cinnabar'
+        name(s_, en, noun.capitalize())
+        name('polished_' + s_, 'Polished ' + en, ('Полірований ' if male else 'Полірована ') + noun)
+        name('chiseled_' + s_, 'Chiseled ' + en, ('Точений ' if male else 'Точена ') + noun)
+        name(s_ + '_bricks', en + ' Bricks', adj + 'а цегла')
+        for v, e2, a, b, c in (('stairs', 'Stairs', 'і сходи', 'Сходи ', 'Сходи '), ('slab', 'Slab', 'а плита', 'Плита ', 'Плита '),
+                               ('wall', 'Wall', 'а стіна', 'Стіна ', 'Стіна ')):
+            name('%s_%s' % (s_, v), '%s %s' % (en, e2), adj + a)
+            name('polished_%s_%s' % (s_, v), 'Polished %s %s' % (en, e2), b + ('з полірованого ' if male else 'з полірованої ') + gen)
+            name('%s_brick_%s' % (s_, v), '%s Brick %s' % (en, e2), c + of + low + 'ої цегли')
+    name('potent_sulfur', 'Potent Sulfur', 'Концентрована сірка')
+    name('sulfur_spike', 'Sulfur Spike', 'Сірчаний шпичак')
     name('pointed_dripstone', 'Pointed Dripstone', 'Загострений крапельний камінь')
     name('bamboo_door', 'Bamboo Door', 'Бамбукові двері', item=True)
     for w, (en, uk_f, uk_m, uk_pl) in WOOD_NAMES.items():

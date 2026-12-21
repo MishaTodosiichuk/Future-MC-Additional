@@ -379,6 +379,41 @@ public final class ModBlocks {
         IGNORED_PROPERTIES.put(POINTED_DRIPSTONE, new IProperty<?>[] { BlockLiquid.LEVEL });
     }
 
+    // ================= сірка й кіновар (26.x) =================
+    public static final Block SULFUR = stone(new ModBlock(Material.ROCK, MapColor.YELLOW, SoundType.STONE), "sulfur", 1.5F, 6.0F);
+    public static final Block POLISHED_SULFUR = stone(new ModBlock(Material.ROCK, MapColor.YELLOW, SoundType.STONE), "polished_sulfur", 1.5F, 6.0F);
+    public static final Block SULFUR_BRICKS = stone(new ModBlock(Material.ROCK, MapColor.YELLOW, SoundType.STONE), "sulfur_bricks", 1.5F, 6.0F);
+    public static final Block CHISELED_SULFUR = stone(new ModBlock(Material.ROCK, MapColor.YELLOW, SoundType.STONE), "chiseled_sulfur", 1.5F, 6.0F);
+    public static final Block SULFUR_STAIRS = stone(new ModStairs(SULFUR.getDefaultState()), "sulfur_stairs", 1.5F, 6.0F);
+    public static final Block SULFUR_SLAB = stoneSlab("sulfur_slab", 1.5F, 6.0F);
+    public static final Block SULFUR_WALL = stone(new ModWall(SULFUR), "sulfur_wall", 1.5F, 6.0F);
+    public static final Block POLISHED_SULFUR_STAIRS = stone(new ModStairs(POLISHED_SULFUR.getDefaultState()), "polished_sulfur_stairs", 1.5F, 6.0F);
+    public static final Block POLISHED_SULFUR_SLAB = stoneSlab("polished_sulfur_slab", 1.5F, 6.0F);
+    public static final Block POLISHED_SULFUR_WALL = stone(new ModWall(POLISHED_SULFUR), "polished_sulfur_wall", 1.5F, 6.0F);
+    public static final Block SULFUR_BRICK_STAIRS = stone(new ModStairs(SULFUR_BRICKS.getDefaultState()), "sulfur_brick_stairs", 1.5F, 6.0F);
+    public static final Block SULFUR_BRICK_SLAB = stoneSlab("sulfur_brick_slab", 1.5F, 6.0F);
+    public static final Block SULFUR_BRICK_WALL = stone(new ModWall(SULFUR_BRICKS), "sulfur_brick_wall", 1.5F, 6.0F);
+    public static final Block CINNABAR = stone(new ModBlock(Material.ROCK, MapColor.RED, SoundType.STONE), "cinnabar", 1.5F, 6.0F);
+    public static final Block POLISHED_CINNABAR = stone(new ModBlock(Material.ROCK, MapColor.RED, SoundType.STONE), "polished_cinnabar", 1.5F, 6.0F);
+    public static final Block CINNABAR_BRICKS = stone(new ModBlock(Material.ROCK, MapColor.RED, SoundType.STONE), "cinnabar_bricks", 1.5F, 6.0F);
+    public static final Block CHISELED_CINNABAR = stone(new ModBlock(Material.ROCK, MapColor.RED, SoundType.STONE), "chiseled_cinnabar", 1.5F, 6.0F);
+    public static final Block CINNABAR_STAIRS = stone(new ModStairs(CINNABAR.getDefaultState()), "cinnabar_stairs", 1.5F, 6.0F);
+    public static final Block CINNABAR_SLAB = stoneSlab("cinnabar_slab", 1.5F, 6.0F);
+    public static final Block CINNABAR_WALL = stone(new ModWall(CINNABAR), "cinnabar_wall", 1.5F, 6.0F);
+    public static final Block POLISHED_CINNABAR_STAIRS = stone(new ModStairs(POLISHED_CINNABAR.getDefaultState()), "polished_cinnabar_stairs", 1.5F, 6.0F);
+    public static final Block POLISHED_CINNABAR_SLAB = stoneSlab("polished_cinnabar_slab", 1.5F, 6.0F);
+    public static final Block POLISHED_CINNABAR_WALL = stone(new ModWall(POLISHED_CINNABAR), "polished_cinnabar_wall", 1.5F, 6.0F);
+    public static final Block CINNABAR_BRICK_STAIRS = stone(new ModStairs(CINNABAR_BRICKS.getDefaultState()), "cinnabar_brick_stairs", 1.5F, 6.0F);
+    public static final Block CINNABAR_BRICK_SLAB = stoneSlab("cinnabar_brick_slab", 1.5F, 6.0F);
+    public static final Block CINNABAR_BRICK_WALL = stone(new ModWall(CINNABAR_BRICKS), "cinnabar_brick_wall", 1.5F, 6.0F);
+    public static final Block POTENT_SULFUR = stone(new com.futuremcadditional.block.BlockPotentSulfur(), "potent_sulfur", 1.5F, 6.0F);
+    public static final Block SULFUR_SPIKE = stone(new com.futuremcadditional.block.BlockSulfurSpike(), "sulfur_spike", 1.5F, 3.0F);
+
+    static {
+        IGNORED_PROPERTIES.put(SULFUR_SPIKE, new IProperty<?>[] { BlockLiquid.LEVEL });
+        IGNORED_PROPERTIES.put(POTENT_SULFUR, new IProperty<?>[] { com.futuremcadditional.block.BlockPotentSulfur.STATE });
+    }
+
     // ================= багно =================
     public static final Block MUD = register(new BlockMud(), "mud", 0.5F, 0.5F, "shovel", true);
     public static final Block PACKED_MUD = register(new ModBlock(Material.GROUND, MapColor.DIRT, SoundType.GROUND),

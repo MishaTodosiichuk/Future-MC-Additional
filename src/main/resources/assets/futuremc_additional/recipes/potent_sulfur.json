@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "futuremc_additional:sulfur"
+    },
+    {
+      "item": "futuremc_additional:sulfur"
+    },
+    {
+      "item": "futuremc_additional:sulfur"
+    },
+    {
+      "item": "futuremc_additional:sulfur"
+    },
+    {
+      "item": "futuremc_additional:sulfur"
+    },
+    {
+      "item": "futuremc_additional:sulfur"
+    },
+    {
+      "item": "futuremc_additional:sulfur"
+    },
+    {
+      "item": "futuremc_additional:sulfur"
+    },
+    {
+      "item": "futuremc_additional:sulfur"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:potent_sulfur",
+    "count": 1
+  }
+}

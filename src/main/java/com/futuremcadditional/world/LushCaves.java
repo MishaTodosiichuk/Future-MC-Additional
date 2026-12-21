@@ -84,7 +84,7 @@ public final class LushCaves {
     }
 
     /** environment_scan: з випадкової порожньої точки вгору чи вниз до поверхні печери; null — не знайшлося. */
-    private static BlockPos scan(World world, BlockPos corner, boolean ceiling, Random rand) {
+    static BlockPos scan(World world, BlockPos corner, boolean ceiling, Random rand) {
         // 1..14: пляма сягає 8 блоків, а перевірка сусідів — ще одного; далі чанки можуть бути не готові
         BlockPos p = corner.add(1 + rand.nextInt(14), MIN_Y + rand.nextInt(MAX_Y - MIN_Y + 1), 1 + rand.nextInt(14));
         for (int i = 0; i < STEPS && p.getY() > 1; i++) {
@@ -176,7 +176,7 @@ public final class LushCaves {
         }
     }
 
-    private static boolean holds(World world, BlockPos p) {
+    static boolean holds(World world, BlockPos p) {
         for (EnumFacing f : EnumFacing.VALUES) {
             if (f != EnumFacing.UP) {
                 BlockPos q = p.offset(f);

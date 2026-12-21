@@ -75,6 +75,15 @@ public final class FutureMcCompat {
             cut(in, ModBlocks.CHISELED_TUFF_BRICKS);
         }
 
+        chain(new Block[][] { { ModBlocks.SULFUR, ModBlocks.SULFUR_STAIRS, ModBlocks.SULFUR_SLAB, ModBlocks.SULFUR_WALL },
+                { ModBlocks.POLISHED_SULFUR, ModBlocks.POLISHED_SULFUR_STAIRS, ModBlocks.POLISHED_SULFUR_SLAB, ModBlocks.POLISHED_SULFUR_WALL },
+                { ModBlocks.SULFUR_BRICKS, ModBlocks.SULFUR_BRICK_STAIRS, ModBlocks.SULFUR_BRICK_SLAB, ModBlocks.SULFUR_BRICK_WALL } });
+        cut(ModBlocks.SULFUR, ModBlocks.CHISELED_SULFUR);
+        chain(new Block[][] { { ModBlocks.CINNABAR, ModBlocks.CINNABAR_STAIRS, ModBlocks.CINNABAR_SLAB, ModBlocks.CINNABAR_WALL },
+                { ModBlocks.POLISHED_CINNABAR, ModBlocks.POLISHED_CINNABAR_STAIRS, ModBlocks.POLISHED_CINNABAR_SLAB, ModBlocks.POLISHED_CINNABAR_WALL },
+                { ModBlocks.CINNABAR_BRICKS, ModBlocks.CINNABAR_BRICK_STAIRS, ModBlocks.CINNABAR_BRICK_SLAB, ModBlocks.CINNABAR_BRICK_WALL } });
+        cut(ModBlocks.CINNABAR, ModBlocks.CHISELED_CINNABAR);
+
         Block[] calcite = { ModBlocks.CALCITE, ModBlocks.CALCITE_STAIRS, ModBlocks.CALCITE_SLAB, ModBlocks.CALCITE_WALL };
         Block[] polishedCalcite = { ModBlocks.POLISHED_CALCITE, ModBlocks.POLISHED_CALCITE_STAIRS, ModBlocks.POLISHED_CALCITE_SLAB, ModBlocks.POLISHED_CALCITE_WALL };
         Block[] calciteBricks = { ModBlocks.POLISHED_CALCITE_BRICKS, ModBlocks.POLISHED_CALCITE_BRICK_STAIRS, ModBlocks.POLISHED_CALCITE_BRICK_SLAB, ModBlocks.POLISHED_CALCITE_BRICK_WALL };

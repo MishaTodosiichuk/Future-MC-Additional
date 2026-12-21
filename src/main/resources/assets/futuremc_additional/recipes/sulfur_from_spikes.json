@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "futuremc_additional:sulfur_spike"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:sulfur",
+    "count": 1
+  }
+}

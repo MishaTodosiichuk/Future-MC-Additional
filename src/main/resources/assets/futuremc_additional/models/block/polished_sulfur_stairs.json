@@ -1,0 +1,9 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/polished_sulfur",
+    "top": "futuremc_additional:blocks/polished_sulfur",
+    "side": "futuremc_additional:blocks/polished_sulfur",
+    "particle": "futuremc_additional:blocks/polished_sulfur"
+  }
+}

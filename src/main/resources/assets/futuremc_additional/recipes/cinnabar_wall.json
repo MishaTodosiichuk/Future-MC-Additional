@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "futuremc_additional:cinnabar"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:cinnabar_wall",
+    "count": 6
+  }
+}

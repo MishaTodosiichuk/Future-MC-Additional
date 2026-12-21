@@ -2766,6 +2766,136 @@
   ],
   "subtitle": "subtitles.block.generic.footsteps"
  },
+ "block.cinnabar.break": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/cinnabar/break1"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/break2"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/break3"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/break4"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/break5"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/break6"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/break7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.break"
+ },
+ "block.cinnabar.fall": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/cinnabar/hit1"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/hit2"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/hit3"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/hit4"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/hit5"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/hit6"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/hit7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.fall"
+ },
+ "block.cinnabar.hit": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/cinnabar/hit1"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/hit2"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/hit3"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/hit4"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/hit5"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/hit6"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/hit7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.hit"
+ },
+ "block.cinnabar.place": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/cinnabar/place1"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/place2"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/place3"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/place4"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/place5"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/place6"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/place7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.place"
+ },
+ "block.cinnabar.step": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/cinnabar/step1"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/step2"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/step3"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/step4"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/step5"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/step6"
+   },
+   {
+    "name": "futuremc_additional:block/cinnabar/step7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.footsteps"
+ },
  "block.copper.break": {
   "sounds": [
    {
@@ -6469,6 +6599,306 @@
   ],
   "subtitle": "subtitles.block.generic.footsteps"
  },
+ "block.potent_sulfur.break": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/potent_sulfur/break1"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/break2"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/break3"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/break4"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/break5"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/break6"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/break7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.break"
+ },
+ "block.potent_sulfur.fall": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/potent_sulfur/hit1"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/hit2"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/hit3"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/hit4"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/hit5"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/hit6"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/hit7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.fall"
+ },
+ "block.potent_sulfur.geyser_continuous_eruption": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/potent_sulfur/geyser_continuous/eruption1"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/geyser_continuous/eruption2"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/geyser_continuous/eruption3"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/geyser_continuous/eruption4"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/geyser_continuous/eruption5"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/geyser_continuous/eruption6"
+   }
+  ],
+  "subtitle": "subtitles.block.potent_sulfur.geyser_eruption"
+ },
+ "block.potent_sulfur.geyser_continuous_eruption_active": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/potent_sulfur/geyser_continuous/eruption_active1",
+    "volume": 2.0
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/geyser_continuous/eruption_active2",
+    "volume": 2.0
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/geyser_continuous/eruption_active3",
+    "volume": 2.0
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/geyser_continuous/eruption_active4",
+    "volume": 2.0
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/geyser_continuous/eruption_active5",
+    "volume": 2.0
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/geyser_continuous/eruption_active6",
+    "volume": 2.0
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/geyser_continuous/eruption_active7",
+    "volume": 2.0
+   }
+  ]
+ },
+ "block.potent_sulfur.geyser_eruption": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption1"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption2"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption3"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption4"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption5"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption6"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption7"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption8"
+   }
+  ],
+  "subtitle": "subtitles.block.potent_sulfur.geyser_eruption"
+ },
+ "block.potent_sulfur.geyser_eruption_active": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption_active1",
+    "volume": 2.0
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption_active2",
+    "volume": 2.0
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption_active3",
+    "volume": 2.0
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption_active4",
+    "volume": 2.0
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption_active5",
+    "volume": 2.0
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption_active6",
+    "volume": 2.0
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption_active7",
+    "volume": 2.0
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/sulfur_spring/eruption_active8",
+    "volume": 2.0
+   }
+  ]
+ },
+ "block.potent_sulfur.hit": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/potent_sulfur/hit1"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/hit2"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/hit3"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/hit4"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/hit5"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/hit6"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/hit7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.hit"
+ },
+ "block.potent_sulfur.noxious_gas": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/potent_sulfur/noxious_gas/ambient1"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/noxious_gas/ambient2"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/noxious_gas/ambient3"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/noxious_gas/ambient4"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/noxious_gas/ambient5"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/noxious_gas/ambient6"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/noxious_gas/ambient7"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/noxious_gas/ambient8"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/noxious_gas/ambient9"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/noxious_gas/ambient10"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/noxious_gas/ambient11"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/noxious_gas/ambient12"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/noxious_gas/ambient13"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/noxious_gas/ambient14"
+   }
+  ],
+  "subtitle": "subtitles.block.potent_sulfur.noxious_gas"
+ },
+ "block.potent_sulfur.place": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/potent_sulfur/place1"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/place2"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/place3"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/place4"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/place5"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/place6"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/place7"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/place8"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.place"
+ },
+ "block.potent_sulfur.step": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/potent_sulfur/step1"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/step2"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/step3"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/step4"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/step5"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/step6"
+   },
+   {
+    "name": "futuremc_additional:block/potent_sulfur/step7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.footsteps"
+ },
  "block.red_shrub.break": {
   "sounds": [
    {
@@ -7377,6 +7807,272 @@
    },
    {
     "name": "futuremc_additional:block/spore_blossom/step6"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.footsteps"
+ },
+ "block.sulfur.break": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/sulfur/break1"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/break2"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/break3"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/break4"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/break5"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/break6"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/break7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.break"
+ },
+ "block.sulfur.fall": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/sulfur/hit1"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit2"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit3"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit4"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit5"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit6"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.fall"
+ },
+ "block.sulfur.hit": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/sulfur/hit1"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit2"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit3"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit4"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit5"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit6"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.hit"
+ },
+ "block.sulfur.place": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/sulfur/place1"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/place2"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/place3"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/place4"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/place5"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/place6"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/place7"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/place8"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.place"
+ },
+ "block.sulfur.step": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/sulfur/step1"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/step2"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/step3"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/step4"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/step5"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/step6"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/step7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.footsteps"
+ },
+ "block.sulfur_spike.break": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/sulfur/break1"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/break2"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/break3"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/break4"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/break5"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/break6"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/break7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.break"
+ },
+ "block.sulfur_spike.fall": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/sulfur/hit1"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit2"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit3"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit4"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit5"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit6"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.fall"
+ },
+ "block.sulfur_spike.hit": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/sulfur/hit1"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit2"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit3"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit4"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit5"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit6"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/hit7"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.hit"
+ },
+ "block.sulfur_spike.place": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/sulfur/place1"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/place2"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/place3"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/place4"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/place5"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/place6"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/place7"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/place8"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.place"
+ },
+ "block.sulfur_spike.step": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/sulfur/step1"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/step2"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/step3"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/step4"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/step5"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/step6"
+   },
+   {
+    "name": "futuremc_additional:block/sulfur/step7"
    }
   ],
   "subtitle": "subtitles.block.generic.footsteps"

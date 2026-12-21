@@ -261,6 +261,23 @@ public class ModConfig {
     @Config.LangKey("futuremc_additional.config.dappledForest")
     public static boolean dappledForest = true;
 
+    @Config.Comment({ "Sulfur caves: bands of sulfur and cinnabar underground, gas pools, sulfur spikes and springs with geysers on the surface.",
+            "Affects new chunks only.",
+            "",
+            "Сірчані печери: смуги сірки й кіновару під землею, озерця з газом, шпичаки, а на поверхні — джерела з гейзерами.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.sulfurCaves")
+    public static boolean sulfurCaves = true;
+
+    @Config.Comment({ "Percent of the world with sulfur caves.",
+            "Affects new chunks only.",
+            "",
+            "Відсоток площі світу із сірчаними печерами.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.sulfurCavesShare")
+    @Config.RangeInt(min = 1, max = 50)
+    public static int sulfurCavesShare = 4;
+
     @Mod.EventBusSubscriber(modid = FutureMCAdditional.MODID)
     public static class Sync {
         @SubscribeEvent

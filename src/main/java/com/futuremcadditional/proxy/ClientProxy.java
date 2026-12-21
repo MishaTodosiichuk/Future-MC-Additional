@@ -46,7 +46,7 @@ public class ClientProxy extends CommonProxy {
     public void init() {
         // вода навколо морських рослин (і крапельного каменю у воді) фарбується як звичайна вода біому
         List<Block> watery = new ArrayList<>(Arrays.asList(ModBlocks.SEAGRASS, ModBlocks.TALL_SEAGRASS, ModBlocks.SEA_PICKLE,
-                ModBlocks.POINTED_DRIPSTONE, ModBlocks.HANGING_ROOTS, ModBlocks.GLOW_LICHEN, ModBlocks.KELP, ModBlocks.RESIN_CLUMP, ModBlocks.BIG_DRIPLEAF, ModBlocks.BIG_DRIPLEAF_WATERLOGGED,
+                ModBlocks.POINTED_DRIPSTONE, ModBlocks.SULFUR_SPIKE, ModBlocks.HANGING_ROOTS, ModBlocks.GLOW_LICHEN, ModBlocks.KELP, ModBlocks.RESIN_CLUMP, ModBlocks.BIG_DRIPLEAF, ModBlocks.BIG_DRIPLEAF_WATERLOGGED,
                 ModBlocks.BIG_DRIPLEAF_STEM, ModBlocks.SMALL_DRIPLEAF));
         for (Block[] group : new Block[][] { ModBlocks.CORAL_PLANTS, ModBlocks.DEAD_CORAL_PLANTS, ModBlocks.CORAL_FANS,
                 ModBlocks.DEAD_CORAL_FANS, ModBlocks.CORAL_WALL_FANS, ModBlocks.DEAD_CORAL_WALL_FANS }) {

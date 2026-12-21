@@ -49,6 +49,10 @@ public class AdditionalTab extends CreativeTabs {
                 { "calcite", "calcite_stairs", "calcite_slab", "calcite_wall", "polished_calcite", "polished_calcite_stairs",
                         "polished_calcite_slab", "polished_calcite_wall", "polished_calcite_bricks", "polished_calcite_brick_stairs",
                         "polished_calcite_brick_slab", "polished_calcite_brick_wall", "calcite_pillar" },
+                { "sulfur", "sulfur_stairs", "sulfur_slab", "sulfur_wall", "chiseled_sulfur", "polished_sulfur", "polished_sulfur_stairs",
+                        "polished_sulfur_slab", "polished_sulfur_wall", "sulfur_bricks", "sulfur_brick_stairs", "sulfur_brick_slab", "sulfur_brick_wall" },
+                { "cinnabar", "cinnabar_stairs", "cinnabar_slab", "cinnabar_wall", "chiseled_cinnabar", "polished_cinnabar", "polished_cinnabar_stairs",
+                        "polished_cinnabar_slab", "polished_cinnabar_wall", "cinnabar_bricks", "cinnabar_brick_stairs", "cinnabar_brick_slab", "cinnabar_brick_wall" },
                 { "packed_mud", "mud_bricks", "mud_brick_stairs", "mud_brick_slab", "mud_brick_wall" },
                 { "snow_bricks", "snow_brick_stairs", "snow_brick_slab", "snow_brick_wall" },
                 { "resin_block", "resin_bricks", "resin_brick_stairs", "resin_brick_slab", "resin_brick_wall", "chiseled_resin_bricks" },
@@ -85,7 +89,8 @@ public class AdditionalTab extends CreativeTabs {
         }
         // ---------- 2: природні ----------
         for (String n : new String[] { "mud", "rooted_dirt", "moss_block", "moss_carpet", "pale_moss_block", "pale_moss_carpet",
-                "pale_hanging_moss", "dripstone_block", "pointed_dripstone", "budding_amethyst", "small_amethyst_bud",
+                "pale_hanging_moss", "dripstone_block", "pointed_dripstone", "potent_sulfur", "sulfur_spike",
+                "budding_amethyst", "small_amethyst_bud",
                 "medium_amethyst_bud", "large_amethyst_bud", "amethyst_cluster", "resin_clump" }) {
             add(r, 2, n);
         }

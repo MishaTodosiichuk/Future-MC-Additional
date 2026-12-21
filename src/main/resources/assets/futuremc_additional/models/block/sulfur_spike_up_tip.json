@@ -1,0 +1,6 @@
+{
+  "parent": "futuremc_additional:block/pointed_dripstone",
+  "textures": {
+    "cross": "futuremc_additional:blocks/sulfur_spike_up_tip"
+  }
+}

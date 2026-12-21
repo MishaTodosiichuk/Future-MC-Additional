@@ -3,7 +3,7 @@
     "modid": "futuremc_additional",
     "name": "Future MC Additional",
     "description": "Addon for Future MC with blocks and items from newer Minecraft versions, using Minecraft 26.4 textures and sounds: deepslate, tuff, calcite and granite sets (cuttable in the Future MC stonecutter); decorative copper with oxidation and waxing (made from the pack's copper), copper bulbs, doors, chains, lanterns, bars, torches and lightning rods; amethyst geodes, tinted glass and the spyglass; cherry, mangrove, pale oak, poplar and bamboo wood sets; signs with two sides, dyes, glow ink and wax, and hanging signs for every wood; shelves, chiseled bookshelf, lectern, decorated pots with pottery sherds and glow item frames; sea pickles, seagrass, kelp, corals, moss, azalea, dripleaf, cave vines, dripstone, mud, resin, froglights, candles and many new plants.",
-    "version": "1.13.0",
+    "version": "1.14.0",
     "mcversion": "1.12.2",
     "authorList": [
       "MishaTodosiichuk"
