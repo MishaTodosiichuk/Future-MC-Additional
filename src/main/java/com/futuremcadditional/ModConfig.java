@@ -149,6 +149,58 @@ public class ModConfig {
     @Config.LangKey("futuremc_additional.config.oceanRuins")
     public static boolean oceanRuins = true;
 
+    @Config.Comment({ "Pale gardens (pale oaks, pale moss, eyeblossoms) in roofed forests.",
+            "Affects new chunks only.",
+            "",
+            "Бліді сади (бліді дуби, блідий мох, очоцвіти) в темних лісах.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.paleGardens")
+    public static boolean paleGardens = true;
+
+    @Config.Comment({ "Poplar groves with leaf litter in forests and birch forests.",
+            "Affects new chunks only.",
+            "",
+            "Тополині гаї з опалим листям у звичайних і березових лісах.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.poplarGroves")
+    public static boolean poplarGroves = true;
+
+    @Config.Comment({ "How much of a suitable biome the groves (cherry, mangrove, pale oak, poplar) cover, in percent.",
+            "Affects new chunks only.",
+            "",
+            "Яку частину відповідного біому займають гаї (вишня, мангри, блідий дуб, тополя), у відсотках.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.grovesShare")
+    @Config.RangeInt(min = 0, max = 100)
+    public static int grovesShare = 26;
+
+    @Config.Comment({ "How much of the oceans is warm (coral reefs, sandstone ruins instead of stone ones), in percent.",
+            "Affects new chunks only.",
+            "",
+            "Яка частина океанів тепла (коралові рифи, руїни з пісковику замість кам'яних), у відсотках.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.coralReefsShare")
+    @Config.RangeInt(min = 0, max = 100)
+    public static int coralReefsShare = 26;
+
+    @Config.Comment({ "Amount of kelp and seagrass in percent of the 26.x amount.",
+            "Affects new chunks only.",
+            "",
+            "Кількість ламінарії й морської трави, у відсотках від кількості в 26.x.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.oceanPlantsDensity")
+    @Config.RangeInt(min = 0, max = 300)
+    public static int oceanPlantsDensity = 100;
+
+    @Config.Comment({ "Average distance between ocean ruins in chunks (26.x: 20). Lower means more ruins.",
+            "Affects new chunks only.",
+            "",
+            "Середня відстань між океанськими руїнами в чанках (у 26.x — 20). Менше число — більше руїн.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.oceanRuinsSpacing")
+    @Config.RangeInt(min = 9, max = 500)
+    public static int oceanRuinsSpacing = 20;
+
     @Mod.EventBusSubscriber(modid = FutureMCAdditional.MODID)
     public static class Sync {
         @SubscribeEvent

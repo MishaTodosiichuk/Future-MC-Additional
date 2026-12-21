@@ -1,0 +1,47 @@
+# Реліз: тег vX.Y.Z -> збірка, димова перевірка й готовий jar на сторінці релізів GitHub.
+#   git tag v1.9.0 && git push origin v1.9.0
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Версія мода має збігатися з тегом
+        run: |
+          grep -qxF "version = '${GITHUB_REF_NAME#v}'" build.gradle || {
+            echo "::error::Тег $GITHUB_REF_NAME, а в build.gradle: $(grep '^version' build.gradle)"; exit 1; }
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('build.gradle', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-
+
+      - name: Збірка й запуск сервера
+        run: tools/smoke_test.sh
+
+      # опис релізу — повідомлення коміту, на який вказує тег
+      - name: Реліз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git log -1 --format=%b | grep -v '^Co-Authored-By:' > notes.md || true
+          gh release create "$GITHUB_REF_NAME" "build/libs/futuremc-additional-${GITHUB_REF_NAME#v}.jar" \
+            --verify-tag --title "Future MC Additional ${GITHUB_REF_NAME#v}" --notes-file notes.md

@@ -2183,6 +2183,36 @@ COMPAT_LANG = {
 
 # екран налаштувань у грі: назва й підказка кожного параметра ModConfig (англ. назва, англ. підказка, укр., укр.)
 CONFIG_LANG = {
+    'oceanRuinsSpacing': (
+        'Ocean ruins: spacing, chunks',
+        'Average distance between ocean ruins in chunks (26.x: 20). Lower means more ruins. New chunks only.',
+        'Океанські руїни: відстань, чанків',
+        'Середня відстань між океанськими руїнами в чанках (у 26.x — 20). Менше число — більше руїн. Лише нові чанки.'),
+    'oceanPlantsDensity': (
+        'Ocean plants: density, %',
+        'Amount of kelp and seagrass in percent of the 26.x amount. New chunks only.',
+        'Рослини в океанах: густота, %',
+        'Кількість ламінарії й морської трави, у відсотках від кількості в 26.x. Лише нові чанки.'),
+    'coralReefsShare': (
+        'Warm oceans: share, %',
+        'How much of the oceans is warm (coral reefs, sandstone ruins instead of stone ones), in percent. New chunks only.',
+        'Теплі океани: частка, %',
+        "Яка частина океанів тепла (коралові рифи, руїни з пісковику замість кам'яних), у відсотках. Лише нові чанки."),
+    'grovesShare': (
+        'Groves: share of the biome, %',
+        'How much of a suitable biome the groves (cherry, mangrove, pale oak, poplar) cover, in percent. New chunks only.',
+        'Гаї: частка біому, %',
+        'Яку частину відповідного біому займають гаї (вишня, мангри, блідий дуб, тополя), у відсотках. Лише нові чанки.'),
+    'poplarGroves': (
+        'Poplar groves',
+        'Poplar groves with leaf litter in forests and birch forests. New chunks only.',
+        'Тополині гаї',
+        'Тополині гаї з опалим листям у звичайних і березових лісах. Лише нові чанки.'),
+    'paleGardens': (
+        'Pale gardens',
+        'Pale gardens (pale oaks, pale moss, eyeblossoms) in roofed forests. New chunks only.',
+        'Бліді сади',
+        'Бліді сади (бліді дуби, блідий мох, очоцвіти) в темних лісах. Лише нові чанки.'),
     'oceanRuins': (
         'Ocean ruins',
         'Ocean ruins with chests, suspicious gravel (stone ruins) and suspicious sand (sandstone ruins), as in 26.x. Off: gravel lies in patches on the ocean floor. New chunks only.',

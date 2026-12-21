@@ -24,7 +24,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldType;
 import net.minecraft.world.biome.Biome;
-import net.minecraft.world.gen.NoiseGeneratorPerlin;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
@@ -36,26 +35,14 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
  * деінде — ламінарія. Усе — у межах чанків, що вже існують; блоки ставляться без оновлення сусідів.
  */
 public final class OceanGenerator {
-    private static final double WARM = 0.35D;
-
-    private static long noiseSeed;
-    private static NoiseGeneratorPerlin warmNoise, kelpNoise;
+    private static final AreaNoise WARM = new AreaNoise(0x57A12L, 500.0D);
+    private static final AreaNoise KELP = new AreaNoise(0x4E1BL, 80.0D);
 
     private OceanGenerator() {}
 
-    private static synchronized void noise(World world) {
-        if (warmNoise == null || noiseSeed != world.getSeed()) {
-            noiseSeed = world.getSeed();
-            Random r = new Random(noiseSeed ^ 0x57A12L);
-            warmNoise = new NoiseGeneratorPerlin(r, 1);
-            kelpNoise = new NoiseGeneratorPerlin(r, 1);
-        }
-    }
-
     /** Наскільки тепла ця ділянка океану: > 0 — риф. */
     private static double warmth(World world, BlockPos pos) {
-        noise(world);
-        return warmNoise.getValue(pos.getX() / 500.0D, pos.getZ() / 500.0D) - WARM;
+        return WARM.above(world, pos, ModConfig.coralReefsShare);
     }
 
     static boolean isOcean(Biome biome) {
@@ -97,9 +84,9 @@ public final class OceanGenerator {
         }
         if (ModConfig.oceanPlants) {
             seagrass(world, corner.add(rand.nextInt(16), 0, rand.nextInt(16)), biome == Biomes.DEEP_OCEAN ? 0.8F : 0.3F, rand);
-            double k = kelpNoise.getValue(middle.getX() / 80.0D, middle.getZ() / 80.0D);
+            double k = KELP.above(world, middle, 50);
             if (warm <= 0.0D && k > 0.0D) {
-                for (int i = (int) Math.ceil(k * 80.0D); i > 0; i--) {
+                for (int i = (int) Math.ceil(k * 80.0D * ModConfig.oceanPlantsDensity / 100.0D); i > 0; i--) {
                     kelp(world, floor(world, corner.add(rand.nextInt(16), 0, rand.nextInt(16))), rand);
                 }
             }
@@ -121,7 +108,7 @@ public final class OceanGenerator {
     }
 
     private static void seagrass(World world, BlockPos center, float tallChance, Random rand) {
-        for (int i = 0; i < 48; i++) {
+        for (int i = 48 * ModConfig.oceanPlantsDensity / 100; i > 0; i--) {
             BlockPos p = floor(world, spread(center, rand));
             if (!water(world, p) || !WaterPlants.hasSolidTop(world, p.down())) {
                 continue;

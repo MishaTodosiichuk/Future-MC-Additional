@@ -41,8 +41,8 @@ public final class OceanRuins {
     public static final ResourceLocation CHEST_SMALL = LootTableList.register(new ResourceLocation(FutureMCAdditional.MODID, "chests/underwater_ruin_small"));
     public static final ResourceLocation CHEST_BIG = LootTableList.register(new ResourceLocation(FutureMCAdditional.MODID, "chests/underwater_ruin_big"));
 
-    /** Сітка 26.x: одна спроба на квадрат 20×20 чанків, не ближче 8 чанків одна від одної. */
-    private static final int SPACING = 20, SEPARATION = 8;
+    /** Сітка 26.x: одна спроба на квадрат oceanRuinsSpacing (20) чанків, не ближче 8 чанків одна від одної. */
+    private static final int SEPARATION = 8;
     private static final long SALT = 14357621L;
     private static final int[] BIG_COLD = { 1, 2, 3, 8 }, BIG_WARM = { 4, 5, 6, 7 };
     /** Скільки підозрілих блоків у кожній частині (CappedProcessor у 26.x). */
@@ -70,12 +70,14 @@ public final class OceanRuins {
 
     /** Чи є цей чанк центром руїни. Залежить лише від seed світу й біому. */
     static boolean isStart(World world, int cx, int cz) {
-        int gx = Math.floorDiv(cx, SPACING), gz = Math.floorDiv(cz, SPACING);
-        Random rand = new Random(gx * 341873128712L + gz * 132897987541L + world.getSeed() + SALT);
-        if (cx != gx * SPACING + rand.nextInt(SPACING - SEPARATION) || cz != gz * SPACING + rand.nextInt(SPACING - SEPARATION)) {
-            return false;
-        }
-        return OceanGenerator.isOcean(world.getBiomeProvider().getBiome(new BlockPos(cx * 16 + 16, 0, cz * 16 + 16)));
+        return isGridStart(world, cx, cz, ModConfig.oceanRuinsSpacing, SEPARATION, SALT) && OceanGenerator.isOcean(world.getBiomeProvider().getBiome(new BlockPos(cx * 16 + 16, 0, cz * 16 + 16)));
+    }
+
+    /** Сітка структур 26.x (random_spread): в кожному квадраті spacing×spacing чанків одна точка. */
+    static boolean isGridStart(World world, int cx, int cz, int spacing, int separation, long salt) {
+        int gx = Math.floorDiv(cx, spacing), gz = Math.floorDiv(cz, spacing);
+        Random rand = new Random(gx * 341873128712L + gz * 132897987541L + world.getSeed() + salt);
+        return cx == gx * spacing + rand.nextInt(spacing - separation) && cz == gz * spacing + rand.nextInt(spacing - separation);
     }
 
     /** Частина руїни, що припадає на чанк (cx, cz), коли центр — (sx, sz). */
