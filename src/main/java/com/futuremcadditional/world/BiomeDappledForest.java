@@ -31,9 +31,10 @@ public final class BiomeDappledForest extends Biome {
     public static final BiomeDappledForest INSTANCE = new BiomeDappledForest();
 
     private BiomeDappledForest() {
-        // у 1.12 текстура води вже синя, і колір біому її множить: #375154, поділений на звичайний #3F76E4
+        // вода звичайна, хоч у 26.x тут #375154: річки в 1.12 — окремий синій біом, і вода іншого кольору лягала б
+        // темними смугами вздовж їхніх берегів
         super(new BiomeProperties("Dappled Forest").setBaseHeight(0.125F).setHeightVariation(0.05F).setTemperature(0.6F)
-                .setRainfall(0.6F).setWaterColor(0xDEAF5E));
+                .setRainfall(0.6F));
         this.setRegistryName(FutureMCAdditional.MODID, "dappled_forest");
         this.spawnableCreatureList.add(new SpawnListEntry(EntityRabbit.class, 4, 2, 4));
         this.decorator.treesPerChunk = -999;
