@@ -2276,6 +2276,16 @@ COMPAT_LANG = {
 
 # екран налаштувань у грі: назва й підказка кожного параметра ModConfig (англ. назва, англ. підказка, укр., укр.)
 CONFIG_LANG = {
+    'lushCavesShare': (
+        'Lush caves: share, %',
+        'How much of the overworld underground the lush caves cover, in percent. New chunks only.',
+        'Пишні печери: частка, %',
+        'Яку частину підземелля звичайного світу займають пишні печери, у відсотках. Лише нові чанки.'),
+    'lushCaves': (
+        'Lush caves',
+        'Lush caves: moss, azaleas, cave vines with glow berries, spore blossoms, clay pools with dripleaf. New chunks only.',
+        'Пишні печери',
+        'Пишні печери: мох, азалії, печерні ліани зі світлоягодами, спорові квітки, глиняні калюжі з краплелистом. Лише нові чанки.'),
     'trailRuinsSpacing': (
         'Trail ruins: spacing, chunks',
         'Average distance between trail ruins in chunks (26.x: 34). Lower means more ruins. New chunks only.',

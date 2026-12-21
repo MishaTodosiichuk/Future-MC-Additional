@@ -218,6 +218,23 @@ public class ModConfig {
     @Config.RangeInt(min = 9, max = 500)
     public static int trailRuinsSpacing = 34;
 
+    @Config.Comment({ "Lush caves: moss, azaleas, cave vines with glow berries, spore blossoms, clay pools with dripleaf.",
+            "Affects new chunks only.",
+            "",
+            "Пишні печери: мох, азалії, печерні ліани зі світлоягодами, спорові квітки, глиняні калюжі з краплелистом.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.lushCaves")
+    public static boolean lushCaves = true;
+
+    @Config.Comment({ "How much of the overworld underground the lush caves cover, in percent.",
+            "Affects new chunks only.",
+            "",
+            "Яку частину підземелля звичайного світу займають пишні печери, у відсотках.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.lushCavesShare")
+    @Config.RangeInt(min = 0, max = 100)
+    public static int lushCavesShare = 8;
+
     @Mod.EventBusSubscriber(modid = FutureMCAdditional.MODID)
     public static class Sync {
         @SubscribeEvent
