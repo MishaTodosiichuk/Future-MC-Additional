@@ -1,0 +1,313 @@
+package com.futuremcadditional.gametest;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Random;
+
+import com.futuremcadditional.FutureMCAdditional;
+import com.futuremcadditional.block.BlockBuddingAmethyst;
+import com.futuremcadditional.block.BlockLectern;
+import com.futuremcadditional.block.BlockLightningRod;
+import com.futuremcadditional.block.BlockPointedDripstone;
+import com.futuremcadditional.entity.EntityModChestBoat;
+import com.futuremcadditional.registry.ModBlocks;
+import com.futuremcadditional.tileentity.TileEntityDecoratedPot;
+import com.futuremcadditional.tileentity.TileEntityLectern;
+import com.futuremcadditional.tileentity.TileEntitySuspicious;
+import com.futuremcadditional.world.Archaeology;
+import com.futuremcadditional.world.OceanRuins;
+
+import net.minecraft.block.Block;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.nbt.NBTTagString;
+import net.minecraft.util.EnumFacing;
+import net.minecraft.util.EnumHand;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.WorldServer;
+import net.minecraft.world.storage.loot.LootContext;
+import net.minecraft.world.storage.loot.LootTable;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.common.util.FakePlayerFactory;
+import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
+import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.fml.common.FMLCommonHandler;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.TickEvent;
+import net.minecraftforge.fml.common.registry.ForgeRegistries;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+/**
+ * Ігрові тести: на живому dev-сервері перевіряють помилки, які вже траплялися. Запускає tools/smoke_test.sh; окремий мод,
+ * у готовий jar не потрапляє. Новий тест — метод без аргументів і рядок у run().
+ */
+@Mod(modid = "futuremc_additional_gametest", name = "Future MC Additional: game tests", version = "1",
+        dependencies = "required-after:" + FutureMCAdditional.MODID, acceptableRemoteVersions = "*")
+public class GameTests {
+    private static final Logger LOG = LogManager.getLogger("futuremc_additional_gametest");
+
+    private interface Test {
+        void run() throws Exception;
+    }
+
+    private int ticks, passed, failed;
+    private WorldServer world;
+    /** Порожнє місце високо над точкою появи: її чанки завантажені завжди. */
+    private BlockPos o;
+
+    private BlockPos watched;
+    private int notifications;
+    private boolean denyTravel;
+
+    @Mod.EventHandler
+    public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent event) {
+        MinecraftForge.EVENT_BUS.register(this);
+    }
+
+    @SubscribeEvent
+    public void onTick(TickEvent.ServerTickEvent event) {
+        if (event.phase == TickEvent.Phase.END && ++this.ticks == 20) {
+            this.world = FMLCommonHandler.instance().getMinecraftServerInstance().getWorld(0);
+            this.o = new BlockPos(this.world.getSpawnPoint().getX(), 180, this.world.getSpawnPoint().getZ());
+            this.run();
+            LOG.info("GAMETEST END passed={} failed={}", this.passed, this.failed);
+        }
+    }
+
+    @SubscribeEvent
+    public void onNotify(BlockEvent.NeighborNotifyEvent event) {
+        if (event.getPos().equals(this.watched)) {
+            this.notifications++;
+        }
+    }
+
+    @SubscribeEvent
+    public void onTravel(EntityTravelToDimensionEvent event) {
+        if (this.denyTravel) {
+            event.setCanceled(true);
+        }
+    }
+
+    private void run() {
+        this.test("сталактит не росте далі за свою межу", this::stalactites);
+        this.test("аметист не вантажить сусідній чанк", this::amethyst);
+        this.test("щітка чистить лише блок, по якому клікнули", this::brush);
+        this.test("човен зі скринею не губить вміст", this::chestBoat);
+        this.test("компаратор горщика рахує як у ванілі", this::pot);
+        this.test("блискавка б'є у верхній громовідвід", this::lightningRod);
+        this.test("кафедра витримує потік пакетів", this::lectern);
+        this.test("таблиці здобичі читаються", this::lootTables);
+        this.test("рецепти мають результат", this::recipes);
+    }
+
+    private void test(String name, Test test) {
+        try {
+            for (BlockPos p : BlockPos.getAllInBox(this.o.add(-8, -16, -8), this.o.add(8, 8, 8))) { // сліди попереднього тесту чи запуску
+                this.world.setBlockState(p, Blocks.AIR.getDefaultState(), 2);
+            }
+            test.run();
+            this.passed++;
+            LOG.info("GAMETEST ok: {}", name);
+        } catch (Exception | AssertionError | LinkageError e) {
+            this.failed++;
+            LOG.info("GAMETEST FAILED: {} — {}", name, e.toString(), e);
+        }
+    }
+
+    private static void check(boolean ok, String message) {
+        if (!ok) {
+            throw new AssertionError(message);
+        }
+    }
+
+    private static void equal(String what, Object expected, Object actual) {
+        check(expected.equals(actual), what + ": очікувалося " + expected + ", а є " + actual);
+    }
+
+    // ================= тести =================
+    private void stalactites() {
+        this.stalactite(ModBlocks.POINTED_DRIPSTONE, ModBlocks.DRIPSTONE_BLOCK, 7);
+        this.stalactite(ModBlocks.SULFUR_SPIKE, ModBlocks.SULFUR, 2);
+    }
+
+    private void stalactite(Block block, Block base, int expected) {
+        BlockPos root = this.o.down();
+        for (int i = 0; i < 16; i++) {
+            this.world.setBlockState(root.down(i), Blocks.AIR.getDefaultState(), 2);
+        }
+        this.world.setBlockState(this.o, base.getDefaultState());
+        this.world.setBlockState(this.o.up(), Blocks.WATER.getDefaultState(), 2);
+        this.world.setBlockState(root, block.getDefaultState().withProperty(BlockPointedDripstone.TIP_DIRECTION, EnumFacing.DOWN), 3);
+        Random rand = new Random(5);
+        for (int i = 0; i < 60000; i++) {
+            block.randomTick(this.world, root, this.world.getBlockState(root), rand);
+        }
+        int length = 0;
+        while (this.world.getBlockState(root.down(length)).getBlock() == block) {
+            length++;
+        }
+        equal("довжина " + block.getRegistryName(), expected, length);
+    }
+
+    private void amethyst() {
+        int cx = this.o.getX() >> 4, cz = this.o.getZ() >> 4;
+        while (this.world.getChunkProvider().chunkExists(cx + 1, cz)) {
+            cx++;
+        }
+        BlockPos edge = new BlockPos(cx * 16 + 15, 150, cz * 16 + 8);
+        IBlockState budding = ModBlocks.BUDDING_AMETHYST.getDefaultState();
+        this.world.getChunkFromChunkCoords(cx, cz).setBlockState(edge, budding);
+        this.world.setBlockState(this.o, budding, 2);
+        Random rand = new Random(5);
+        for (int i = 0; i < 300; i++) {
+            ((BlockBuddingAmethyst) ModBlocks.BUDDING_AMETHYST).updateTick(this.world, edge, budding, rand);
+            ((BlockBuddingAmethyst) ModBlocks.BUDDING_AMETHYST).updateTick(this.world, this.o, budding, rand);
+        }
+        check(!this.world.getChunkProvider().chunkExists(cx + 1, cz), "сусідній чанк завантажився");
+        equal("друза в завантаженому місці", ModBlocks.AMETHYST_CLUSTER, this.world.getBlockState(this.o.up()).getBlock());
+    }
+
+    private void brush() {
+        FakePlayer player = FakePlayerFactory.getMinecraft(this.world);
+        ItemStack brush = new ItemStack(ModBlocks.BRUSH);
+        player.setHeldItem(EnumHand.MAIN_HAND, brush);
+        BlockPos own = this.o, other = this.o.add(0, 0, 3);
+        for (BlockPos p : new BlockPos[] { own, other }) {
+            this.world.setBlockState(p.down(), Blocks.STONE.getDefaultState());
+            this.world.setBlockState(p, ModBlocks.SUSPICIOUS_SAND.getDefaultState());
+        }
+        player.setPosition(own.getX() + 0.5D, own.getY() + 1, own.getZ() + 1.5D);
+        this.look(player, own);
+        this.click(player, brush, own);
+        brush.getItem().onUsingTick(brush, player, 196);
+        check(this.brushed(own), "блок, по якому клікнули, не чиститься");
+        this.look(player, other);
+        brush.getItem().onUsingTick(brush, player, 196);
+        check(!this.brushed(other), "чужий блок чиститься без кліку");
+        this.click(player, brush, other);
+        brush.getItem().onUsingTick(brush, player, 196);
+        check(this.brushed(other), "після кліку інший блок не чиститься");
+    }
+
+    private void click(FakePlayer player, ItemStack brush, BlockPos p) {
+        brush.getItem().onItemUse(player, this.world, p, EnumHand.MAIN_HAND, EnumFacing.UP, 0.5F, 1.0F, 0.5F);
+    }
+
+    private boolean brushed(BlockPos p) {
+        return ((TileEntitySuspicious) this.world.getTileEntity(p)).getHitDirection() != null;
+    }
+
+    private void look(FakePlayer player, BlockPos p) {
+        double x = p.getX() + 0.5D - player.posX, y = p.getY() + 0.9D - player.posY - player.getEyeHeight(), z = p.getZ() + 0.5D - player.posZ;
+        player.rotationYaw = player.rotationYawHead = (float) Math.toDegrees(Math.atan2(-x, z));
+        player.rotationPitch = (float) -Math.toDegrees(Math.atan2(y, Math.sqrt(x * x + z * z)));
+    }
+
+    private void chestBoat() {
+        for (boolean cancelled : new boolean[] { false, true }) {
+            AxisAlignedBB around = new AxisAlignedBB(this.o).grow(4);
+            this.world.getEntitiesWithinAABB(EntityItem.class, around).forEach(EntityItem::setDead);
+            EntityModChestBoat boat = new EntityModChestBoat(this.world);
+            boat.setPosition(this.o.getX(), this.o.getY(), this.o.getZ());
+            this.world.spawnEntity(boat);
+            boat.setInventorySlotContents(0, new ItemStack(Items.DIAMOND, 5));
+            if (cancelled) {
+                this.denyTravel = true;
+                boat.changeDimension(-1);
+                this.denyTravel = false;
+            }
+            boat.setDead();
+            int diamonds = 0;
+            for (EntityItem item : this.world.getEntitiesWithinAABB(EntityItem.class, around)) {
+                diamonds += item.isDead ? 0 : item.getItem().getCount();
+                item.setDead();
+            }
+            equal("діаманти" + (cancelled ? " після скасованого порталу" : ""), 5, diamonds);
+        }
+    }
+
+    private void pot() {
+        this.world.setBlockState(this.o, ModBlocks.DECORATED_POT.getDefaultState());
+        TileEntityDecoratedPot pot = (TileEntityDecoratedPot) this.world.getTileEntity(this.o);
+        equal("порожній", 0, pot.comparator());
+        ItemStack stone = new ItemStack(Blocks.STONE, 64);
+        for (int i = 1; i <= 64; i++) {
+            pot.insertOne(stone);
+            equal("сигнал для " + i, 1 + 14 * i / 64, pot.comparator());
+        }
+    }
+
+    private void lightningRod() {
+        for (int i = 0; i < 20; i++) { // порядок у HashSet залежить від координат
+            BlockPos p = this.o.add(i % 8 - 4, i % 5 - 12, i / 8);
+            for (int h = 0; h < 3; h++) {
+                this.world.setBlockState(p.up(h), ModBlocks.LIGHTNING_ROD[0].getDefaultState(), 2);
+            }
+            equal("громовідвід", p.up(2), BlockLightningRod.findRod(this.world, p.down(50)));
+            for (int h = 0; h < 3; h++) {
+                this.world.setBlockToAir(p.up(h));
+            }
+        }
+    }
+
+    private void lectern() {
+        this.world.setBlockState(this.o, ModBlocks.LECTERN.getDefaultState().withProperty(BlockLectern.HAS_BOOK, true));
+        ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
+        NBTTagList pages = new NBTTagList();
+        for (int i = 0; i < 50; i++) {
+            pages.appendTag(new NBTTagString("\"x\""));
+        }
+        book.setTagInfo("pages", pages);
+        TileEntityLectern lectern = (TileEntityLectern) this.world.getTileEntity(this.o);
+        lectern.setBook(book);
+        this.watched = this.o;
+        this.notifications = 0;
+        for (int i = 1; i <= 199; i++) {
+            lectern.setPage(i % 50);
+        }
+        this.watched = null;
+        equal("сторінка", 49, lectern.getPage());
+        equal("сигнал на останній сторінці", 15, lectern.getRedstoneSignal());
+        check(this.notifications <= 2, "оновлень сусідів: " + this.notifications);
+    }
+
+    private void lootTables() {
+        List<String> bad = new ArrayList<>();
+        List<ResourceLocation> tables = new ArrayList<>(Arrays.asList(Archaeology.TABLES));
+        tables.addAll(Arrays.asList(OceanRuins.CHEST_SMALL, OceanRuins.CHEST_BIG));
+        for (ResourceLocation id : tables) {
+            LootTable table = this.world.getLootTableManager().getLootTableFromLocation(id);
+            int items = 0;
+            for (int seed = 0; seed < 50; seed++) {
+                items += table.generateLootForPools(new Random(seed), new LootContext.Builder(this.world).build()).size();
+            }
+            if (table == LootTable.EMPTY_LOOT_TABLE || items == 0) {
+                bad.add(id.toString());
+            }
+        }
+        check(bad.isEmpty(), "порожні таблиці " + bad);
+    }
+
+    private void recipes() {
+        int count = 0;
+        for (IRecipe recipe : ForgeRegistries.RECIPES) {
+            if (FutureMCAdditional.MODID.equals(recipe.getRegistryName().getResourceDomain())) {
+                count++;
+                check(!recipe.getRecipeOutput().isEmpty(), "порожній рецепт " + recipe.getRegistryName());
+            }
+        }
+        check(count > 300, "рецептів лише " + count);
+    }
+}

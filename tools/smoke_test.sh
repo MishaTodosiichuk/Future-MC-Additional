@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Димова перевірка: збирає мод, запускає dev-сервер (run-server/) без вікна, чекає на «Done» і шукає в лозі
-# помилки, що стосуються futuremc_additional (рецепти, досягнення, звуки, винятки). Код виходу 0 — усе гаразд.
+# помилки, що стосуються futuremc_additional (рецепти, досягнення, звуки, винятки). На тому ж сервері проходять
+# ігрові тести з src/gametest. Код виходу 0 — усе гаразд.
 #
 #   tools/smoke_test.sh            — з мережею (CI)
 #   tools/smoke_test.sh --offline  — локально, з кешу Gradle
@@ -13,7 +14,7 @@ LOG=run-server/logs/latest.log
 MODID=futuremc_additional
 
 echo "== збірка"
-./gradlew ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} build copyDevMods || exit 1
+./gradlew ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} build copyDevMods gametestJar || exit 1
 
 mkdir -p run-server
 echo "eula=true" > run-server/eula.txt
@@ -43,12 +44,13 @@ stop_server() {
     kill -TERM $pids 2>/dev/null
     sleep 5
     kill -KILL $pids 2>/dev/null
+    rm -f run-server/mods/futuremc-additional-gametest.jar # у звичайному запуску сервера тести не потрібні
 }
 trap stop_server EXIT
 
 started=0
 for _ in $(seq 1 "$TIMEOUT"); do
-    if [ -f "$LOG" ] && grep -q 'Done (' "$LOG"; then
+    if [ -f "$LOG" ] && grep -q 'GAMETEST END' "$LOG"; then
         started=1
         break
     fi
@@ -60,15 +62,15 @@ done
 
 status=0
 if [ "$started" -ne 1 ]; then
-    echo "!! сервер не запустився (див. run-server/smoke-gradle.log і $LOG)"
+    echo "!! сервер не запустився або тести не дійшли до кінця (див. run-server/smoke-gradle.log і $LOG)"
     status=1
 fi
 
 if [ -f "$LOG" ]; then
     # помилки, що згадують мод: невдалі рецепти/досягнення, винятки з нашого пакета, проблеми з реєстрацією
     PATTERN='Parsing error|Couldn.t load|Exception|Missing|Duplicate|Caught|ERROR'
-    hits=$( { grep -E "$PATTERN" "$LOG" | grep -iE "$MODID|com\.futuremcadditional"; \
-              grep -E "^[[:space:]]+at com\.futuremcadditional\." "$LOG"; } | sort -u || true)
+    hits=$( { grep -E "$PATTERN" "$LOG" | grep -iE "$MODID|com\.futuremcadditional" | grep -v "${MODID}_gametest"; \
+              grep -E "^[[:space:]]+at com\.futuremcadditional\." "$LOG" | grep -v '\.gametest\.'; } | sort -u || true)
     if [ -n "$hits" ]; then
         echo "!! у лозі є помилки мода:"
         echo "$hits"
@@ -78,7 +80,15 @@ if [ -f "$LOG" ]; then
     echo "   досягнень завантажено (рядків у лозі): $adv"
 fi
 
+if [ -f "$LOG" ]; then
+    grep -o 'GAMETEST .*' "$LOG" | sed 's/^/   /'
+    if ! grep -q 'GAMETEST END .* failed=0' "$LOG"; then
+        echo "!! ігрові тести не пройдено"
+        status=1
+    fi
+fi
+
 if [ "$status" -eq 0 ]; then
-    echo "== OK: сервер запустився, помилок мода в лозі немає"
+    echo "== OK: сервер запустився, помилок мода в лозі немає, ігрові тести пройдено"
 fi
 exit $status

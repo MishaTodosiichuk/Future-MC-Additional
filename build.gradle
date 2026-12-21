@@ -13,7 +13,7 @@ apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'eclipse'
 apply plugin: 'maven-publish'
 
-version = '1.14.5'
+version = '1.14.6'
 group = 'com.futuremcadditional' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
 archivesBaseName = 'futuremc-additional'
 
@@ -156,6 +156,21 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 
+}
+
+// Ігрові тести (src/gametest): окремий мод, який tools/smoke_test.sh кладе в run-server/mods на час перевірки.
+// У готовий jar вони не потрапляють.
+sourceSets {
+    gametest {
+        compileClasspath += main.output + main.compileClasspath
+    }
+}
+
+task gametestJar(type: Jar, dependsOn: gametestClasses) {
+    from sourceSets.gametest.output
+    duplicatesStrategy = 'exclude' // ForgeGradle додає теку класів двічі
+    archiveName = 'futuremc-additional-gametest.jar'
+    destinationDir = file('run-server/mods')
 }
 
 // Example for how to get properties into the manifest for reading by the runtime..
