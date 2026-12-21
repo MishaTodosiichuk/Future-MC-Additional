@@ -21,6 +21,7 @@ import net.minecraft.client.gui.inventory.GuiEditSign;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import net.minecraft.item.EnumDyeColor;
 import net.minecraft.util.text.ITextComponent;
 
 /**
@@ -51,13 +52,17 @@ public class ModSignRenderer extends TileEntitySpecialRenderer<TileEntityModSign
         // у редакторі видно лише той бік, що редагується (він завжди в signText — див. TileEntityModSign)
         if (hanging) {
             GlStateManager.translate(x + 0.5D, y + 0.9375D, z + 0.5D);
+            float deg = 0.0F;
             if (!gui) {
-                float deg = block instanceof BlockCeilingHangingSign
+                deg = block instanceof BlockCeilingHangingSign
                         ? state.getValue(BlockCeilingHangingSign.ROTATION) * 22.5F
                         : state.getValue(BlockWallHangingSign.FACING).getHorizontalAngle();
                 GlStateManager.rotate(-deg, 0.0F, 1.0F, 0.0F);
             }
             for (int side = 0; side < (gui ? 1 : 2); side++) {
+                if (!gui && !SignTextDrawer.sideVisible(x + 0.5D, z + 0.5D, deg, side == 1, 0.073D)) {
+                    continue; // зворотний бік закриває сама табличка
+                }
                 GlStateManager.pushMatrix();
                 if (side == 1) {
                     GlStateManager.rotate(180.0F, 0.0F, 1.0F, 0.0F);
@@ -65,12 +70,14 @@ public class ModSignRenderer extends TileEntitySpecialRenderer<TileEntityModSign
                 GlStateManager.translate(0.0F, -0.3125F - 0.32F, 0.073F);
                 float s = 0.015625F * 0.9F;
                 GlStateManager.scale(s, -s, s);
-                this.drawText(te, gui ? te.isSwapped() : side == 1, 9, 60, destroyStage);
+                this.drawText(te, gui ? te.isSwapped() : side == 1, 9, 60, destroyStage, gui);
                 GlStateManager.popMatrix();
             }
         } else {
             GlStateManager.translate(x + 0.5D, y + 0.5D, z + 0.5D);
             boolean standing = block instanceof ModStandingSign;
+            float deg = gui ? 0.0F : standing ? state.getValue(BlockStandingSign.ROTATION) * 360 / 16.0F
+                    : state.getValue(BlockWallSign.FACING).getHorizontalAngle();
             if (!gui) {
                 if (standing) {
                     GlStateManager.rotate(-(state.getValue(BlockStandingSign.ROTATION) * 360) / 16.0F, 0.0F, 1.0F, 0.0F);
@@ -81,13 +88,17 @@ public class ModSignRenderer extends TileEntitySpecialRenderer<TileEntityModSign
             }
             // у настінної таблички зворотний бік притулений до стіни — його не малюємо
             for (int side = 0; side < (standing && !gui ? 2 : 1); side++) {
+                // настінна табличка: текст на 0.39 блока позаду центру; стояча — на 0.047 від центру
+                if (!gui && !SignTextDrawer.sideVisible(x + 0.5D, z + 0.5D, deg, side == 1, standing ? 0.046666667D : -0.390833333D)) {
+                    continue;
+                }
                 GlStateManager.pushMatrix();
                 if (side == 1) {
                     GlStateManager.rotate(180.0F, 0.0F, 1.0F, 0.0F);
                 }
                 GlStateManager.translate(0.0F, 0.33333334F, 0.046666667F);
                 GlStateManager.scale(0.010416667F, -0.010416667F, 0.010416667F);
-                this.drawText(te, gui ? te.isSwapped() : side == 1, 10, 90, destroyStage);
+                this.drawText(te, gui ? te.isSwapped() : side == 1, 10, 90, destroyStage, gui);
                 GlStateManager.popMatrix();
             }
         }
@@ -97,7 +108,7 @@ public class ModSignRenderer extends TileEntitySpecialRenderer<TileEntityModSign
     private final String[] lines = new String[4];
     private final int[] widths = new int[4];
 
-    private void drawText(TileEntityModSign te, boolean back, int lineHeight, int maxWidth, int destroyStage) {
+    private void drawText(TileEntityModSign te, boolean back, int lineHeight, int maxWidth, int destroyStage, boolean gui) {
         if (destroyStage >= 0) {
             return;
         }
@@ -112,7 +123,10 @@ public class ModSignRenderer extends TileEntitySpecialRenderer<TileEntityModSign
         // рядок, що редагується, позначаємо лише на тому боці, який зараз у редакторі (signText)
         int edit = te.getText(back) == te.signText ? te.lineBeingEdited : -1;
         if (any || edit >= 0) {
-            SignTextDrawer.draw(fr, this.lines, this.widths, lineHeight, edit, te.getColor(back), te.isGlowing(back));
+            EnumDyeColor color = te.getColor(back);
+            boolean glow = te.isGlowing(back);
+            SignTextDrawer.draw(fr, this.lines, this.widths, lineHeight, edit, color, glow,
+                    gui || glow && SignTextDrawer.outlineVisible(te.getPos(), color));
         }
     }
 

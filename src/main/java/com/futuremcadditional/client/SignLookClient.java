@@ -19,6 +19,7 @@ import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.tileentity.TileEntitySign;
+import net.minecraft.item.EnumDyeColor;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentString;
@@ -113,23 +114,29 @@ public final class SignLookClient {
             if (look == null || look.shownLines == null || p.distanceSqToCenter(cx, cy, cz) > MAX_DIST_SQ) {
                 continue;
             }
+            int meta = sign.getBlockMetadata();
+            boolean standing = sign.getBlockType() instanceof BlockStandingSign;
+            float deg = standing ? meta * 360 / 16.0F : meta == 2 ? 180.0F : meta == 4 ? 90.0F : meta == 5 ? -90.0F : 0.0F;
+            double rx = p.getX() - cx + 0.5D, rz = p.getZ() - cz + 0.5D;
+            if (!SignTextDrawer.sideVisible(rx, rz, deg, false, standing ? 0.046666667D : -0.390833333D)) {
+                continue; // камера позаду таблички
+            }
             int light = mc.world.getCombinedLight(p, 0);
             OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, light % 65536, light / 65536);
-            int meta = sign.getBlockMetadata();
             GlStateManager.pushMatrix();
-            GlStateManager.translate(p.getX() - cx + 0.5D, p.getY() - cy + 0.5D, p.getZ() - cz + 0.5D);
-            if (sign.getBlockType() instanceof BlockStandingSign) {
-                GlStateManager.rotate(-(meta * 360) / 16.0F, 0.0F, 1.0F, 0.0F);
-            } else {
-                float f = meta == 2 ? 180.0F : meta == 4 ? 90.0F : meta == 5 ? -90.0F : 0.0F;
-                GlStateManager.rotate(-f, 0.0F, 1.0F, 0.0F);
+            GlStateManager.translate(rx, p.getY() - cy + 0.5D, rz);
+            GlStateManager.rotate(-deg, 0.0F, 1.0F, 0.0F);
+            if (!standing) {
                 GlStateManager.translate(0.0F, -0.3125F, -0.4375F);
             }
             // те саме положення тексту, що й у TileEntitySignRenderer
             GlStateManager.translate(0.0F, 0.33333334F, 0.046666667F);
             GlStateManager.scale(0.010416667F, -0.010416667F, 0.010416667F);
             GlStateManager.glNormal3f(0.0F, 0.0F, -0.010416667F);
-            SignTextDrawer.draw(fr, look.shownLines, look.shownWidths, 10, -1, look.getColor(false), look.isGlowing(false));
+            EnumDyeColor color = look.getColor(false);
+            boolean glow = look.isGlowing(false);
+            SignTextDrawer.draw(fr, look.shownLines, look.shownWidths, 10, -1, color, glow,
+                    glow && SignTextDrawer.outlineVisible(p, color));
             GlStateManager.popMatrix();
         }
         mc.entityRenderer.disableLightmap();
