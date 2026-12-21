@@ -17,7 +17,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
-@Mod(modid = FutureMCAdditional.MODID, name = "Future MC Additional", version = "1.7.0", acceptedMinecraftVersions = "[1.12.2]",
+@Mod(modid = FutureMCAdditional.MODID, name = "Future MC Additional", version = "1.8.0", acceptedMinecraftVersions = "[1.12.2]",
         dependencies = "required-after:futuremc")
 public class FutureMCAdditional {
     public static final String MODID = "futuremc_additional";
@@ -53,6 +53,7 @@ public class FutureMCAdditional {
         net.minecraftforge.fml.common.registry.GameRegistry.registerWorldGenerator(new com.futuremcadditional.world.GeodeGenerator(), 10);
         // якомога пізніше: після руд усіх модів
         net.minecraftforge.fml.common.registry.GameRegistry.registerWorldGenerator(new com.futuremcadditional.world.DeepslateGenerator(), 1000000);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.futuremcadditional.world.OceanRuins.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.futuremcadditional.world.OceanGenerator.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.futuremcadditional.world.GroveGenerator.class);
         FutureMcCompat.init(log);

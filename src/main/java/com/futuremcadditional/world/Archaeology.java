@@ -36,17 +36,17 @@ import net.minecraft.world.storage.loot.LootTableList;
  * <li>Пустельна піраміда. У 26.x під нею є льох з 5–8 підозрілими пісками; у 1.12 льоху немає, тож 5–8 блоків
  * стають у стінах шахти, що веде до скарбниці (між основою піраміди й кімнатою з динамітом).</li>
  * <li>Пустельна криниця: два під дном, як у 26.x.</li>
- * <li>Дно океану: рідкісні купки підозрілого гравію зі здобиччю холодних океанських руїн. У 26.x він лежить у самих
- * руїнах, але в 1.12 їх немає.</li>
+ * <li>Океанські руїни (OceanRuins). Якщо їх вимкнено, гравій лежить рідкісними купками на дні океану.</li>
  * </ul>
  */
 public final class Archaeology {
     public static final ResourceLocation PYRAMID = LootTableList.register(new ResourceLocation(FutureMCAdditional.MODID, "archaeology/desert_pyramid"));
     public static final ResourceLocation WELL = LootTableList.register(new ResourceLocation(FutureMCAdditional.MODID, "archaeology/desert_well"));
     public static final ResourceLocation OCEAN_RUIN = LootTableList.register(new ResourceLocation(FutureMCAdditional.MODID, "archaeology/ocean_ruin_cold"));
+    public static final ResourceLocation OCEAN_RUIN_WARM = LootTableList.register(new ResourceLocation(FutureMCAdditional.MODID, "archaeology/ocean_ruin_warm"));
 
     /** Усі таблиці археології (для Just Enough Resources). */
-    public static final ResourceLocation[] TABLES = { PYRAMID, WELL, OCEAN_RUIN };
+    public static final ResourceLocation[] TABLES = { PYRAMID, WELL, OCEAN_RUIN, OCEAN_RUIN_WARM };
 
     private Archaeology() {}
 
@@ -173,7 +173,7 @@ public final class Archaeology {
         @SubscribeEvent
         public static void onPopulate(PopulateChunkEvent.Post event) {
             World world = event.getWorld();
-            if (!ModConfig.archaeology || world.provider.getDimension() != 0) {
+            if (!ModConfig.archaeology || ModConfig.oceanRuins || world.provider.getDimension() != 0) {
                 return;
             }
             Random rand = random(world, event.getChunkX(), event.getChunkZ(), 0x6772L);

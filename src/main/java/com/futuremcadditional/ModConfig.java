@@ -84,11 +84,11 @@ public class ModConfig {
     public static boolean recheckOrphanLeaves = false;
 
     @Config.Comment({ "Suspicious sand in desert pyramids (in the walls of the shaft down to the treasure room) and under desert wells,",
-            "as in 26.x, and suspicious gravel on gravel ocean floors. Off: all of these generate as in vanilla 1.12.",
+            "as in 26.x, and suspicious blocks in ocean ruins. Off: all of these generate as in vanilla 1.12.",
             "Affects new chunks only.",
             "",
             "Підозрілий пісок у пустельних пірамідах (у стінах шахти до скарбниці) і під пустельними криницями, як у 26.x,",
-            "і підозрілий гравій на гравійному дні океанів. Вимкнено: усе це генерується як у ванільній 1.12. Діє лише на нові чанки." })
+            "і підозрілі блоки в океанських руїнах. Вимкнено: усе це генерується як у ванільній 1.12. Діє лише на нові чанки." })
     @Config.LangKey("futuremc_additional.config.archaeology")
     public static boolean archaeology = true;
 
@@ -140,6 +140,14 @@ public class ModConfig {
             "Діє лише на нові чанки." })
     @Config.LangKey("futuremc_additional.config.deepslate")
     public static boolean deepslate = true;
+
+    @Config.Comment({ "Ocean ruins with chests, suspicious gravel (stone ruins) and suspicious sand (sandstone ruins), as in 26.x.",
+            "Off: suspicious gravel lies in small patches on the ocean floor instead. Affects new chunks only.",
+            "",
+            "Океанські руїни зі скринями, підозрілим гравієм (кам'яні) і підозрілим піском (з пісковику), як у 26.x.",
+            "Вимкнено: підозрілий гравій лежить купками на дні океану. Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.oceanRuins")
+    public static boolean oceanRuins = true;
 
     @Mod.EventBusSubscriber(modid = FutureMCAdditional.MODID)
     public static class Sync {

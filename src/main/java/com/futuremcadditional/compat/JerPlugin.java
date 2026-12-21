@@ -1,14 +1,19 @@
 package com.futuremcadditional.compat;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 import com.futuremcadditional.FutureMCAdditional;
 import com.futuremcadditional.world.Archaeology;
+import com.futuremcadditional.world.OceanRuins;
 
 import jeresources.api.IDungeonRegistry;
 import jeresources.api.IJERAPI;
 import jeresources.api.JERPlugin;
 import net.minecraft.util.ResourceLocation;
 
-/** Just Enough Resources: здобич археології з шансами на вкладці скринь. Поле API заповнює сам JER у preInit. */
+/** Just Enough Resources: здобич археології й океанських руїн з шансами на вкладці скринь. Поле API заповнює сам JER у preInit. */
 public final class JerPlugin {
     @JERPlugin
     public static IJERAPI api;
@@ -21,7 +26,10 @@ public final class JerPlugin {
             return;
         }
         IDungeonRegistry dungeons = api.getDungeonRegistry();
-        for (ResourceLocation table : Archaeology.TABLES) {
+        List<ResourceLocation> tables = new ArrayList<>(Arrays.asList(Archaeology.TABLES));
+        tables.add(OceanRuins.CHEST_SMALL);
+        tables.add(OceanRuins.CHEST_BIG);
+        for (ResourceLocation table : tables) {
             String category = table.toString();
             dungeons.registerCategory(category, FutureMCAdditional.MODID + ".jer." + table.getResourcePath().replace('/', '.'));
             dungeons.registerChest(category, table);

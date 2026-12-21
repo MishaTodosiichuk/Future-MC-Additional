@@ -10,6 +10,7 @@
 
 Запуск:  python3 tools/gen_resources.py [шлях до assets/minecraft версії 26.4]
 """
+import gzip
 import json
 import struct
 import zlib
@@ -1111,6 +1112,7 @@ def main():
     gen_froglights_pot()
     gen_snow_glow()
     gen_archaeology()
+    gen_ocean_ruins()
     gen_recipes()
     gen_lang()
     gen_sounds()  # бере список блоків з en_us.lang, а субтитри дописує в мовні файли
@@ -1644,7 +1646,7 @@ def gen_snow_glow():
 
 
 # археологія 26.x: таблиці здобичі (у 1.12 — loot_tables), 26.4 -> 1.12 назви предметів
-ARCH_ITEMS = {'minecraft:suspicious_stew': None}  # у 1.12 немає; рагу Future MC додає world/StewLoot
+ARCH_ITEMS = {'minecraft:suspicious_stew': None, 'minecraft:sniffer_egg': None}  # у 1.12 немає; рагу Future MC додає world/StewLoot
 
 
 def arch_item(name):
@@ -1676,7 +1678,7 @@ def gen_archaeology():
                                 for i in range(3)]
         write('models/item/%s.json' % n, mdl)
     shaped('brush', ['X', '#', 'I'], {'X': 'minecraft:feather', '#': 'ore:ingotCopper', 'I': 'minecraft:stick'}, S + 'brush')
-    for t in ('desert_pyramid', 'desert_well', 'ocean_ruin_cold'):
+    for t in ('desert_pyramid', 'desert_well', 'ocean_ruin_cold', 'ocean_ruin_warm'):
         src = json.load(open(os.path.join(MC, '..', '..', 'data', 'minecraft', 'loot_table', 'archaeology', t + '.json')))
         pools = []
         for i, pool in enumerate(src['pools']):
@@ -1690,6 +1692,140 @@ def gen_archaeology():
     name('brush', 'Brush', 'Щітка', item=True)
     name('suspicious_sand', 'Suspicious Sand', 'Підозрілий пісок')
     name('suspicious_gravel', 'Suspicious Gravel', 'Підозрілий гравій')
+
+
+# ---- океанські руїни: структури 26.4 -> формат 1.12 ----
+def nbt_read(path):
+    d = gzip.open(path).read()
+    pos = [0]
+
+    def num(fmt):
+        v = struct.unpack_from('>' + fmt, d, pos[0])[0]
+        pos[0] += struct.calcsize('>' + fmt)
+        return v
+
+    def text():
+        n = num('H')
+        pos[0] += n
+        return d[pos[0] - n:pos[0]].decode('utf-8')
+
+    def value(t):
+        if t <= 6:
+            return num(' bhiqfd'[t])
+        if t == 7:
+            return [num('b') for _ in range(num('i'))]
+        if t == 8:
+            return text()
+        if t == 9:
+            e, n = num('b'), num('i')
+            return [value(e) for _ in range(n)]
+        if t == 10:
+            r = {}
+            while True:
+                e = num('b')
+                if e == 0:
+                    return r
+                k = text()
+                r[k] = value(e)
+        return [num('iq'[t - 11]) for _ in range(num('i'))]
+    num('b')
+    text()
+    return value(10)
+
+
+def nbt_write(path, root):
+    """dict -> compound, int -> int, str -> string, list -> list (порожній — список compound)."""
+    def tag(v):
+        return 3 if isinstance(v, int) else 8 if isinstance(v, str) else 9 if isinstance(v, list) else 10
+
+    def text(s):
+        b = s.encode('utf-8')
+        return struct.pack('>H', len(b)) + b
+
+    def body(v):
+        t = tag(v)
+        if t == 3:
+            return struct.pack('>i', v)
+        if t == 8:
+            return text(v)
+        if t == 9:
+            return struct.pack('>bi', tag(v[0]) if v else 10, len(v)) + b''.join(body(x) for x in v)
+        return b''.join(struct.pack('>b', tag(x)) + text(k) + body(x) for k, x in v.items()) + b'\0'
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'wb') as f:  # mtime=0: однаковий файл за кожного запуску
+        f.write(gzip.compress(b'\x0a' + text('') + body(root), mtime=0))
+
+
+RUIN_BLOCKS = {  # 26.4 -> (1.12, властивості)
+    'bricks': ('brick_block', {}), 'cobblestone': ('cobblestone', {}), 'mossy_cobblestone': ('mossy_cobblestone', {}),
+    'gravel': ('gravel', {}), 'magma_block': ('magma', {}), 'obsidian': ('obsidian', {}), 'sea_lantern': ('sea_lantern', {}),
+    'prismarine': ('prismarine', {'variant': 'prismarine'}), 'sand': ('sand', {'variant': 'sand'}),
+    'stone_bricks': ('stonebrick', {'variant': 'stonebrick'}), 'mossy_stone_bricks': ('stonebrick', {'variant': 'mossy_stonebrick'}),
+    'cracked_stone_bricks': ('stonebrick', {'variant': 'cracked_stonebrick'}),
+    'chiseled_stone_bricks': ('stonebrick', {'variant': 'chiseled_stonebrick'}),
+    'dark_oak_planks': ('planks', {'variant': 'dark_oak'}), 'spruce_planks': ('planks', {'variant': 'spruce'}),
+    'polished_granite': ('stone', {'variant': 'smooth_granite'}), 'polished_diorite': ('stone', {'variant': 'smooth_diorite'}),
+    'sandstone': ('sandstone', {'type': 'sandstone'}), 'chiseled_sandstone': ('sandstone', {'type': 'chiseled_sandstone'}),
+    'cut_sandstone': ('sandstone', {'type': 'smooth_sandstone'}),
+    'light_blue_terracotta': ('stained_hardened_clay', {'color': 'light_blue'}),
+    'stone_brick_stairs': ('stone_brick_stairs', None), 'sandstone_stairs': ('sandstone_stairs', None),
+    'purple_glazed_terracotta': ('purple_glazed_terracotta', None), 'structure_block': ('structure_block', None),
+}
+
+
+def gen_ocean_ruins():
+    """structures/underwater_ruin/*.nbt і таблиці здобичі скринь. Повітря пропускаємо, як і 26.x (навколо лишається вода)."""
+    data = os.path.join(MC, '..', '..', 'data', 'minecraft')
+    src = os.path.join(data, 'structure', 'underwater_ruin')
+    shutil.rmtree(os.path.join(OUT, 'structures'), ignore_errors=True)
+    for f in sorted(os.listdir(src)):
+        s = nbt_read(os.path.join(src, f))
+        palette, index, blocks = [], {}, []
+        for b in s['blocks']:
+            old = s['palette'][b['state']]
+            block = old['id'].split(':')[1]
+            if block == 'air':
+                continue
+            entry = {'pos': b['pos']}
+            if block == 'structure_block':
+                if b['nbt']['metadata'] != 'chest':
+                    continue  # drowned: утоплеників у 1.12 немає
+                entry['nbt'] = {'id': 'minecraft:structure_block', 'mode': 'DATA', 'metadata': 'chest'}
+            new, props = RUIN_BLOCKS[block]
+            if props is None:
+                props = {k: v for k, v in old['properties'].items() if k != 'waterlogged'}
+            key = (new, tuple(sorted(props.items())))
+            if key not in index:
+                index[key] = len(palette)
+                p = {'Name': 'minecraft:' + new}
+                if props:
+                    p['Properties'] = props
+                palette.append(p)
+            entry['state'] = index[key]
+            blocks.append(entry)
+        nbt_write(os.path.join(OUT, 'structures', 'underwater_ruin', f),
+                  {'DataVersion': 1343, 'size': s['size'], 'palette': palette, 'blocks': blocks, 'entities': []})
+    for t in ('underwater_ruin_small', 'underwater_ruin_big'):
+        pools = []
+        for i, pool in enumerate(json.load(open(os.path.join(data, 'loot_table', 'chests', t + '.json')))['pools']):
+            entries = []
+            for e in pool['entries']:
+                item = e.get('name')
+                if item is None or item.endswith(('_nautilus_armor', '_spear', '_treasure_map')):
+                    continue  # цих предметів у 1.12 немає
+                out = {'type': 'item', 'name': item, 'weight': e.get('weight', 1), 'entryName': item}
+                mod = e.get('modifier')
+                if mod and mod['type'] == 'minecraft:set_count':
+                    out['functions'] = [{'function': 'set_count', 'count': {k: mod['count'][k] for k in ('min', 'max')}}]
+                elif mod and mod['type'] == 'minecraft:enchant_randomly':
+                    out['functions'] = [{'function': 'enchant_randomly'}]
+                elif mod:
+                    raise SystemExit('Невідома функція здобичі: %s' % mod['type'])
+                entries.append(out)
+            if entries:
+                r = pool['rolls']
+                pools.append({'name': 'ruin%d' % i, 'rolls': r if isinstance(r, int) else {'min': r['min'], 'max': r['max']}, 'entries': entries})
+        write('loot_tables/chests/%s.json' % t, {'pools': pools})
 
 
 def gen_recipes():
@@ -2019,10 +2155,10 @@ HEI_LANG = {
     'suspicious': (
         'Only a brush gets the item out: any tool, even Silk Touch, breaks the block and loses it. Without support below it crumbles. '
         'Suspicious sand is found under desert wells and in the walls of the shaft down to a desert pyramid\'s treasure room. '
-        'Suspicious gravel lies in small patches on gravel ocean floors.',
+        'Ocean ruins hold suspicious gravel (stone ruins) or suspicious sand (sandstone ruins).',
         'Дістати предмет можна лише щіткою: будь-який інструмент, навіть із шовковим дотиком, ламає блок разом зі знахідкою. '
         'Без опори знизу блок розсипається. Підозрілий пісок трапляється під пустельними криницями й у стінах шахти до скарбниці '
-        'пустельної піраміди. Підозрілий гравій лежить невеликими купками на гравійному дні океанів.'),
+        'пустельної піраміди. В океанських руїнах лежить підозрілий гравій (у кам\'яних) або пісок (у руїнах з пісковику).'),
     'glow_item_frame': (
         'Like an item frame, but the frame and the item in it always glow.',
         'Як рамка для предметів, але сама рамка й предмет у ній завжди світяться.'),
@@ -2039,11 +2175,19 @@ COMPAT_LANG = {
     'top.page': ('Page:', 'Сторінка:'),
     'jer.archaeology.desert_pyramid': ('Sand: Desert Pyramid', 'Пісок: піраміда'),
     'jer.archaeology.desert_well': ('Sand: Desert Well', 'Пісок: криниця'),
-    'jer.archaeology.ocean_ruin_cold': ('Gravel: Ocean', 'Гравій: океан'),
+    'jer.archaeology.ocean_ruin_cold': ('Gravel: Ocean Ruins', 'Гравій: руїни'),
+    'jer.archaeology.ocean_ruin_warm': ('Sand: Ocean Ruins', 'Пісок: руїни'),
+    'jer.chests.underwater_ruin_small': ('Small Ocean Ruins', 'Малі руїни в океані'),
+    'jer.chests.underwater_ruin_big': ('Large Ocean Ruins', 'Великі руїни в океані'),
 }
 
 # екран налаштувань у грі: назва й підказка кожного параметра ModConfig (англ. назва, англ. підказка, укр., укр.)
 CONFIG_LANG = {
+    'oceanRuins': (
+        'Ocean ruins',
+        'Ocean ruins with chests, suspicious gravel (stone ruins) and suspicious sand (sandstone ruins), as in 26.x. Off: gravel lies in patches on the ocean floor. New chunks only.',
+        'Океанські руїни',
+        "Океанські руїни зі скринями, підозрілим гравієм (кам'яні) і підозрілим піском (з пісковику), як у 26.x. Вимкнено: гравій лежить купками на дні. Лише нові чанки."),
     'oceanPlants': (
         'Kelp and seagrass in oceans',
         'Kelp and seagrass in oceans. New chunks only.',
@@ -2071,9 +2215,9 @@ CONFIG_LANG = {
         'Глибокосланець замість каменю внизу звичайного світу (нижче y 16) з покладами туфу. Руд це не зачіпає. Лише нові чанки.'),
     'archaeology': (
         'Suspicious sand and gravel in the world',
-        'Suspicious sand in desert pyramids (in the walls of the shaft down to the treasure room) and under desert wells; suspicious gravel on ocean floors. New chunks only.',
+        'Suspicious sand in desert pyramids (in the walls of the shaft down to the treasure room) and under desert wells; suspicious blocks in ocean ruins. New chunks only.',
         'Підозрілі пісок і гравій у світі',
-        'Підозрілий пісок у пустельних пірамідах (у стінах шахти до скарбниці) і під пустельними криницями; підозрілий гравій на дні океанів. Лише нові чанки.'),
+        'Підозрілий пісок у пустельних пірамідах (у стінах шахти до скарбниці) і під пустельними криницями; підозрілі блоки в океанських руїнах. Лише нові чанки.'),
     'blockSounds': (
         'Block sounds from 26.4',
         'Minecraft 26.4 sounds for breaking, placing and walking on this mod\'s blocks, and for its doors, trapdoors and glow item frames. Off: plain 1.12 sounds, and no amethyst chime. Needs a restart.',

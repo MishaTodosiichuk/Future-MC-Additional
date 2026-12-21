@@ -1,0 +1,90 @@
+{
+  "pools": [
+    {
+      "name": "ruin0",
+      "rolls": {
+        "min": 2,
+        "max": 8
+      },
+      "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:coal",
+          "weight": 10,
+          "entryName": "minecraft:coal",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stone_axe",
+          "weight": 2,
+          "entryName": "minecraft:stone_axe"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:rotten_flesh",
+          "weight": 5,
+          "entryName": "minecraft:rotten_flesh"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:emerald",
+          "weight": 1,
+          "entryName": "minecraft:emerald"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:wheat",
+          "weight": 10,
+          "entryName": "minecraft:wheat",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 2,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ruin1",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:leather_chestplate",
+          "weight": 1,
+          "entryName": "minecraft:leather_chestplate"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:golden_helmet",
+          "weight": 1,
+          "entryName": "minecraft:golden_helmet"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:fishing_rod",
+          "weight": 5,
+          "entryName": "minecraft:fishing_rod",
+          "functions": [
+            {
+              "function": "enchant_randomly"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

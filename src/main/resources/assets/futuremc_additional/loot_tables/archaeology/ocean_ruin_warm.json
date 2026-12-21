@@ -1,0 +1,64 @@
+{
+  "pools": [
+    {
+      "name": "archaeology0",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "futuremc_additional:angler_pottery_sherd",
+          "weight": 1,
+          "entryName": "futuremc_additional:angler_pottery_sherd"
+        },
+        {
+          "type": "item",
+          "name": "futuremc_additional:shelter_pottery_sherd",
+          "weight": 1,
+          "entryName": "futuremc_additional:shelter_pottery_sherd"
+        },
+        {
+          "type": "item",
+          "name": "futuremc_additional:snort_pottery_sherd",
+          "weight": 1,
+          "entryName": "futuremc_additional:snort_pottery_sherd"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:iron_axe",
+          "weight": 1,
+          "entryName": "minecraft:iron_axe"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:emerald",
+          "weight": 2,
+          "entryName": "minecraft:emerald"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:wheat",
+          "weight": 2,
+          "entryName": "minecraft:wheat"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:wooden_hoe",
+          "weight": 2,
+          "entryName": "minecraft:wooden_hoe"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:coal",
+          "weight": 2,
+          "entryName": "minecraft:coal"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:gold_nugget",
+          "weight": 2,
+          "entryName": "minecraft:gold_nugget"
+        }
+      ]
+    }
+  ]
+}
