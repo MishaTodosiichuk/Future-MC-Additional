@@ -24,7 +24,8 @@ fi
 rm -f "$LOG"
 
 echo "== запуск сервера (до ${TIMEOUT} с)"
-./gradlew --no-daemon ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} runServer > run-server/smoke-gradle.log 2>&1 &
+# ресурси клієнта (звуки, мови) серверу не потрібні, а їх завантаження на чистій машині часом зривається
+./gradlew --no-daemon ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} runServer -x downloadAssets > run-server/smoke-gradle.log 2>&1 &
 GRADLE_PID=$!
 
 descendants() { # усі нащадки процесу $1

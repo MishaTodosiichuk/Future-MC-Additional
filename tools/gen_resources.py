@@ -2031,10 +2031,10 @@ HEI_LANG = {
 # екран налаштувань у грі: назва й підказка кожного параметра ModConfig (англ. назва, англ. підказка, укр., укр.)
 CONFIG_LANG = {
     'archaeology': (
-        'Suspicious sand in the world',
-        'Suspicious sand in desert pyramids (in the walls of the shaft down to the treasure room) and under desert wells. New chunks only.',
-        'Підозрілий пісок у світі',
-        'Підозрілий пісок у пустельних пірамідах (у стінах шахти до скарбниці) і під пустельними криницями. Лише нові чанки.'),
+        'Suspicious sand and gravel in the world',
+        'Suspicious sand in desert pyramids (in the walls of the shaft down to the treasure room) and under desert wells; suspicious gravel on ocean floors. New chunks only.',
+        'Підозрілі пісок і гравій у світі',
+        'Підозрілий пісок у пустельних пірамідах (у стінах шахти до скарбниці) і під пустельними криницями; підозрілий гравій на дні океанів. Лише нові чанки.'),
     'blockSounds': (
         'Block sounds from 26.4',
         'Minecraft 26.4 sounds for breaking, placing and walking on this mod\'s blocks, and for its doors, trapdoors and glow item frames. Off: plain 1.12 sounds, and no amethyst chime. Needs a restart.',
