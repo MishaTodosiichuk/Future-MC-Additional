@@ -18,18 +18,22 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldType;
 import net.minecraft.world.biome.Biome;
+import net.minecraft.world.gen.feature.WorldGenBush;
+import net.minecraft.world.gen.feature.WorldGenTaiga2;
 import net.minecraftforge.event.terraingen.DecorateBiomeEvent;
 import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 /**
- * Гаї з дерев 26.x: вишні в горах, мангри на болотах, бліді дуби в темному лісі, тополі у звичайному й березовому.
+ * Гаї з дерев 26.x: вишні в горах, мангри на болотах, бліді дуби в темному лісі, тополі на рівнинах.
  * Окремих біомів 26.x у 1.12 немає, тож гай — це пляма плавного шуму всередині ванільного біому. Дерева ті самі, що й
  * із саджанців (ModTrees).
  */
 public final class GroveGenerator {
     private static final AreaNoise AREA = new AreaNoise(0x64085L, 110.0D);
+    /** Строкатий ліс 26.x — повноцінний біом, тож його плями більші. */
+    private static final AreaNoise POPLAR_AREA = new AreaNoise(0xDA991EDL, 200.0D);
 
     private enum Grove { CHERRY, MANGROVE, PALE_OAK, POPLAR }
 
@@ -46,7 +50,7 @@ public final class GroveGenerator {
         if (b == Biomes.ROOFED_FOREST || b == Biomes.MUTATED_ROOFED_FOREST) {
             return ModConfig.paleGardens ? Grove.PALE_OAK : null;
         }
-        if (b == Biomes.FOREST || b == Biomes.FOREST_HILLS || b == Biomes.BIRCH_FOREST || b == Biomes.BIRCH_FOREST_HILLS) {
+        if (b == Biomes.PLAINS) {
             return ModConfig.poplarGroves ? Grove.POPLAR : null;
         }
         return null;
@@ -57,9 +61,17 @@ public final class GroveGenerator {
         if (world.provider.getDimension() != 0 || world.getWorldType() == WorldType.FLAT) {
             return null;
         }
-        BlockPos middle = new BlockPos(chunkX * 16 + 16, 0, chunkZ * 16 + 16);
-        Grove grove = kind(world.getBiome(middle));
-        return grove != null && AREA.above(world, middle, ModConfig.grovesShare) > 0.0D ? grove : null;
+        return at(world, new BlockPos(chunkX * 16 + 16, 0, chunkZ * 16 + 16));
+    }
+
+    private static Grove at(World world, BlockPos pos) {
+        Grove grove = kind(world.getBiome(pos));
+        if (grove == null) {
+            return null;
+        }
+        double above = grove == Grove.POPLAR ? POPLAR_AREA.above(world, pos, ModConfig.poplarGrovesShare)
+                : AREA.above(world, pos, grove == Grove.PALE_OAK ? ModConfig.paleGardensShare : ModConfig.grovesShare);
+        return above > 0.0D ? grove : null;
     }
 
     /** У лісових гаях ванільні дерева поступаються місцем: інакше для наших не лишилося б просвітів (TERRAIN_GEN_BUS). */
@@ -111,13 +123,9 @@ public final class GroveGenerator {
                 paleGarden(world, corner, rand);
                 break;
             default:
-                for (int i = 0; i < 6; i++) {
-                    BlockPos p = spot(world, corner, rand);
-                    if (onGrass(world, p)) {
-                        ModTrees.grow(ModTrees.Type.POPLAR, ModBlocks.TREE_SAPLINGS[3], world, p, rand);
-                    }
+                if (!event.isHasVillageGenerated()) { // на рівнинах стоять села: не садити дерева в хати
+                    dappledForest(world, corner, rand);
                 }
-                flowerbed(world, corner, (BlockFlowerbed) ModBlocks.LEAF_LITTER, 60, rand);
                 break;
         }
     }
@@ -179,6 +187,46 @@ public final class GroveGenerator {
                 if (world.isAirBlock(q) && world.getBlockState(q.down()).getBlock() == Blocks.GRASS) {
                     world.setBlockState(q, ModBlocks.CLOSED_EYEBLOSSOM.getDefaultState(), 2);
                 }
+            }
+        }
+    }
+
+    /** Строкатий ліс 26.x: 6 спроб на чанк — тополі трьох кольорів, повалені стовбури, зрідка ялина. */
+    private static void dappledForest(World world, BlockPos corner, Random rand) {
+        for (int i = 0; i < 6; i++) {
+            // крона сягає 7 блоків, повалений стовбур — теж, тож підходить будь-яке місце області
+            BlockPos p = world.getTopSolidOrLiquidBlock(corner.add(rand.nextInt(16), 0, rand.nextInt(16)));
+            if (!onGrass(world, p) || at(world, p) != Grove.POPLAR) {
+                continue;
+            }
+            int roll = rand.nextInt(677);
+            if (roll < 530) {
+                ModTrees.poplar(ModBlocks.TREE_SAPLINGS[3], world, p, ModBlocks.POPLAR_LEAVES[roll < 200 ? 2 : roll < 440 ? 1 : 0], rand);
+                if (!world.getBlockState(p).getBlock().isReplaceable(world, p)) {
+                    litter(world, p, 4, 96, 3, rand);
+                    litter(world, p, 2, 150, 4, rand);
+                }
+            } else if (roll < 557) {
+                new WorldGenTaiga2(false).generate(world, rand, p);
+            } else {
+                ModTrees.fallenPoplar(world, p, rand);
+            }
+        }
+        if (rand.nextInt(2) == 0) {
+            new WorldGenBush(Blocks.BROWN_MUSHROOM).generate(world, rand,
+                    world.getHeight(corner.add(rand.nextInt(16), 0, rand.nextInt(16))));
+        }
+    }
+
+    /** PlaceOnGroundDecorator: опале листя навколо стовбура, до двох блоків вище чи нижче. */
+    private static void litter(World world, BlockPos trunk, int radius, int tries, int maxAmount, Random rand) {
+        BlockFlowerbed plant = (BlockFlowerbed) ModBlocks.LEAF_LITTER;
+        for (int i = 0; i < tries; i++) {
+            BlockPos p = trunk.add(rand.nextInt(radius * 2 + 1) - radius, rand.nextInt(5) - 1, rand.nextInt(radius * 2 + 1) - radius);
+            Block ground = world.getBlockState(p.down()).getBlock();
+            if (world.isAirBlock(p) && (ground == Blocks.GRASS || ground == Blocks.DIRT)) {
+                world.setBlockState(p, plant.getDefaultState().withProperty(BlockFlowerbed.FACING, EnumFacing.getHorizontal(rand.nextInt(4)))
+                        .withProperty(plant.amount(), 1 + rand.nextInt(maxAmount)), 2);
             }
         }
     }

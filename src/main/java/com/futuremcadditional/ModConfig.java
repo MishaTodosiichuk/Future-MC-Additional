@@ -157,18 +157,18 @@ public class ModConfig {
     @Config.LangKey("futuremc_additional.config.paleGardens")
     public static boolean paleGardens = true;
 
-    @Config.Comment({ "Poplar groves with leaf litter in forests and birch forests.",
+    @Config.Comment({ "Sparse poplar groves with leaf litter and fallen trees in plains, like the dappled forest of 26.x.",
             "Affects new chunks only.",
             "",
-            "Тополині гаї з опалим листям у звичайних і березових лісах.",
+            "Рідкі тополині гаї з опалим листям і поваленими деревами на рівнинах, як строкатий ліс у 26.x.",
             "Діє лише на нові чанки." })
     @Config.LangKey("futuremc_additional.config.poplarGroves")
     public static boolean poplarGroves = true;
 
-    @Config.Comment({ "How much of a suitable biome the groves (cherry, mangrove, pale oak, poplar) cover, in percent.",
+    @Config.Comment({ "How much of a suitable biome the cherry and mangrove groves cover, in percent.",
             "Affects new chunks only.",
             "",
-            "Яку частину відповідного біому займають гаї (вишня, мангри, блідий дуб, тополя), у відсотках.",
+            "Яку частину відповідного біому займають вишневі й мангрові гаї, у відсотках.",
             "Діє лише на нові чанки." })
     @Config.LangKey("futuremc_additional.config.grovesShare")
     @Config.RangeInt(min = 0, max = 100)
@@ -216,7 +216,7 @@ public class ModConfig {
             "Діє лише на нові чанки." })
     @Config.LangKey("futuremc_additional.config.trailRuinsSpacing")
     @Config.RangeInt(min = 9, max = 500)
-    public static int trailRuinsSpacing = 34;
+    public static int trailRuinsSpacing = 26;
 
     @Config.Comment({ "Lush caves: moss, azaleas, cave vines with glow berries, spore blossoms, clay pools with dripleaf.",
             "Affects new chunks only.",
@@ -234,6 +234,24 @@ public class ModConfig {
     @Config.LangKey("futuremc_additional.config.lushCavesShare")
     @Config.RangeInt(min = 0, max = 100)
     public static int lushCavesShare = 8;
+
+    @Config.Comment({ "How much of the roofed forests the pale gardens cover, in percent.",
+            "Affects new chunks only.",
+            "",
+            "Яку частину темних лісів займають бліді сади, у відсотках.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.paleGardensShare")
+    @Config.RangeInt(min = 0, max = 100)
+    public static int paleGardensShare = 8;
+
+    @Config.Comment({ "How much of the plains the poplar groves cover, in percent.",
+            "Affects new chunks only.",
+            "",
+            "Яку частину рівнин займають тополині гаї, у відсотках.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.poplarGrovesShare")
+    @Config.RangeInt(min = 0, max = 100)
+    public static int poplarGrovesShare = 12;
 
     @Mod.EventBusSubscriber(modid = FutureMCAdditional.MODID)
     public static class Sync {

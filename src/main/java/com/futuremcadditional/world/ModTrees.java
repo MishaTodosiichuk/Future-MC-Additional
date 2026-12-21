@@ -28,7 +28,7 @@ public final class ModTrees {
             case CHERRY: cherry(sapling, world, pos, rand); break;
             case MANGROVE: mangrove(sapling, world, pos, rand); break;
             case PALE_OAK: paleOak(sapling, world, pos, rand); break;
-            case POPLAR: poplar(sapling, world, pos, rand); break;
+            case POPLAR: poplar(sapling, world, pos, ModBlocks.POPLAR_LEAVES[rand.nextInt(3)], rand); break;
             default: break;
         }
     }
@@ -529,14 +529,13 @@ public final class ModTrees {
     // Тополя як у 26.x: PoplarTrunkPlacer(7, 4, 0; над гілками 4; гілок 1-4) + PoplarFoliagePlacer (ромби, радіус
     // 5/6/7/8 з вагами 5/5/1/1, висота 5-6, бічні діри 0.15) + ShelfMushroomDecorator(0.4).
 
-    private static void poplar(Block sapling, World world, BlockPos pos, Random rand) {
+    static void poplar(Block sapling, World world, BlockPos pos, Block leaf, Random rand) {
         int height = 7 + rand.nextInt(5);
         for (int y = 0; y <= height + 1; y++) {
             if (!free(world, pos.up(y), sapling)) {
                 return;
             }
         }
-        Block leaf = ModBlocks.POPLAR_LEAVES[rand.nextInt(3)];
         world.setBlockToAir(pos);
         dirtBelow(world, pos.down());
         IBlockState up = log(3, EnumFacing.Axis.Y);
@@ -608,6 +607,52 @@ public final class ModTrees {
                 }
             }
         }
+    }
+
+    /** Повалена тополя (FallenTreeFeature): пеньок і колода 2-5 блоків за 2-3 блоки від нього, з трутовиками. */
+    static void fallenPoplar(World world, BlockPos pos, Random rand) {
+        dirtBelow(world, pos.down());
+        world.setBlockState(pos, log(3, EnumFacing.Axis.Y), 2);
+        EnumFacing dir = EnumFacing.Plane.HORIZONTAL.random(rand);
+        int length = 2 + rand.nextInt(4);
+        BlockPos start = pos.offset(dir, 2 + rand.nextInt(2)).up();
+        for (int i = 0; i < 6 && !(open(world, start) && lies(world, start)); i++) {
+            start = start.down();
+        }
+        int gap = 0;
+        for (int i = 0; i < length; i++) {
+            BlockPos p = start.offset(dir, i);
+            gap = lies(world, p) ? 0 : gap + 1;
+            if (!open(world, p) || gap > 2) {
+                return;
+            }
+        }
+        for (int i = 0; i < length; i++) {
+            world.setBlockState(start.offset(dir, i), log(3, dir.getAxis()), 2);
+        }
+        if (rand.nextFloat() >= 0.8F) {
+            return;
+        }
+        for (int i = 0; i < length; i++) {
+            BlockPos l = start.offset(dir, i);
+            for (EnumFacing f : new EnumFacing[] { dir.rotateY(), dir.rotateYCCW() }) {
+                BlockPos p = l.offset(f);
+                if (rand.nextFloat() <= 0.25F && world.getBlockState(p.offset(dir)).getBlock() != ModBlocks.SHELF_MUSHROOM
+                        && world.getBlockState(p.offset(dir.getOpposite())).getBlock() != ModBlocks.SHELF_MUSHROOM
+                        && world.getBlockState(l.offset(f.getOpposite())).getBlock() != ModBlocks.SHELF_MUSHROOM) {
+                    placeShelf(world, p, f, rand);
+                }
+            }
+        }
+    }
+
+    private static boolean open(World world, BlockPos p) {
+        IBlockState s = world.getBlockState(p);
+        return !s.getMaterial().isLiquid() && s.getBlock().isReplaceable(world, p);
+    }
+
+    private static boolean lies(World world, BlockPos p) {
+        return world.getBlockState(p.down()).isSideSolid(world, p.down(), EnumFacing.UP);
     }
 
     private static boolean placeShelf(World world, BlockPos p, EnumFacing f, Random rand) {

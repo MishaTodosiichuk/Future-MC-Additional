@@ -2276,6 +2276,16 @@ COMPAT_LANG = {
 
 # екран налаштувань у грі: назва й підказка кожного параметра ModConfig (англ. назва, англ. підказка, укр., укр.)
 CONFIG_LANG = {
+    'poplarGrovesShare': (
+        'Poplar groves: share, %',
+        'How much of the plains the poplar groves cover, in percent. New chunks only.',
+        'Тополині гаї: частка, %',
+        'Яку частину рівнин займають тополині гаї, у відсотках. Лише нові чанки.'),
+    'paleGardensShare': (
+        'Pale gardens: share, %',
+        'How much of the roofed forests the pale gardens cover, in percent. New chunks only.',
+        'Бліді сади: частка, %',
+        'Яку частину темних лісів займають бліді сади, у відсотках. Лише нові чанки.'),
     'lushCavesShare': (
         'Lush caves: share, %',
         'How much of the overworld underground the lush caves cover, in percent. New chunks only.',
@@ -2313,14 +2323,14 @@ CONFIG_LANG = {
         "Яка частина океанів тепла (коралові рифи, руїни з пісковику замість кам'яних), у відсотках. Лише нові чанки."),
     'grovesShare': (
         'Groves: share of the biome, %',
-        'How much of a suitable biome the groves (cherry, mangrove, pale oak, poplar) cover, in percent. New chunks only.',
+        'How much of a suitable biome the cherry and mangrove groves cover, in percent. New chunks only.',
         'Гаї: частка біому, %',
-        'Яку частину відповідного біому займають гаї (вишня, мангри, блідий дуб, тополя), у відсотках. Лише нові чанки.'),
+        'Яку частину відповідного біому займають вишневі й мангрові гаї, у відсотках. Лише нові чанки.'),
     'poplarGroves': (
         'Poplar groves',
-        'Poplar groves with leaf litter in forests and birch forests. New chunks only.',
+        'Sparse poplar groves with leaf litter and fallen trees in plains, like the dappled forest of 26.x. New chunks only.',
         'Тополині гаї',
-        'Тополині гаї з опалим листям у звичайних і березових лісах. Лише нові чанки.'),
+        'Рідкі тополині гаї з опалим листям і поваленими деревами на рівнинах, як строкатий ліс у 26.x. Лише нові чанки.'),
     'paleGardens': (
         'Pale gardens',
         'Pale gardens (pale oaks, pale moss, eyeblossoms) in roofed forests. New chunks only.',
