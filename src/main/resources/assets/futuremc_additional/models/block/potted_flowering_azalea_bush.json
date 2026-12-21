@@ -1,0 +1,8 @@
+{
+  "parent": "futuremc_additional:block/template_potted_azalea_bush",
+  "textures": {
+    "plant": "futuremc_additional:blocks/potted_flowering_azalea_bush_plant",
+    "side": "futuremc_additional:blocks/potted_flowering_azalea_bush_side",
+    "top": "futuremc_additional:blocks/potted_flowering_azalea_bush_top"
+  }
+}

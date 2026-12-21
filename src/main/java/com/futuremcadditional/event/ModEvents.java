@@ -158,6 +158,37 @@ public class ModEvents {
         event.setCancellationResult(EnumActionResult.SUCCESS);
     }
 
+    /** Рослина мода в порожній ванільний горщик -> наш блок горщика з нею (список рослин ванільного горщика сталий). */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onPotPlant(PlayerInteractEvent.RightClickBlock event) {
+        if (com.futuremcadditional.event.Protection.denied(event) || !(event.getItemStack().getItem() instanceof ItemBlock)) {
+            return;
+        }
+        ItemStack stack = event.getItemStack();
+        net.minecraft.block.Block potted = ModBlocks.POTTED.get(((ItemBlock) stack.getItem()).getBlock());
+        World world = event.getWorld();
+        BlockPos pos = event.getPos();
+        EntityPlayer player = event.getEntityPlayer();
+        if (potted == null || player.isSneaking() || world.getBlockState(pos).getBlock() != Blocks.FLOWER_POT
+                || !player.canPlayerEdit(pos, event.getFace(), stack)) {
+            return;
+        }
+        net.minecraft.tileentity.TileEntity pot = world.getTileEntity(pos);
+        if (!(pot instanceof net.minecraft.tileentity.TileEntityFlowerPot)
+                || !((net.minecraft.tileentity.TileEntityFlowerPot) pot).getFlowerItemStack().isEmpty()) {
+            return;
+        }
+        if (!world.isRemote) {
+            world.setBlockState(pos, potted.getDefaultState(), 3);
+            player.addStat(net.minecraft.stats.StatList.FLOWER_POTTED);
+            if (!player.capabilities.isCreativeMode) {
+                stack.shrink(1);
+            }
+        }
+        event.setCanceled(true);
+        event.setCancellationResult(EnumActionResult.SUCCESS);
+    }
+
     /** Блок сушеної ламінарії — паливо (200 секунд, як у ванілі). */
     @SubscribeEvent
     public static void onFuel(net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent event) {

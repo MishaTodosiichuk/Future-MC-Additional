@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "chestWood"
+    },
+    {
+      "item": "futuremc_additional:poplar_boat"
+    }
+  ],
+  "result": {
+    "item": "futuremc_additional:poplar_chest_boat",
+    "count": 1
+  }
+}

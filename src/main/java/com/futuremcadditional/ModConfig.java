@@ -160,7 +160,7 @@ public class ModConfig {
     @Config.Comment({ "Sparse poplar groves with leaf litter and fallen trees in plains, like the dappled forest of 26.x.",
             "Affects new chunks only.",
             "",
-            "Рідкі тополині гаї з опалим листям і поваленими деревами на рівнинах, як строкатий ліс у 26.x.",
+            "Рідкі тополині гаї з опалим листям і поваленими деревами на рівнинах, як плямистий ліс у 26.x.",
             "Діє лише на нові чанки." })
     @Config.LangKey("futuremc_additional.config.poplarGroves")
     public static boolean poplarGroves = true;

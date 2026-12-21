@@ -37,6 +37,12 @@ TREE_SAPLINGS = {'cherry': 'cherry_sapling', 'mangrove': 'mangrove_propagule', '
                  'poplar': 'poplar_sapling'}
 TREE_LEAVES = {'cherry': ['cherry_leaves'], 'mangrove': ['mangrove_leaves'], 'pale_oak': ['pale_oak_leaves'],
                'poplar': ['yellow_poplar_leaves', 'orange_poplar_leaves', 'red_poplar_leaves']}
+# рослина в горщику (назва 26.4) -> англ., укр.
+POTTED = {'cherry_sapling': ('Cherry Sapling', 'Саджанець вишні'), 'mangrove_propagule': ('Mangrove Propagule', 'Мангровий пропагул'),
+          'pale_oak_sapling': ('Pale Oak Sapling', 'Саджанець блідого дуба'), 'poplar_sapling': ('Poplar Sapling', 'Саджанець тополі'),
+          'azalea_bush': ('Azalea', 'Азалія'), 'flowering_azalea_bush': ('Flowering Azalea', 'Квітуча азалія'),
+          'torchflower': ('Torchflower', 'Смолоскипник'), 'open_eyeblossom': ('Open Eyeblossom', 'Розплющений очоцвіт'),
+          'closed_eyeblossom': ('Closed Eyeblossom', 'Заплющений очоцвіт')}
 WOODS = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'bamboo'] + TREES
 # дерево -> інгредієнт дошок та колоди (для рецептів 1.12)
 PLANKS = {'oak': ('minecraft:planks', 0), 'spruce': ('minecraft:planks', 1), 'birch': ('minecraft:planks', 2),
@@ -1114,6 +1120,7 @@ def main():
     gen_archaeology()
     gen_ocean_ruins()
     gen_trail_ruins()
+    gen_boats_pots()
     gen_recipes()
     gen_lang()
     gen_sounds()  # бере список блоків з en_us.lang, а субтитри дописує в мовні файли
@@ -1886,6 +1893,15 @@ def trail_block(name, props):
     return entry(new, p)
 
 
+def gen_boats_pots():
+    for w in TREES:
+        for kind in ('boat', 'chest_boat'):
+            tex('minecraft:entity/%s/%s' % (kind, w))
+            item_from_26('%s_%s' % (w, kind))
+    for p_ in POTTED:
+        port_variants('potted_' + p_, 'potted_' + p_, set())
+
+
 def gen_trail_ruins():
     """structures/trail_ruins: частини з блоками 1.12 і з'єднувачами (joints) окремо; pools.json — набори частин."""
     data = os.path.join(MC, '..', '..', 'data', 'minecraft')
@@ -2091,6 +2107,8 @@ def gen_recipes():
         shaped(w + '_fence_gate', ['#W#', '#W#'], {'W': pl, '#': 'ore:stickWood'}, S + w + '_fence_gate')
         shaped(w + '_door', ['##', '##', '##'], {'#': pl}, S + w + '_door', 3)
         shaped(w + '_trapdoor', ['###', '###'], {'#': pl}, S + w + '_trapdoor', 2)
+        shaped(w + '_boat', ['# #', '###'], {'#': pl}, S + w + '_boat')
+        shapeless(w + '_chest_boat', ['ore:chestWood', S + w + '_boat'], S + w + '_chest_boat')
         shaped('sticks_from_%s_planks' % w, ['#', '#'], {'#': pl}, 'minecraft:stick', 4)
     # саджанців у світі 1.12 немає — вигадані рецепти з ванільних саджанців
     shapeless('cherry_sapling', [('minecraft:sapling', 0), S + 'pink_petals'], S + 'cherry_sapling')
@@ -2163,6 +2181,11 @@ WOOD_NAMES = {
 
 # HEI/JEI: сторінки «Інформація» (compat/HeiPlugin) — механіки, яких не видно з рецептів (англ., укр.)
 HEI_LANG = {
+    'chest_boat': (
+        'Seats one and holds 27 stacks. Sneak and right-click to open the chest; if the seat is taken, a plain right-click opens it. '
+        'Hoppers can insert and extract items.',
+        'Одне місце і 27 слотів. Скриню відкриває присісти + ПКМ, а коли місце зайняте — звичайний ПКМ. '
+        'Лійки можуть класти й забирати предмети.'),
     'cactus_flower': (
         'Use bone meal on a cactus: a cactus flower grows on top of the column.',
         'Кісткове борошно на кактус: на верхівці стовпа виростає квітка кактуса.'),
@@ -2330,7 +2353,7 @@ CONFIG_LANG = {
         'Poplar groves',
         'Sparse poplar groves with leaf litter and fallen trees in plains, like the dappled forest of 26.x. New chunks only.',
         'Тополині гаї',
-        'Рідкі тополині гаї з опалим листям і поваленими деревами на рівнинах, як строкатий ліс у 26.x. Лише нові чанки.'),
+        'Рідкі тополині гаї з опалим листям і поваленими деревами на рівнинах, як плямистий ліс у 26.x. Лише нові чанки.'),
     'paleGardens': (
         'Pale gardens',
         'Pale gardens (pale oaks, pale moss, eyeblossoms) in roofed forests. New chunks only.',
@@ -2430,6 +2453,8 @@ def gen_lang():
                'itemGroup.futuremc_additional_nature': 'Future MC Additional: природні блоки',
                'itemGroup.futuremc_additional_functional': 'Future MC Additional: функціональні та предмети',
                'futuremc_additional.config.title': 'Future MC Additional'}
+    head_en.update({'entity.%s.boat.name' % NS: 'Boat', 'entity.%s.chest_boat.name' % NS: 'Boat with Chest'})
+    head_uk.update({'entity.%s.boat.name' % NS: 'Човен', 'entity.%s.chest_boat.name' % NS: 'Човен зі скринею'})
     gen_advancements()
     head_en.update(ADV_EN)
     head_uk.update(ADV_UK)
@@ -2666,6 +2691,10 @@ def gen_lang():
                 ):
             name(key, e, u)
         name(w + '_door', en + ' Door', cap(pl) + ' двері', item=True)
+        name(w + '_boat', en + ' Boat', cap(m_) + ' човен', item=True)
+        name(w + '_chest_boat', en + ' Boat with Chest', cap(m_) + ' човен зі скринею', item=True)
+    for p_, (en, uk) in POTTED.items():
+        name('potted_' + p_, 'Potted ' + en, uk + (' в' if uk[-1] in 'аеиіоуяюєї' else ' у') + ' горщику')
     name('cherry_leaves', 'Cherry Leaves', 'Вишневе листя')
     name('pale_oak_leaves', 'Pale Oak Leaves', 'Блідо-дубове листя')
     name('yellow_poplar_leaves', 'Yellow Poplar Leaves', 'Жовте тополеве листя')

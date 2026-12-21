@@ -47,6 +47,7 @@ public class HeiPlugin implements IModPlugin {
         info(registry, "big_dripleaf", p -> p.equals("big_dripleaf"));
         info(registry, "glow_item_frame", p -> p.equals("glow_item_frame"));
         info(registry, "brush", p -> p.equals("brush"));
+        info(registry, "chest_boat", p -> p.endsWith("_chest_boat"));
         info(registry, "suspicious", p -> p.startsWith("suspicious_"));
     }
 

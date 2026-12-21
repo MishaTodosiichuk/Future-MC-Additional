@@ -1,0 +1,7 @@
+{
+  "parent": "futuremc_additional:block/flower_pot_cross_emissive",
+  "textures": {
+    "cross_emissive": "futuremc_additional:blocks/open_eyeblossom_emissive",
+    "plant": "futuremc_additional:blocks/open_eyeblossom"
+  }
+}

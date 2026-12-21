@@ -32,7 +32,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
  */
 public final class GroveGenerator {
     private static final AreaNoise AREA = new AreaNoise(0x64085L, 110.0D);
-    /** Строкатий ліс 26.x — повноцінний біом, тож його плями більші. */
+    /** Плямистий ліс 26.x — повноцінний біом, тож його плями більші. */
     private static final AreaNoise POPLAR_AREA = new AreaNoise(0xDA991EDL, 200.0D);
 
     private enum Grove { CHERRY, MANGROVE, PALE_OAK, POPLAR }
@@ -191,7 +191,7 @@ public final class GroveGenerator {
         }
     }
 
-    /** Строкатий ліс 26.x: 6 спроб на чанк — тополі трьох кольорів, повалені стовбури, зрідка ялина. */
+    /** Плямистий ліс 26.x: 6 спроб на чанк — тополі трьох кольорів, повалені стовбури, зрідка ялина. */
     private static void dappledForest(World world, BlockPos corner, Random rand) {
         for (int i = 0; i < 6; i++) {
             // крона сягає 7 блоків, повалений стовбур — теж, тож підходить будь-яке місце області

@@ -600,6 +600,29 @@ public final class ModBlocks {
 
     public static final Block CHISELED_BOOKSHELF = wood(new BlockChiseledBookshelf(), "chiseled_bookshelf", 1.5F, 1.5F, 30, 20);
 
+    // ================= човни (індекс = TREES) і рослини в горщиках =================
+    public static final Item[] BOATS = new Item[TREES.length];
+    public static final Item[] CHEST_BOATS = new Item[TREES.length];
+    /** Рослина мода -> ванільний горщик із нею. */
+    public static final Map<Block, Block> POTTED = new LinkedHashMap<>();
+
+    static {
+        for (int i = 0; i < TREES.length; i++) {
+            BOATS[i] = item(new com.futuremcadditional.item.ItemModBoat(i, false), TREES[i] + "_boat");
+            CHEST_BOATS[i] = item(new com.futuremcadditional.item.ItemModBoat(i, true), TREES[i] + "_chest_boat");
+            potted(TREE_SAPLINGS[i], TREE_SAPLING_NAMES[i]);
+        }
+        potted(AZALEA, "azalea_bush");
+        potted(FLOWERING_AZALEA, "flowering_azalea_bush");
+        potted(TORCHFLOWER, "torchflower");
+        potted(OPEN_EYEBLOSSOM, "open_eyeblossom");
+        potted(CLOSED_EYEBLOSSOM, "closed_eyeblossom");
+    }
+
+    private static void potted(Block plant, String name) {
+        POTTED.put(plant, register(new com.futuremcadditional.block.BlockPotted(plant), "potted_" + name, 0.0F, 0.0F, null, false));
+    }
+
     // ================= кафедра =================
     public static final Block LECTERN = register(new BlockLectern(), "lectern", 2.5F, 2.5F, "axe", true);
 

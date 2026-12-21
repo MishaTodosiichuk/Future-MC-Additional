@@ -17,7 +17,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
-@Mod(modid = FutureMCAdditional.MODID, name = "Future MC Additional", version = "1.11.1", acceptedMinecraftVersions = "[1.12.2]",
+@Mod(modid = FutureMCAdditional.MODID, name = "Future MC Additional", version = "1.12.0", acceptedMinecraftVersions = "[1.12.2]",
         dependencies = "required-after:futuremc")
 public class FutureMCAdditional {
     public static final String MODID = "futuremc_additional";
@@ -41,6 +41,10 @@ public class FutureMCAdditional {
         GameRegistry.registerTileEntity(com.futuremcadditional.tileentity.TileEntityGlowLichen.class, new ResourceLocation(MODID, "glow_lichen"));
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new ResourceLocation(MODID, "glow_item_frame"),
                 com.futuremcadditional.entity.EntityGlowItemFrame.class, MODID + ".glow_item_frame", 0, this, 160, Integer.MAX_VALUE, false);
+        net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new ResourceLocation(MODID, "boat"),
+                com.futuremcadditional.entity.EntityModBoat.class, MODID + ".boat", 1, this, 80, 3, true);
+        net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new ResourceLocation(MODID, "chest_boat"),
+                com.futuremcadditional.entity.EntityModChestBoat.class, MODID + ".chest_boat", 2, this, 80, 3, true);
         com.futuremcadditional.sign.VanillaSignLook.register();
         com.futuremcadditional.network.ModNetwork.init();
         com.futuremcadditional.advancement.MechanicTrigger.register();
@@ -59,6 +63,7 @@ public class FutureMCAdditional {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.futuremcadditional.world.GroveGenerator.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.futuremcadditional.world.LushCaves.class);
         net.minecraftforge.common.MinecraftForge.TERRAIN_GEN_BUS.register(com.futuremcadditional.world.GroveGenerator.VanillaTrees.class);
+        com.futuremcadditional.item.ItemModBoat.registerDispenser();
         FutureMcCompat.init(log);
         if (net.minecraftforge.fml.common.Loader.isModLoaded("theoneprobe")) {
             net.minecraftforge.fml.common.event.FMLInterModComms.sendFunctionMessage("theoneprobe", "getTheOneProbe",
