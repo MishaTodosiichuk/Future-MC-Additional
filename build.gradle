@@ -13,7 +13,7 @@ apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'eclipse'
 apply plugin: 'maven-publish'
 
-version = '1.5.1'
+version = '1.6.0'
 group = 'com.futuremcadditional' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
 archivesBaseName = 'futuremc-additional'
 
@@ -130,6 +130,8 @@ dependencies {
     devMods fg.deobf('local:Forgelin-Continuous:2.4.20.0')
     // HEI (форк JEI у збірці): лише API для опису механік (compat/HeiPlugin); у мод не потрапляє
     compileOnly files('libs/HadEnoughItems-4.36.1.jar')
+    // лише API: підказки The One Probe (compat/TopPlugin) і здобич у Just Enough Resources (compat/JerPlugin)
+    compileOnly files('libs/TheOneProbe-1.4.28-api.jar', 'libs/JustEnoughResources-0.9.3-api.jar')
 
     // Specify the version of Minecraft to use, If this is any group other then 'net.minecraft' it is assumed
     // that the dep is a ForgeGradle 'patcher' dependency. And it's patches will be applied.

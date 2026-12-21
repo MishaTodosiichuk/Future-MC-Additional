@@ -45,11 +45,15 @@ public final class Archaeology {
     public static final ResourceLocation WELL = LootTableList.register(new ResourceLocation(FutureMCAdditional.MODID, "archaeology/desert_well"));
     public static final ResourceLocation OCEAN_RUIN = LootTableList.register(new ResourceLocation(FutureMCAdditional.MODID, "archaeology/ocean_ruin_cold"));
 
+    /** Усі таблиці археології (для Just Enough Resources). */
+    public static final ResourceLocation[] TABLES = { PYRAMID, WELL, OCEAN_RUIN };
+
     private Archaeology() {}
 
     /** Піраміда й дно океану — EVENT_BUS, криниця — TERRAIN_GEN_BUS. */
     public static void register() {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(Pyramids.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(StewLoot.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(OceanFloor.class);
         net.minecraftforge.common.MinecraftForge.TERRAIN_GEN_BUS.register(Wells.class);
     }

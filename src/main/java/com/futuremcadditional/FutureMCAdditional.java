@@ -17,7 +17,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
-@Mod(modid = FutureMCAdditional.MODID, name = "Future MC Additional", version = "1.5.1", acceptedMinecraftVersions = "[1.12.2]",
+@Mod(modid = FutureMCAdditional.MODID, name = "Future MC Additional", version = "1.6.0", acceptedMinecraftVersions = "[1.12.2]",
         dependencies = "required-after:futuremc")
 public class FutureMCAdditional {
     public static final String MODID = "futuremc_additional";
@@ -52,11 +52,18 @@ public class FutureMCAdditional {
         ModRecipes.init(log);
         net.minecraftforge.fml.common.registry.GameRegistry.registerWorldGenerator(new com.futuremcadditional.world.GeodeGenerator(), 10);
         FutureMcCompat.init(log);
+        if (net.minecraftforge.fml.common.Loader.isModLoaded("theoneprobe")) {
+            net.minecraftforge.fml.common.event.FMLInterModComms.sendFunctionMessage("theoneprobe", "getTheOneProbe",
+                    "com.futuremcadditional.compat.TopPlugin");
+        }
         proxy.init();
     }
 
     @Mod.EventHandler
     public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent event) {
+        if (net.minecraftforge.fml.common.Loader.isModLoaded("jeresources")) {
+            com.futuremcadditional.compat.JerPlugin.register();
+        }
         proxy.postInit();
     }
 

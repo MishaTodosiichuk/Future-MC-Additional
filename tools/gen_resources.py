@@ -1644,7 +1644,7 @@ def gen_snow_glow():
 
 
 # археологія 26.x: таблиці здобичі (у 1.12 — loot_tables), 26.4 -> 1.12 назви предметів
-ARCH_ITEMS = {'minecraft:suspicious_stew': None}  # у 1.12 немає — запис пропускаємо
+ARCH_ITEMS = {'minecraft:suspicious_stew': None}  # у 1.12 немає; рагу Future MC додає world/StewLoot
 
 
 def arch_item(name):
@@ -2028,6 +2028,20 @@ HEI_LANG = {
         'Як рамка для предметів, але сама рамка й предмет у ній завжди світяться.'),
 }
 
+# підказки The One Probe і назви здобичі в Just Enough Resources (довші за ~20 знаків вилазять за рамку)
+COMPAT_LANG = {
+    'top.oxidation': ('Oxidation:', 'Стадія:'),
+    'top.unaffected': ('none', 'неокиснена'),
+    'top.exposed': ('exposed', 'потьмяніла'),
+    'top.weathered': ('weathered', 'вивітрена'),
+    'top.oxidized': ('oxidized', 'окиснена'),
+    'top.waxed': ('Waxed', 'Навощено'),
+    'top.page': ('Page:', 'Сторінка:'),
+    'jer.archaeology.desert_pyramid': ('Sand: Desert Pyramid', 'Пісок: піраміда'),
+    'jer.archaeology.desert_well': ('Sand: Desert Well', 'Пісок: криниця'),
+    'jer.archaeology.ocean_ruin_cold': ('Gravel: Ocean', 'Гравій: океан'),
+}
+
 # екран налаштувань у грі: назва й підказка кожного параметра ModConfig (англ. назва, англ. підказка, укр., укр.)
 CONFIG_LANG = {
     'archaeology': (
@@ -2100,6 +2114,9 @@ def gen_lang():
     for key, (en, uk) in HEI_LANG.items():
         head_en[NS + '.jei.' + key] = en
         head_uk[NS + '.jei.' + key] = uk
+    for key, (en, uk) in COMPAT_LANG.items():
+        head_en['futuremc_additional.' + key] = en
+        head_uk['futuremc_additional.' + key] = uk
     for key, (en, en_tip, uk, uk_tip) in CONFIG_LANG.items():
         head_en['futuremc_additional.config.' + key] = en
         head_en['futuremc_additional.config.' + key + '.tooltip'] = en_tip
