@@ -56,7 +56,7 @@ public class AdditionalTab extends CreativeTabs {
                 { "packed_mud", "mud_bricks", "mud_brick_stairs", "mud_brick_slab", "mud_brick_wall" },
                 { "snow_bricks", "snow_brick_stairs", "snow_brick_slab", "snow_brick_wall" },
                 { "resin_block", "resin_bricks", "resin_brick_stairs", "resin_brick_slab", "resin_brick_wall", "chiseled_resin_bricks" },
-                { "amethyst_block", "tinted_glass", "dried_kelp_block" },
+                { "amethyst_block", "tinted_glass", "dried_kelp_block", "white_wool_stairs" },
                 { "bamboo_block", "stripped_bamboo_block", "bamboo_planks", "bamboo_stairs", "bamboo_slab", "bamboo_mosaic",
                         "bamboo_mosaic_stairs", "bamboo_mosaic_slab", "bamboo_fence", "bamboo_fence_gate", "bamboo_door",
                         "bamboo_trapdoor", "bamboo_pressure_plate", "bamboo_button" } };

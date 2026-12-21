@@ -1127,6 +1127,7 @@ def main():
     gen_archaeology()
     gen_ocean_ruins()
     gen_trail_ruins()
+    gen_camps()
     gen_springs()
     gen_boats_pots()
     gen_recipes()
@@ -1191,7 +1192,7 @@ SOUND_SETS_26 = {
     'small_amethyst_bud': 'small_amethyst_bud', 'medium_amethyst_bud': 'medium_amethyst_bud',
     'large_amethyst_bud': 'large_amethyst_bud', 'amethyst_cluster': 'amethyst_cluster', 'tinted_glass': 'glass',
     'ochre_froglight': 'froglight', 'verdant_froglight': 'froglight', 'pearlescent_froglight': 'froglight',
-    'snow_bricks': 'snow', 'snow_brick_stairs': 'snow', 'snow_brick_slab': 'snow', 'snow_brick_wall': 'snow',
+    'white_wool_stairs': 'wool', 'snow_bricks': 'snow', 'snow_brick_stairs': 'snow', 'snow_brick_slab': 'snow', 'snow_brick_wall': 'snow',
     'lectern': 'wood', 'deepslate': 'deepslate', 'cobbled_deepslate': 'deepslate',
     'polished_deepslate': 'polished_deepslate', 'deepslate_bricks': 'deepslate_bricks',
     'cracked_deepslate_bricks': 'deepslate_bricks', 'deepslate_tiles': 'deepslate_tiles',
@@ -1977,6 +1978,120 @@ def gen_trail_ruins():
         nbt_write(os.path.join(out, piece + '.nbt'), {'size': s['size'], 'palette': palette, 'blocks': blocks, 'joints': joints})
 
 
+CAMP_LOOT = {'cobweb': 'web', 'white_cushion': 'carpet', 'straw_bed': 'hay_block', 'white_candle': NS + ':white_candle',
+             'lead': 'lead', 'spyglass': NS + ':spyglass'}
+# предмети 26.4, яких у 1.12 немає й нічим замінити
+CAMP_LOOT_SKIP = re.compile(r'bundle|copper_|iron_spear|\w+_map$')
+
+
+def camp_block(name, props):
+    """Блок табору 26.4 -> елемент палітри 1.12; None — пропустити."""
+    props = {k: v for k, v in props.items() if k != 'waterlogged'}
+    e = lambda n, p=None: dict({'Name': n if ':' in n else 'minecraft:' + n}, **({'Properties': p} if p else {}))
+    if name == 'oxidized_copper_golem_statue':
+        return None
+    if name in ('barrel', 'campfire'):
+        if name == 'barrel':
+            facing = props['facing']
+            alt = e('chest', {'facing': facing if facing not in ('up', 'down') else 'north'})
+            return dict(e('futuremc:barrel', {'facing': facing, 'open': 'false'}), Alt=alt)
+        return dict(e('futuremc:campfire', {'facing': props['facing'], 'lit': 'false', 'signal': 'false'}), Alt=e('cobblestone'))
+    if name.endswith('_poplar_leaves'):
+        return e(NS + ':' + name, {'decayable': str(props['persistent'] == 'false').lower(), 'check_decay': 'false'})
+    if name in ('poplar_fence', 'seagrass', 'oxidized_copper_lantern', 'poplar_log', 'poplar_sapling', 'leaf_litter', 'white_wool_stairs'):
+        keep = {'oxidized_copper_lantern': ('hanging',), 'poplar_log': ('axis',), 'leaf_litter': ('facing', 'segment_amount'),
+                'white_wool_stairs': ('facing', 'half')}.get(name, ())
+        return e(NS + ':' + name, {k: props[k] for k in keep})
+    old = {'dirt_path': 'grass_path', 'grass_block': 'grass', 'cobweb': 'web', 'cobblestone_wall': 'cobblestone_wall',
+           'oak_fence': 'fence', 'crafting_table': 'crafting_table', 'air': 'air'}
+    if name in old:
+        return e(old[name])
+    table = {'dirt': ('dirt', {'variant': 'dirt'}), 'stone': ('stone', {'variant': 'stone'}), 'oak_planks': ('planks', {'variant': 'oak'}),
+             'chest': ('chest', {'facing': props.get('facing')}), 'oxidized_copper_chest': ('chest', {'facing': props.get('facing')}),
+             'straw_bed': ('bed', {'facing': props.get('facing'), 'part': props.get('part'), 'occupied': 'false'}),
+             'mossy_cobblestone_wall': ('cobblestone_wall', {'variant': 'mossy_cobblestone'}), 'hay_block': ('hay_block', {'axis': 'y'}),
+             'pumpkin': ('pumpkin', None), 'water_cauldron': ('cauldron', {'level': props.get('level')}),
+             'farmland': ('farmland', {'moisture': props.get('moisture')}), 'water': ('water', {'level': '0'}),
+             'gravel': ('gravel', None), 'cobblestone': ('cobblestone', None), 'mossy_cobblestone': ('mossy_cobblestone', None)}
+    if name in ('carrots', 'potatoes', 'wheat'):
+        return e(name, {'age': props['age']})
+    return e(*table[name])
+
+
+def gen_camps():
+    """structures/abandoned_camp: намети й вогнища плямистого лісу. Loot — таблиця скрині чи бочки, trees — місця тополь."""
+    data = os.path.join(MC, '..', '..', 'data', 'minecraft')
+    pool = lambda k: [e['element']['location'].split('abandoned_camp/')[1] for e in
+                      json.load(open(os.path.join(data, 'worldgen', 'template_pool', 'abandoned_camp', k, 'dappled_forest.json')))['elements']]
+    index = {'tents': pool('tent'), 'camps': pool('camp')}
+    write('structures/abandoned_camp/index.json', index)
+    last = re.compile(r'carpet|bed$|leaf_litter|sapling|carrots|potatoes|wheat|seagrass|lantern')  # спершу опора
+    for piece in index['tents'] + index['camps']:
+        s = nbt_read(os.path.join(data, 'structure', 'abandoned_camp', piece + '.nbt'))
+        palette, known, blocks, trees, joint = [], {}, [], [], None
+
+        def add(pos, e, loot=None):
+            key = json.dumps(e, sort_keys=True)
+            if key not in known:
+                known[key] = len(palette)
+                palette.append(e)
+            blocks.append(dict({'pos': pos, 'state': known[key]}, **({'Loot': loot} if loot else {})))
+        for b in s['blocks']:
+            old = s['palette'][b['state']]
+            block, props = old['id'].split(':')[1], old.get('properties', {})
+            nbt = b.get('nbt', {})
+            if block == 'jigsaw':
+                block, props = nbt['final_state'].split(':')[1], {}
+                if 'trees/' in nbt['pool']:
+                    trees.append({'pos': b['pos'], 'color': nbt['pool'].split('/')[-1].replace('_poplar', '')})
+                else:
+                    joint = b['pos']
+            e = camp_block(block, props)
+            if e:
+                add(b['pos'], e, nbt.get('LootTable', '').split('/')[-1])
+        for c in s['entities']:  # подушки 26.4 — килими того самого кольору на тому самому місці
+            if c['nbt']['id'] == 'minecraft:cushion':
+                x, y, z = c['blockPos']
+                color = c['nbt']['color']
+                add([x, y + 1, z], {'Name': 'minecraft:carpet', 'Properties': {'color': 'silver' if color == 'light_gray' else color}})
+        blocks.sort(key=lambda b: (bool(last.search(palette[b['state']]['Name'])), b['pos'][1]))
+        if [joint[0], joint[2]] != ([0, 3] if piece.startswith('tent') else [9, 4]):
+            raise SystemExit('Табір: незвичний з’єднувач у ' + piece)
+        nbt_write(os.path.join(OUT, 'structures', 'abandoned_camp', piece + '.nbt'),
+                  {'size': s['size'], 'palette': palette, 'blocks': blocks, 'trees': trees, 'ground': joint[1]})
+    for t in ('barrels/abandoned_camp_barrel', 'chests/abandoned_camp_common_chest', 'chests/abandoned_camp_secret_chest'):
+        pools = []
+        for i, pool in enumerate(json.load(open(os.path.join(data, 'loot_table', t + '.json')))['pools']):
+            entries = []
+            for n, e in enumerate(pool['entries']):
+                item = e['name'].split(':')[1]
+                if CAMP_LOOT_SKIP.match(item):
+                    continue
+                item = CAMP_LOOT.get(item, item)
+                item = item if ':' in item else 'minecraft:' + item
+                out = {'type': 'item', 'name': item, 'weight': e.get('weight', 1), 'entryName': '%s_%d' % (item, n), 'functions': []}
+                for m_ in e['modifier'] if isinstance(e['modifier'], list) else [e['modifier']]:
+                    if m_['type'] == 'minecraft:set_count':
+                        c = m_['count']
+                        if c != 1:
+                            out['functions'].append({'function': 'set_count', 'count': c if isinstance(c, int) else {'min': c['min'], 'max': c['max']}})
+                    elif m_['type'] == 'minecraft:set_potion':
+                        out['functions'].append({'function': 'set_nbt', 'tag': '{Potion:"%s"}' % m_['id']})
+                    else:
+                        raise SystemExit('Табір: невідома функція здобичі ' + m_['type'])
+                if not out['functions']:
+                    del out['functions']
+                entries.append(out)
+            if entries:
+                r = pool['rolls']
+                pools.append({'name': 'camp%d' % i, 'rolls': r if isinstance(r, int) else {'min': r['min'], 'max': r['max']}, 'entries': entries})
+        write('loot_tables/chests/%s.json' % t.split('/')[1], {'pools': pools})
+    wool = 'minecraft:blocks/wool_colored_white'
+    gen_stairs('white_wool_stairs', wool, wool, wool)
+    shaped('white_wool_stairs', ['X  ', 'XX ', 'XXX'], {'X': ('minecraft:wool', 0)}, NS + ':white_wool_stairs', 4)
+    name('white_wool_stairs', 'White Wool Stairs', 'Сходи з білої вовни')
+
+
 def gen_recipes():
     S = 'futuremc_additional:'
 
@@ -2356,6 +2471,9 @@ COMPAT_LANG = {
     'jer.archaeology.desert_well': ('Sand: Desert Well', 'Пісок: криниця'),
     'jer.archaeology.ocean_ruin_cold': ('Gravel: Ocean Ruins', 'Гравій: руїни'),
     'jer.archaeology.ocean_ruin_warm': ('Sand: Ocean Ruins', 'Пісок: руїни'),
+    'jer.chests.abandoned_camp_barrel': ('Camp Barrel', 'Табір: бочка'),
+    'jer.chests.abandoned_camp_common_chest': ('Camp Chest', 'Табір: скриня'),
+    'jer.chests.abandoned_camp_secret_chest': ('Camp: Buried', 'Табір: схованка'),
     'jer.archaeology.trail_ruins_common': ('Gravel: Trail Ruins', 'Гравій: стежки'),
     'jer.archaeology.trail_ruins_rare': ('Gravel: Trail, Rare', 'Гравій: стежки, рідк.'),
     'jer.chests.underwater_ruin_small': ('Small Ocean Ruins', 'Малі руїни в океані'),
@@ -2364,6 +2482,16 @@ COMPAT_LANG = {
 
 # екран налаштувань у грі: назва й підказка кожного параметра ModConfig (англ. назва, англ. підказка, укр., укр.)
 CONFIG_LANG = {
+    'abandonedCamps': (
+        'Abandoned camps',
+        'Abandoned camps with tents, chests and barrels in dappled forests, as in 26.x. New chunks only.',
+        'Покинуті табори',
+        'Покинуті табори з наметами, скринями й бочками в плямистих лісах, як у 26.x. Лише нові чанки.'),
+    'abandonedCampsSpacing': (
+        'Abandoned camps: spacing, chunks',
+        'Average distance between abandoned camps inside a dappled forest, in chunks (26.x: 37). Lower means more camps. New chunks only.',
+        'Покинуті табори: відстань, чанків',
+        'Середня відстань між покинутими таборами в межах плямистого лісу, у чанках (у 26.x — 37). Менше число — більше таборів. Лише нові чанки.'),
     'cherryGrovesShare': (
         'Cherry groves: share, %',
         'How much of the extreme hills the cherry groves cover, in percent. New chunks only.',

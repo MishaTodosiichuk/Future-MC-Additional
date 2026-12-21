@@ -431,6 +431,9 @@ public final class ModBlocks {
     public static final Block SNOW_BRICK_SLAB = slab("snow_brick_slab", 0.6F, 0.6F, Material.CRAFTED_SNOW, SoundType.SNOW, "shovel");
     public static final Block SNOW_BRICK_WALL = register(new ModWall(SNOW_BRICKS), "snow_brick_wall", 0.6F, 0.6F, "shovel", true);
 
+    /** Білі сходи наметів покинутих таборів (у 26.x сходи є з вовни всіх кольорів). */
+    public static final Block WHITE_WOOL_STAIRS = register(new ModStairs(Blocks.WOOL.getDefaultState()), "white_wool_stairs", 0.8F, 0.8F, null, true);
+
     // ================= рослини 1.17-1.21 =================
     public static final Block SHORT_DRY_GRASS = plant(new BlockModPlant(BlockCandle.box(2, 0, 2, 14, 10, 14), true, true), "short_dry_grass");
     public static final Block TALL_DRY_GRASS = plant(new BlockModPlant(BlockCandle.box(1, 0, 1, 15, 16, 15), true, true), "tall_dry_grass");

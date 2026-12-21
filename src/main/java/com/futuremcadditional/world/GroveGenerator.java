@@ -203,7 +203,7 @@ public final class GroveGenerator {
         for (int i = 0; i < 6; i++) {
             // крона сягає 7 блоків, повалений стовбур — теж, тож підходить будь-яке місце області
             BlockPos p = world.getTopSolidOrLiquidBlock(corner.add(rand.nextInt(16), 0, rand.nextInt(16)));
-            if (!onGrass(world, p) || at(world, p) != Grove.POPLAR) {
+            if (!onGrass(world, p) || at(world, p) != Grove.POPLAR || AbandonedCamps.reserved(world, p)) {
                 continue;
             }
             int roll = rand.nextInt(677);

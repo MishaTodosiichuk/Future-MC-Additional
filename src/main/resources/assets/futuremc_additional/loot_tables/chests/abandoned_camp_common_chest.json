@@ -1,0 +1,211 @@
+{
+  "pools": [
+    {
+      "name": "camp0",
+      "rolls": {
+        "min": 4,
+        "max": 6
+      },
+      "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:arrow",
+          "weight": 1,
+          "entryName": "minecraft:arrow_0",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:map",
+          "weight": 1,
+          "entryName": "minecraft:map_1"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:bone",
+          "weight": 1,
+          "entryName": "minecraft:bone_2",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:web",
+          "weight": 1,
+          "entryName": "minecraft:web_3"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:compass",
+          "weight": 1,
+          "entryName": "minecraft:compass_4"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:map",
+          "weight": 1,
+          "entryName": "minecraft:map_5",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:gunpowder",
+          "weight": 1,
+          "entryName": "minecraft:gunpowder_6",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:fishing_rod",
+          "weight": 1,
+          "entryName": "minecraft:fishing_rod_7"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:flint_and_steel",
+          "weight": 1,
+          "entryName": "minecraft:flint_and_steel_8"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:glass_bottle",
+          "weight": 1,
+          "entryName": "minecraft:glass_bottle_9",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:lead",
+          "weight": 1,
+          "entryName": "minecraft:lead_10",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:leather",
+          "weight": 1,
+          "entryName": "minecraft:leather_11",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:rabbit_hide",
+          "weight": 1,
+          "entryName": "minecraft:rabbit_hide_13",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:saddle",
+          "weight": 1,
+          "entryName": "minecraft:saddle_14"
+        },
+        {
+          "type": "item",
+          "name": "futuremc_additional:white_candle",
+          "weight": 1,
+          "entryName": "futuremc_additional:white_candle_15",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "camp1",
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:bow",
+          "weight": 1,
+          "entryName": "minecraft:bow_0"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:bucket",
+          "weight": 1,
+          "entryName": "minecraft:bucket_1"
+        },
+        {
+          "type": "item",
+          "name": "futuremc_additional:spyglass",
+          "weight": 1,
+          "entryName": "futuremc_additional:spyglass_8"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:shears",
+          "weight": 1,
+          "entryName": "minecraft:shears_9"
+        }
+      ]
+    }
+  ]
+}

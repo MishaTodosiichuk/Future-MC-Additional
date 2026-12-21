@@ -287,6 +287,23 @@ public class ModConfig {
     @Config.RangeInt(min = 0, max = 100)
     public static int cherryGrovesShare = 8;
 
+    @Config.Comment({ "Average distance between abandoned camps inside a dappled forest, in chunks (26.x: 37). Lower means more camps.",
+            "Affects new chunks only.",
+            "",
+            "Середня відстань між покинутими таборами в межах плямистого лісу, у чанках (у 26.x — 37). Менше число — більше таборів.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.abandonedCampsSpacing")
+    @Config.RangeInt(min = 9, max = 500)
+    public static int abandonedCampsSpacing = 37;
+
+    @Config.Comment({ "Abandoned camps with tents, chests and barrels in dappled forests, as in 26.x.",
+            "Affects new chunks only.",
+            "",
+            "Покинуті табори з наметами, скринями й бочками в плямистих лісах, як у 26.x.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.abandonedCamps")
+    public static boolean abandonedCamps = true;
+
     @Mod.EventBusSubscriber(modid = FutureMCAdditional.MODID)
     public static class Sync {
         @SubscribeEvent

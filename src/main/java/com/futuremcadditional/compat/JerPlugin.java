@@ -29,6 +29,7 @@ public final class JerPlugin {
         List<ResourceLocation> tables = new ArrayList<>(Arrays.asList(Archaeology.TABLES));
         tables.add(OceanRuins.CHEST_SMALL);
         tables.add(OceanRuins.CHEST_BIG);
+        tables.addAll(Arrays.asList(com.futuremcadditional.world.AbandonedCamps.TABLES));
         for (ResourceLocation table : tables) {
             String category = table.toString();
             dungeons.registerCategory(category, FutureMCAdditional.MODID + ".jer." + table.getResourcePath().replace('/', '.'));

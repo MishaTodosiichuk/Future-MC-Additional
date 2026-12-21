@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 import com.futuremcadditional.FutureMCAdditional;
 import com.futuremcadditional.block.BlockBuddingAmethyst;
@@ -16,6 +17,7 @@ import com.futuremcadditional.registry.ModBlocks;
 import com.futuremcadditional.tileentity.TileEntityDecoratedPot;
 import com.futuremcadditional.tileentity.TileEntityLectern;
 import com.futuremcadditional.tileentity.TileEntitySuspicious;
+import com.futuremcadditional.world.AbandonedCamps;
 import com.futuremcadditional.world.Archaeology;
 import com.futuremcadditional.world.OceanRuins;
 
@@ -24,13 +26,17 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityLockableLoot;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.Rotation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.WorldServer;
@@ -46,6 +52,8 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
+import net.minecraftforge.items.CapabilityItemHandler;
+import net.minecraftforge.items.IItemHandler;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -108,6 +116,7 @@ public class GameTests {
         this.test("компаратор горщика рахує як у ванілі", this::pot);
         this.test("блискавка б'є у верхній громовідвід", this::lightningRod);
         this.test("кафедра витримує потік пакетів", this::lectern);
+        this.test("покинуті табори стають цілими", this::camps);
         this.test("таблиці здобичі читаються", this::lootTables);
         this.test("рецепти мають результат", this::recipes);
     }
@@ -283,10 +292,61 @@ public class GameTests {
         check(this.notifications <= 2, "оновлень сусідів: " + this.notifications);
     }
 
+    private void camps() {
+        BlockPos center = new BlockPos(this.o.getX(), 0, this.o.getZ());
+        Set<String> seen = new HashSet<>();
+        int containers = 0;
+        for (int i = 0; i < 120; i++) {
+            for (BlockPos p : BlockPos.getAllInBox(center.add(-24, 1, -24), center.add(24, 40, 24))) {
+                IBlockState want = p.getY() < 3 ? Blocks.DIRT.getDefaultState() : p.getY() == 3 ? Blocks.GRASS.getDefaultState() : Blocks.AIR.getDefaultState();
+                if (this.world.getBlockState(p) != want) {
+                    TileEntity te = this.world.getTileEntity(p);
+                    if (te instanceof IInventory) {
+                        ((IInventory) te).clear();
+                    }
+                    this.world.removeTileEntity(p);
+                    this.world.setBlockState(p, want, 2);
+                }
+            }
+            check(AbandonedCamps.place(this.world, center, Rotation.values()[i % 4], new Random(i)), "табір " + i + " не став на рівному місці");
+            int loot = 0, wool = 0;
+            for (BlockPos p : BlockPos.getAllInBox(center.add(-14, 1, -14), center.add(14, 14, 14))) {
+                IBlockState state = this.world.getBlockState(p);
+                seen.add(String.valueOf(state.getBlock().getRegistryName()));
+                wool += state.getBlock() == ModBlocks.WHITE_WOOL_STAIRS ? 1 : 0;
+                TileEntity te = this.world.getTileEntity(p);
+                if (te == null) {
+                    continue;
+                }
+                if (te instanceof TileEntityLockableLoot) {
+                    check(((TileEntityLockableLoot) te).getLootTable() != null, "скриня без здобичі, табір " + i);
+                    loot++;
+                } else if (te.hasCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null)
+                        && String.valueOf(state.getBlock().getRegistryName()).endsWith("barrel")) {
+                    IItemHandler items = te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
+                    int filled = 0;
+                    for (int slot = 0; slot < items.getSlots(); slot++) {
+                        filled += items.getStackInSlot(slot).isEmpty() ? 0 : 1;
+                    }
+                    check(filled >= 3, "майже порожня бочка, табір " + i);
+                    loot++;
+                }
+            }
+            check(wool >= 15, "намет без тенту, табір " + i);
+            check(loot >= 1, "табір " + i + " без скринь і бочок");
+            containers += loot;
+        }
+        for (String id : new String[] { "minecraft:chest", "minecraft:bed", "minecraft:carpet", "minecraft:grass_path", "futuremc_additional:poplar_log" }) {
+            check(seen.contains(id), "у таборах жодного разу не трапилося " + id);
+        }
+        LOG.info("GAMETEST info: 120 таборів, скринь і бочок {}, видів блоків {}", containers, seen.size());
+    }
+
     private void lootTables() {
         List<String> bad = new ArrayList<>();
         List<ResourceLocation> tables = new ArrayList<>(Arrays.asList(Archaeology.TABLES));
         tables.addAll(Arrays.asList(OceanRuins.CHEST_SMALL, OceanRuins.CHEST_BIG));
+        tables.addAll(Arrays.asList(AbandonedCamps.TABLES));
         for (ResourceLocation id : tables) {
             LootTable table = this.world.getLootTableManager().getLootTableFromLocation(id);
             int items = 0;

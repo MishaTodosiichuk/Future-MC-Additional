@@ -17,7 +17,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
-@Mod(modid = FutureMCAdditional.MODID, name = "Future MC Additional", version = "1.14.6", acceptedMinecraftVersions = "[1.12.2]",
+@Mod(modid = FutureMCAdditional.MODID, name = "Future MC Additional", version = "1.15.0", acceptedMinecraftVersions = "[1.12.2]",
         dependencies = "required-after:futuremc")
 public class FutureMCAdditional {
     public static final String MODID = "futuremc_additional";
@@ -61,10 +61,13 @@ public class FutureMCAdditional {
         net.minecraftforge.fml.common.registry.GameRegistry.registerWorldGenerator(new com.futuremcadditional.world.DeepslateGenerator(), 1000000);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.futuremcadditional.world.OceanRuins.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.futuremcadditional.world.TrailRuins.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.futuremcadditional.world.AbandonedCamps.class);
+        net.minecraftforge.common.MinecraftForge.TERRAIN_GEN_BUS.register(com.futuremcadditional.world.AbandonedCamps.Lakes.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.futuremcadditional.world.OceanGenerator.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.futuremcadditional.world.GroveGenerator.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.futuremcadditional.world.LushCaves.class);
         net.minecraftforge.common.MinecraftForge.TERRAIN_GEN_BUS.register(com.futuremcadditional.world.GroveGenerator.VanillaTrees.class);
+        net.minecraft.init.Blocks.FIRE.setFireInfo(com.futuremcadditional.registry.ModBlocks.WHITE_WOOL_STAIRS, 30, 60); // як вовна
         com.futuremcadditional.item.ItemModBoat.registerDispenser();
         com.futuremcadditional.world.BiomeDappledForest.init();
         net.minecraftforge.common.MinecraftForge.TERRAIN_GEN_BUS.register(com.futuremcadditional.world.BiomeDappledForest.class);

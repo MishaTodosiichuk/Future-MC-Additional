@@ -529,7 +529,7 @@ public final class ModTrees {
     // Тополя як у 26.x: PoplarTrunkPlacer(7, 4, 0; над гілками 4; гілок 1-4) + PoplarFoliagePlacer (ромби, радіус
     // 5/6/7/8 з вагами 5/5/1/1, висота 5-6, бічні діри 0.15) + ShelfMushroomDecorator(0.4).
 
-    static void poplar(Block sapling, World world, BlockPos pos, Block leaf, Random rand) {
+    public static void poplar(Block sapling, World world, BlockPos pos, Block leaf, Random rand) {
         int height = 7 + rand.nextInt(5);
         for (int y = 0; y <= height + 1; y++) {
             if (!free(world, pos.up(y), sapling)) {
