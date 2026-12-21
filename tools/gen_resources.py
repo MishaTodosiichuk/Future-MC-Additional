@@ -2019,10 +2019,10 @@ HEI_LANG = {
     'suspicious': (
         'Only a brush gets the item out: any tool, even Silk Touch, breaks the block and loses it. Without support below it crumbles. '
         'Suspicious sand is found under desert wells and in the walls of the shaft down to a desert pyramid\'s treasure room. '
-        'Suspicious gravel does not generate: in 26.x it is only in ruins that 1.12 does not have.',
+        'Suspicious gravel lies in small patches on gravel ocean floors.',
         'Дістати предмет можна лише щіткою: будь-який інструмент, навіть із шовковим дотиком, ламає блок разом зі знахідкою. '
         'Без опори знизу блок розсипається. Підозрілий пісок трапляється під пустельними криницями й у стінах шахти до скарбниці '
-        'пустельної піраміди. Підозрілий гравій не генерується: у 26.x він лише в руїнах, яких у 1.12 немає.'),
+        'пустельної піраміди. Підозрілий гравій лежить невеликими купками на гравійному дні океанів.'),
     'glow_item_frame': (
         'Like an item frame, but the frame and the item in it always glow.',
         'Як рамка для предметів, але сама рамка й предмет у ній завжди світяться.'),

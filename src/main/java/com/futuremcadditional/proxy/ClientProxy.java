@@ -31,6 +31,7 @@ public class ClientProxy extends CommonProxy {
                 new com.futuremcadditional.client.SuspiciousRenderer());
         net.minecraftforge.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(
                 com.futuremcadditional.entity.EntityGlowItemFrame.class, com.futuremcadditional.client.RenderGlowItemFrame::new);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.futuremcadditional.client.BrushAnimation.class);
     }
 
     @Override

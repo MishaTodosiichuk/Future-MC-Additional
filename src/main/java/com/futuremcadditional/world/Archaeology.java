@@ -10,6 +10,7 @@ import com.futuremcadditional.ModConfig;
 import com.futuremcadditional.registry.ModBlocks;
 import com.futuremcadditional.tileentity.TileEntitySuspicious;
 
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockFalling;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -22,6 +23,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.BiomeDesert;
 import net.minecraft.world.gen.feature.WorldGenDesertWells;
+import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.event.terraingen.DecorateBiomeEvent;
 import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 import net.minecraftforge.fml.common.eventhandler.Event;
@@ -29,13 +31,14 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraft.world.storage.loot.LootTableList;
 
 /**
- * Підозрілий пісок у світі, як у 26.x, наскільки дозволяють структури 1.12:
+ * Підозрілий пісок і гравій у світі, як у 26.x, наскільки дозволяють структури 1.12:
  * <ul>
  * <li>Пустельна піраміда. У 26.x під нею є льох з 5–8 підозрілими пісками; у 1.12 льоху немає, тож 5–8 блоків
  * стають у стінах шахти, що веде до скарбниці (між основою піраміди й кімнатою з динамітом).</li>
  * <li>Пустельна криниця: два під дном, як у 26.x.</li>
+ * <li>Дно океану: рідкісні купки підозрілого гравію зі здобиччю холодних океанських руїн. У 26.x він лежить у самих
+ * руїнах, але в 1.12 їх немає.</li>
  * </ul>
- * Підозрілого гравію природно немає: у 26.x він лише в руїнах (океанських і стежкових), яких у 1.12 не існує.
  */
 public final class Archaeology {
     public static final ResourceLocation PYRAMID = LootTableList.register(new ResourceLocation(FutureMCAdditional.MODID, "archaeology/desert_pyramid"));
@@ -44,15 +47,16 @@ public final class Archaeology {
 
     private Archaeology() {}
 
-    /** Обидва обробники: піраміда — EVENT_BUS, криниця — TERRAIN_GEN_BUS. */
+    /** Піраміда й дно океану — EVENT_BUS, криниця — TERRAIN_GEN_BUS. */
     public static void register() {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(Pyramids.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(OceanFloor.class);
         net.minecraftforge.common.MinecraftForge.TERRAIN_GEN_BUS.register(Wells.class);
     }
 
-    /** Підозрілий пісок з таблицею здобичі; seed від позиції — як у 26.x. */
-    static void place(World world, BlockPos pos, ResourceLocation table) {
-        world.setBlockState(pos, ModBlocks.SUSPICIOUS_SAND.getDefaultState(), 2);
+    /** Підозрілий блок з таблицею здобичі; seed від позиції — як у 26.x. */
+    static void place(World world, BlockPos pos, Block block, ResourceLocation table) {
+        world.setBlockState(pos, block.getDefaultState(), 2);
         TileEntity te = world.getTileEntity(pos);
         if (te instanceof TileEntitySuspicious) {
             ((TileEntitySuspicious) te).setLootTable(table, pos.toLong());
@@ -128,7 +132,7 @@ public final class Archaeology {
                     break;
                 }
                 if (world.isBlockLoaded(pos) && replaceable(world, pos) && faces(world, pos)) {
-                    place(world, pos, PYRAMID);
+                    place(world, pos, ModBlocks.SUSPICIOUS_SAND, PYRAMID);
                     want--;
                 }
             }
@@ -142,6 +146,43 @@ public final class Archaeology {
                 }
             }
             return false;
+        }
+    }
+
+    public static final class OceanFloor {
+        /** Одна купка в середньому на стільки океанських чанків. */
+        private static final int CHANCE = 24;
+
+        private OceanFloor() {}
+
+        /**
+         * Купка з 2–4 блоків на гравійному дні під водою. Власний генератор випадкових чисел: решта світу від цього
+         * не змінюється. Усі позиції — всередині області заповнення, тож сусідні чанки не вантажаться.
+         */
+        @SubscribeEvent
+        public static void onPopulate(PopulateChunkEvent.Post event) {
+            World world = event.getWorld();
+            if (!ModConfig.archaeology || world.provider.getDimension() != 0) {
+                return;
+            }
+            Random rand = new Random(world.getSeed() ^ (event.getChunkX() * 341873128712L + event.getChunkZ() * 132897987541L) ^ 0x6772L);
+            rand.nextInt(); // перше число після близьких seed погано перемішане
+            if (rand.nextInt(CHANCE) != 0) {
+                return;
+            }
+            BlockPos center = new BlockPos(event.getChunkX() * 16 + 8 + 3 + rand.nextInt(10), 0, event.getChunkZ() * 16 + 8 + 3 + rand.nextInt(10));
+            if (!BiomeDictionary.hasType(world.getBiome(center), BiomeDictionary.Type.OCEAN)) {
+                return;
+            }
+            int want = 2 + rand.nextInt(3);
+            for (int tries = 0; tries < 24 && want > 0; tries++) {
+                BlockPos pos = world.getTopSolidOrLiquidBlock(center.add(rand.nextInt(7) - 3, 0, rand.nextInt(7) - 3)).down();
+                if (world.getBlockState(pos).getBlock() == Blocks.GRAVEL && world.getBlockState(pos.up()).getMaterial() == Material.WATER
+                        && replaceable(world, pos)) {
+                    place(world, pos, ModBlocks.SUSPICIOUS_GRAVEL, OCEAN_RUIN);
+                    want--;
+                }
+            }
         }
     }
 
@@ -182,7 +223,7 @@ public final class Archaeology {
             for (int depth = 2; depth <= 3; depth++) { // дно криниці — center-1; пісок під ним, на двох рівнях
                 BlockPos pos = center.down(depth).add(cross[r.nextInt(cross.length)]);
                 if (replaceable(world, pos)) {
-                    place(world, pos, WELL);
+                    place(world, pos, ModBlocks.SUSPICIOUS_SAND, WELL);
                 }
             }
         }
