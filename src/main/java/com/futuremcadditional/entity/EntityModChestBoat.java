@@ -70,7 +70,11 @@ public class EntityModChestBoat extends EntityModBoat implements IInventory {
     @Override
     public Entity changeDimension(int dimension, ITeleporter teleporter) {
         this.dropContents = false;
-        return super.changeDimension(dimension, teleporter);
+        Entity moved = super.changeDimension(dimension, teleporter);
+        if (!this.isDead) { // інший мод скасував перехід: човен лишився тут, і вміст знову має випадати
+            this.dropContents = true;
+        }
+        return moved;
     }
 
     @Override

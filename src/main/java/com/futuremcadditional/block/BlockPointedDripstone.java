@@ -288,7 +288,7 @@ public class BlockPointedDripstone extends BlockWaterloggable {
         }
         if (rand.nextFloat() < GROWTH_CHANCE && world.getBlockState(pos.up()).getBlock() == this.growthBase()) {
             if (rand.nextBoolean()) {
-                if (tip.getY() - pos.getY() + 1 < this.maxGrowthLength()) {
+                if (pos.getY() - tip.getY() + 1 < this.maxGrowthLength()) {
                     this.growInto(world, tip.down(), EnumFacing.DOWN);
                 }
             } else {

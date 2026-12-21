@@ -24,7 +24,7 @@ public class BlockBuddingAmethyst extends BlockAmethyst {
 
     @Override
     public void updateTick(World world, BlockPos pos, IBlockState state, Random rand) {
-        if (world.isRemote || rand.nextInt(5) != 0) {
+        if (world.isRemote || rand.nextInt(5) != 0 || !world.isAreaLoaded(pos, 1)) { // не вантажимо сусідній чанк
             return;
         }
         EnumFacing dir = EnumFacing.random(rand);

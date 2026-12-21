@@ -79,7 +79,7 @@ public class TileEntityPotentSulfur extends TileEntity implements ITickable {
         if (--this.countdown <= 0) {
             BlockPotentSulfur.setState(this.world, this.pos, state, now == State.DORMANT ? State.ERUPTING : State.DORMANT);
         }
-        this.markDirty();
+        // без markDirty щосекунди: інакше чанк із гейзером записувався б на диск при кожному автозбереженні
     }
 
     /** Скільки джерел води над блоком (до чотирьох); 0 — над ними щось тверде. */

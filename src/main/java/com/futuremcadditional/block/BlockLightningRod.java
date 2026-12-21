@@ -178,7 +178,8 @@ public class BlockLightningRod extends BlockDirectional {
         for (BlockPos p : TileEntityLightningRod.rods(world)) {
             double dx = p.getX() - strike.getX(), dz = p.getZ() - strike.getZ();
             double d = dx * dx + dz * dz;
-            if (d < bestDist && world.isBlockLoaded(p) && world.getBlockState(p).getBlock() instanceof BlockLightningRod
+            // громовідводи один на одному: блискавка б'є у верхній
+            if ((d < bestDist || best != null && d == bestDist && p.getY() > best.getY()) && world.isBlockLoaded(p) && world.getBlockState(p).getBlock() instanceof BlockLightningRod
                     && world.canSeeSky(p.up())) {
                 best = p;
                 bestDist = d;

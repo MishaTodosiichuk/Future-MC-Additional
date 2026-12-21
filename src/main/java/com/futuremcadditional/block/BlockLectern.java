@@ -186,10 +186,13 @@ public class BlockLectern extends Block {
             return;
         }
         IBlockState state = world.getBlockState(pos);
+        world.updateComparatorOutputLevel(pos, state.getBlock());
+        if (((TileEntityLectern) te).powered) {
+            return; // імпульс ще триває: потік пакетів від зміненого клієнта не має сипати звуками й оновленнями сусідів
+        }
         ((TileEntityLectern) te).powered = true;
         updatePower(world, pos, state.getBlock());
         world.scheduleUpdate(pos, state.getBlock(), 2);
-        world.updateComparatorOutputLevel(pos, state.getBlock());
         world.playSound(null, pos, com.futuremcadditional.registry.ModSounds.get("item.book.page_turn"), SoundCategory.BLOCKS,
                 1.0F, 1.0F);
     }

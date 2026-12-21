@@ -33,6 +33,13 @@ import net.minecraft.world.World;
 public class ItemBrush extends Item {
     private static final int USE_DURATION = 200, PERIOD = 10;
 
+    /**
+     * Блок, по якому клікнули. Моди приватів і захист спавну перевіряють саме клік, тож чистити, повернувши погляд
+     * на інший блок без нового кліку, не можна. Клієнт і сервер в одиночній грі — різні потоки.
+     */
+    private static final java.util.Map<EntityPlayer, BlockPos> ALLOWED =
+            java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
     public ItemBrush() {
         this.setMaxStackSize(1);
         this.setMaxDamage(64);
@@ -49,6 +56,7 @@ public class ItemBrush extends Item {
     public EnumActionResult onItemUse(EntityPlayer player, World world, BlockPos pos, EnumHand hand, EnumFacing facing,
             float hitX, float hitY, float hitZ) {
         if (target(player) != null) {
+            ALLOWED.put(player, pos.toImmutable());
             player.setActiveHand(hand);
         }
         return EnumActionResult.SUCCESS;
@@ -72,8 +80,8 @@ public class ItemBrush extends Item {
         }
         EntityPlayer player = (EntityPlayer) entity;
         RayTraceResult hit = target(player);
-        if (hit == null) {
-            player.stopActiveHand();
+        if (hit == null || !hit.getBlockPos().equals(ALLOWED.get(player))) {
+            player.stopActiveHand(); // якщо кнопку тримають, гра сама клікне по новому блоку
             return;
         }
         int elapsed = USE_DURATION - remaining + 1;

@@ -104,7 +104,7 @@ public class TileEntityDecoratedPot extends TileEntity {
         if (s.isEmpty()) {
             return 0;
         }
-        return 1 + Math.round(14.0F * s.getCount() / Math.min(64, s.getMaxStackSize()));
+        return 1 + (int) (14.0F * s.getCount() / Math.min(64, s.getMaxStackSize())); // з округленням донизу, як у Container
     }
 
     @Override
