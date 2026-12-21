@@ -201,6 +201,23 @@ public class ModConfig {
     @Config.RangeInt(min = 9, max = 500)
     public static int oceanRuinsSpacing = 20;
 
+    @Config.Comment({ "Trail ruins with suspicious gravel under taigas, jungles and old birch forests, as in 26.x.",
+            "Affects new chunks only.",
+            "",
+            "Руїни стежок із підозрілим гравієм під тайгою, джунглями й старими березовими лісами, як у 26.x.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.trailRuins")
+    public static boolean trailRuins = true;
+
+    @Config.Comment({ "Average distance between trail ruins in chunks (26.x: 34). Lower means more ruins.",
+            "Affects new chunks only.",
+            "",
+            "Середня відстань між руїнами стежок у чанках (у 26.x — 34). Менше число — більше руїн.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.trailRuinsSpacing")
+    @Config.RangeInt(min = 9, max = 500)
+    public static int trailRuinsSpacing = 34;
+
     @Mod.EventBusSubscriber(modid = FutureMCAdditional.MODID)
     public static class Sync {
         @SubscribeEvent

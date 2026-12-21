@@ -37,6 +37,7 @@ import net.minecraft.world.storage.loot.LootTableList;
  * стають у стінах шахти, що веде до скарбниці (між основою піраміди й кімнатою з динамітом).</li>
  * <li>Пустельна криниця: два під дном, як у 26.x.</li>
  * <li>Океанські руїни (OceanRuins). Якщо їх вимкнено, гравій лежить рідкісними купками на дні океану.</li>
+ * <li>Руїни стежок (TrailRuins).</li>
  * </ul>
  */
 public final class Archaeology {
@@ -46,7 +47,7 @@ public final class Archaeology {
     public static final ResourceLocation OCEAN_RUIN_WARM = LootTableList.register(new ResourceLocation(FutureMCAdditional.MODID, "archaeology/ocean_ruin_warm"));
 
     /** Усі таблиці археології (для Just Enough Resources). */
-    public static final ResourceLocation[] TABLES = { PYRAMID, WELL, OCEAN_RUIN, OCEAN_RUIN_WARM };
+    public static final ResourceLocation[] TABLES = { PYRAMID, WELL, OCEAN_RUIN, OCEAN_RUIN_WARM, TrailRuins.COMMON, TrailRuins.RARE };
 
     private Archaeology() {}
 

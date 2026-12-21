@@ -1113,6 +1113,7 @@ def main():
     gen_snow_glow()
     gen_archaeology()
     gen_ocean_ruins()
+    gen_trail_ruins()
     gen_recipes()
     gen_lang()
     gen_sounds()  # бере список блоків з en_us.lang, а субтитри дописує в мовні файли
@@ -1646,14 +1647,20 @@ def gen_snow_glow():
 
 
 # археологія 26.x: таблиці здобичі (у 1.12 — loot_tables), 26.4 -> 1.12 назви предметів
-ARCH_ITEMS = {'minecraft:suspicious_stew': None, 'minecraft:sniffer_egg': None}  # у 1.12 немає; рагу Future MC додає world/StewLoot
+ARCH_ITEMS = {'minecraft:suspicious_stew': None, 'minecraft:sniffer_egg': None,  # у 1.12 немає; рагу Future MC додає world/StewLoot
+              'minecraft:music_disc_relic': None, 'minecraft:dead_bush': 'minecraft:deadbush'}
+DYES = {'white': 15, 'orange': 14, 'magenta': 13, 'light_blue': 12, 'yellow': 11, 'lime': 10, 'pink': 9, 'gray': 8,
+        'light_gray': 7, 'cyan': 6, 'purple': 5, 'blue': 4, 'brown': 3, 'green': 2, 'red': 1, 'black': 0}
 
 
 def arch_item(name):
     if name in ARCH_ITEMS:
         return ARCH_ITEMS[name]
-    if name.endswith('_pottery_sherd'):
-        return NS + ':' + name.split(':')[1]
+    short = name.split(':')[1]
+    if short.endswith('_smithing_template'):
+        return None  # оздоблення броні в моді немає
+    if short.endswith(('_pottery_sherd', '_candle', '_hanging_sign')):
+        return NS + ':' + short
     return name
 
 
@@ -1678,7 +1685,7 @@ def gen_archaeology():
                                 for i in range(3)]
         write('models/item/%s.json' % n, mdl)
     shaped('brush', ['X', '#', 'I'], {'X': 'minecraft:feather', '#': 'ore:ingotCopper', 'I': 'minecraft:stick'}, S + 'brush')
-    for t in ('desert_pyramid', 'desert_well', 'ocean_ruin_cold', 'ocean_ruin_warm'):
+    for t in ('desert_pyramid', 'desert_well', 'ocean_ruin_cold', 'ocean_ruin_warm', 'trail_ruins_common', 'trail_ruins_rare'):
         src = json.load(open(os.path.join(MC, '..', '..', 'data', 'minecraft', 'loot_table', 'archaeology', t + '.json')))
         pools = []
         for i, pool in enumerate(src['pools']):
@@ -1686,7 +1693,13 @@ def gen_archaeology():
             for e in pool['entries']:
                 item = arch_item(e['name'])
                 if item:
-                    entries.append({'type': 'item', 'name': item, 'weight': e.get('weight', 1), 'entryName': item})
+                    entry = {'type': 'item', 'name': item, 'weight': e.get('weight', 1), 'entryName': item}
+                    dye = re.match(r'minecraft:(\w+)_(dye|stained_glass_pane)$', item)
+                    if dye:  # у 1.12 колір — у метаданих: у барвників від чорного, у скла від білого
+                        pane = dye.group(2) != 'dye'
+                        entry['name'] = 'minecraft:' + dye.group(2)
+                        entry['functions'] = [{'function': 'set_data', 'data': 15 - DYES[dye.group(1)] if pane else DYES[dye.group(1)]}]
+                    entries.append(entry)
             pools.append({'name': 'archaeology%d' % i, 'rolls': pool.get('rolls', 1), 'entries': entries})
         write('loot_tables/archaeology/%s.json' % t, {'pools': pools})
     name('brush', 'Brush', 'Щітка', item=True)
@@ -1826,6 +1839,84 @@ def gen_ocean_ruins():
                 r = pool['rolls']
                 pools.append({'name': 'ruin%d' % i, 'rolls': r if isinstance(r, int) else {'min': r['min'], 'max': r['max']}, 'entries': entries})
         write('loot_tables/chests/%s.json' % t, {'pools': pools})
+
+
+# ---- руїни стежок ----
+def trail_block(name, props):
+    """Блок частини руїн 26.4 -> елемент палітри 1.12 (Alt — запасний, якщо блок Future MC вимкнено)."""
+    colors = {'light_gray': 'silver'}
+    props = {k: v for k, v in props.items() if k != 'waterlogged'}
+
+    def entry(n, p=None, alt=None):
+        e = {'Name': n if ':' in n else 'minecraft:' + n}
+        if p:
+            e['Properties'] = p
+        if alt:
+            e['Alt'] = entry(alt, {k: v for k, v in (p or {}).items() if k == 'facing' and alt == 'furnace'})
+        return e
+    if name.endswith('_glazed_terracotta'):
+        c = name[:-len('_glazed_terracotta')]
+        return entry(colors.get(c, c) + '_glazed_terracotta', props)
+    if name.endswith('_terracotta'):
+        c = name[:-len('_terracotta')]
+        return entry('stained_hardened_clay', {'color': colors.get(c, c)})
+    if name in ('mud_bricks', 'packed_mud', 'mud', 'mud_brick_stairs'):
+        return entry(NS + ':' + name, props)
+    if name == 'mud_brick_slab':
+        return entry(NS + ':' + name, {'half': props['type']})
+    if name == 'mud_brick_wall':
+        return entry(NS + ':' + name)
+    if name == 'brick_slab':
+        return entry('stone_slab', {'variant': 'brick', 'half': props['type']})
+    if name == 'smooth_stone_slab':
+        return entry('double_stone_slab', {'variant': 'stone'})
+    simple = {'air': ('air', None), 'ladder': ('ladder', props), 'crafting_table': ('crafting_table', None), 'cauldron': ('cauldron', None),
+              'iron_bars': ('iron_bars', None), 'coal_block': ('coal_block', None), 'furnace': ('furnace', {'facing': props.get('facing')}),
+              'damaged_anvil': ('anvil', {'facing': props.get('facing'), 'damage': '2'}), 'coarse_dirt': ('dirt', {'variant': 'coarse_dirt'}),
+              'dirt': ('dirt', {'variant': 'dirt'}), 'stone': ('stone', {'variant': 'stone'}), 'brick_stairs': ('brick_stairs', props),
+              'brown_stained_glass': ('stained_glass', {'color': 'brown'})}
+    if name in simple:
+        return entry(*simple[name])
+    future = {'brick_wall': 'cobblestone_wall', 'loom': 'crafting_table', 'campfire': 'cobblestone', 'blast_furnace': 'furnace',
+              'grindstone': 'iron_bars', 'composter': 'cauldron', 'smithing_table': 'crafting_table', 'cartography_table': 'crafting_table'}
+    if name in future:
+        p = {k: v for k, v in props.items() if k in ('facing', 'lit')}
+        return entry('futuremc:' + name, p, future[name])
+    new, p = RUIN_BLOCKS[name]
+    return entry(new, p)
+
+
+def gen_trail_ruins():
+    """structures/trail_ruins: частини з блоками 1.12 і з'єднувачами (joints) окремо; pools.json — набори частин."""
+    data = os.path.join(MC, '..', '..', 'data', 'minecraft')
+    out = os.path.join(OUT, 'structures', 'trail_ruins')
+    base = os.path.join(data, 'worldgen', 'template_pool', 'trail_ruins')
+    pools = {}
+    for root, _, files in os.walk(base):
+        for f in files:
+            key = os.path.relpath(os.path.join(root, f), base)[:-5].replace(os.sep, '/')
+            pools[key] = [e['element']['location'].split('trail_ruins/')[1] for e in json.load(open(os.path.join(root, f)))['elements']]
+    write('structures/trail_ruins/pools.json', {k: pools[k] for k in sorted(pools)})
+    short = lambda s: s.split(':')[1].replace('trail_ruins/', '', 1)
+    for piece in sorted({p for l in pools.values() for p in l}):
+        s = nbt_read(os.path.join(data, 'structure', 'trail_ruins', piece + '.nbt'))
+        palette, index, blocks, joints = [], {}, [], []
+        for b in s['blocks']:
+            old = s['palette'][b['state']]
+            block, props = old['id'].split(':')[1], old.get('properties', {})
+            if block == 'jigsaw':
+                j = b['nbt']
+                front, top = props['orientation'].split('_')
+                joints.append({'pos': b['pos'], 'front': front, 'top': top, 'name': short(j['name']), 'target': short(j['target']), 'pool': short(j['pool'])})
+                final = re.match(r'(?:minecraft:)?(\w+)(?:\[(.*)\])?$', j['final_state'])
+                block, props = final.group(1), dict(x.split('=') for x in final.group(2).split(',')) if final.group(2) else {}
+            e = trail_block(block, props)
+            key = json.dumps(e, sort_keys=True)
+            if key not in index:
+                index[key] = len(palette)
+                palette.append(e)
+            blocks.append({'pos': b['pos'], 'state': index[key]})
+        nbt_write(os.path.join(out, piece + '.nbt'), {'size': s['size'], 'palette': palette, 'blocks': blocks, 'joints': joints})
 
 
 def gen_recipes():
@@ -2155,10 +2246,10 @@ HEI_LANG = {
     'suspicious': (
         'Only a brush gets the item out: any tool, even Silk Touch, breaks the block and loses it. Without support below it crumbles. '
         'Suspicious sand is found under desert wells and in the walls of the shaft down to a desert pyramid\'s treasure room. '
-        'Ocean ruins hold suspicious gravel (stone ruins) or suspicious sand (sandstone ruins).',
+        'Ocean ruins hold suspicious gravel (stone ruins) or suspicious sand (sandstone ruins). Trail ruins are buried under taigas and jungles: look for the top of a tower or odd gravel in the ground.',
         'Дістати предмет можна лише щіткою: будь-який інструмент, навіть із шовковим дотиком, ламає блок разом зі знахідкою. '
         'Без опори знизу блок розсипається. Підозрілий пісок трапляється під пустельними криницями й у стінах шахти до скарбниці '
-        'пустельної піраміди. В океанських руїнах лежить підозрілий гравій (у кам\'яних) або пісок (у руїнах з пісковику).'),
+        'пустельної піраміди. В океанських руїнах лежить підозрілий гравій (у кам\'яних) або пісок (у руїнах з пісковику). Руїни стежок засипані під тайгою і джунглями: шукайте верхівку вежі або гравій посеред землі.'),
     'glow_item_frame': (
         'Like an item frame, but the frame and the item in it always glow.',
         'Як рамка для предметів, але сама рамка й предмет у ній завжди світяться.'),
@@ -2177,12 +2268,24 @@ COMPAT_LANG = {
     'jer.archaeology.desert_well': ('Sand: Desert Well', 'Пісок: криниця'),
     'jer.archaeology.ocean_ruin_cold': ('Gravel: Ocean Ruins', 'Гравій: руїни'),
     'jer.archaeology.ocean_ruin_warm': ('Sand: Ocean Ruins', 'Пісок: руїни'),
+    'jer.archaeology.trail_ruins_common': ('Gravel: Trail Ruins', 'Гравій: стежки'),
+    'jer.archaeology.trail_ruins_rare': ('Gravel: Trail, Rare', 'Гравій: стежки, рідк.'),
     'jer.chests.underwater_ruin_small': ('Small Ocean Ruins', 'Малі руїни в океані'),
     'jer.chests.underwater_ruin_big': ('Large Ocean Ruins', 'Великі руїни в океані'),
 }
 
 # екран налаштувань у грі: назва й підказка кожного параметра ModConfig (англ. назва, англ. підказка, укр., укр.)
 CONFIG_LANG = {
+    'trailRuinsSpacing': (
+        'Trail ruins: spacing, chunks',
+        'Average distance between trail ruins in chunks (26.x: 34). Lower means more ruins. New chunks only.',
+        'Руїни стежок: відстань, чанків',
+        'Середня відстань між руїнами стежок у чанках (у 26.x — 34). Менше число — більше руїн. Лише нові чанки.'),
+    'trailRuins': (
+        'Trail ruins',
+        'Trail ruins with suspicious gravel under taigas, jungles and old birch forests, as in 26.x. New chunks only.',
+        'Руїни стежок',
+        'Руїни стежок із підозрілим гравієм під тайгою, джунглями й старими березовими лісами, як у 26.x. Лише нові чанки.'),
     'oceanRuinsSpacing': (
         'Ocean ruins: spacing, chunks',
         'Average distance between ocean ruins in chunks (26.x: 20). Lower means more ruins. New chunks only.',
