@@ -1,5 +1,11 @@
 package com.futuremcadditional.world;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Set;
+
 import com.futuremcadditional.FutureMCAdditional;
 import com.futuremcadditional.ModConfig;
 
@@ -8,6 +14,7 @@ import net.minecraft.init.Biomes;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.gen.layer.GenLayer;
+import net.minecraft.world.gen.layer.GenLayerBiome;
 import net.minecraft.world.gen.layer.IntCache;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeManager;
@@ -52,21 +59,92 @@ public final class BiomeDappledForest extends Biome {
         return this.getModdedBiomeFoliageColor(0xE68E30);
     }
 
-    /** Мапи біомів світу: [0] — у клітинках 4×4 (рельєф, споруди), [1] — поблочна (TERRAIN_GEN_BUS). */
+    /**
+     * Ванільний ланцюг шарів роздає біоми клітинками по 256 блоків (GenLayerBiome), а далі лише збільшує їх і розмиває межі.
+     * Рівнини замінюються саме там, тож ліс виходить суцільним і з природними краями. У світів з іншим ланцюгом такого
+     * шару немає — тоді ліс вирізається з готової мапи плямами шуму.
+     */
     @SubscribeEvent
     public static void onBiomeGens(WorldTypeEvent.InitBiomeGens event) {
         GenLayer[] gens = event.getNewBiomeGens().clone();
-        gens[0] = new Layer(gens[0], event.getSeed(), 4);
-        gens[1] = new Layer(gens[1], event.getSeed(), 1);
+        try {
+            if (wrapBiomeLayer(gens[0], event.getSeed(), Collections.newSetFromMap(new IdentityHashMap<>()))) {
+                return; // gens[1] збільшує той самий ланцюг
+            }
+        } catch (IllegalAccessException e) {
+            FutureMCAdditional.log().warn("Шар біомів недоступний, плямистий ліс буде плямами", e);
+        }
+        gens[0] = new Patches(gens[0], event.getSeed(), 4);
+        gens[1] = new Patches(gens[1], event.getSeed(), 1);
         event.setNewBiomeGens(gens);
     }
 
-    private static final class Layer extends GenLayer {
+    /** Шукає GenLayerBiome серед полів-попередників (без імен полів: вони в грі інші) і ставить Regions над ним. */
+    private static boolean wrapBiomeLayer(GenLayer layer, long seed, Set<GenLayer> seen) throws IllegalAccessException {
+        if (layer == null || !seen.add(layer)) {
+            return false;
+        }
+        boolean found = false;
+        for (Class<?> c = layer.getClass(); c != Object.class; c = c.getSuperclass()) {
+            for (Field f : c.getDeclaredFields()) {
+                if (f.getType() != GenLayer.class || Modifier.isStatic(f.getModifiers())) {
+                    continue;
+                }
+                f.setAccessible(true);
+                GenLayer before = (GenLayer) f.get(layer);
+                if (before instanceof GenLayerBiome) {
+                    f.set(layer, new Regions(before, seed));
+                    found = true;
+                } else {
+                    found |= wrapBiomeLayer(before, seed, seen);
+                }
+            }
+        }
+        return found;
+    }
+
+    private static boolean enabled() {
+        return ModConfig.poplarGroves && ModConfig.dappledForest;
+    }
+
+    /** Замінює рівнини цілими клітинками; рішення спільне для квадрата 2×2 (512 блоків), щоб ліс не був надто малим. */
+    private static final class Regions extends GenLayer {
+        private final long worldSeed;
+
+        Regions(GenLayer parent, long worldSeed) {
+            super(1L);
+            this.parent = parent;
+            this.worldSeed = worldSeed;
+        }
+
+        @Override
+        public int[] getInts(int x, int z, int width, int depth) {
+            int[] in = this.parent.getInts(x, z, width, depth);
+            if (!enabled()) {
+                return in;
+            }
+            int plains = Biome.getIdForBiome(Biomes.PLAINS), dappled = Biome.getIdForBiome(INSTANCE);
+            int[] out = IntCache.getIntCache(width * depth);
+            for (int i = 0; i < width * depth; i++) {
+                out[i] = in[i] == plains && this.chosen(x + i % width >> 1, z + i / width >> 1) ? dappled : in[i];
+            }
+            return out;
+        }
+
+        private boolean chosen(int cx, int cz) {
+            long h = this.worldSeed ^ 0xDA991EDL ^ cx * 0x9E3779B97F4A7C15L ^ cz * 0xC2B2AE3D27D4EB4FL;
+            h = (h ^ h >>> 30) * 0xBF58476D1CE4E5B9L;
+            h = (h ^ h >>> 27) * 0x94D049BB133111EBL;
+            return ((h ^ h >>> 31) >>> 1) % 100L < ModConfig.poplarGrovesShare;
+        }
+    }
+
+    private static final class Patches extends GenLayer {
         private final long worldSeed;
         private final int cell;
         private final AreaNoise area = GroveGenerator.poplarArea();
 
-        Layer(GenLayer parent, long worldSeed, int cell) {
+        Patches(GenLayer parent, long worldSeed, int cell) {
             super(1L);
             this.parent = parent;
             this.worldSeed = worldSeed;
@@ -76,7 +154,7 @@ public final class BiomeDappledForest extends Biome {
         @Override
         public int[] getInts(int x, int z, int width, int depth) {
             int[] in = this.parent.getInts(x, z, width, depth);
-            if (!ModConfig.poplarGroves || !ModConfig.dappledForest) {
+            if (!enabled()) {
                 return in;
             }
             int plains = Biome.getIdForBiome(Biomes.PLAINS), dappled = Biome.getIdForBiome(INSTANCE);
