@@ -2044,6 +2044,31 @@ COMPAT_LANG = {
 
 # екран налаштувань у грі: назва й підказка кожного параметра ModConfig (англ. назва, англ. підказка, укр., укр.)
 CONFIG_LANG = {
+    'oceanPlants': (
+        'Kelp and seagrass in oceans',
+        'Kelp and seagrass in oceans. New chunks only.',
+        'Рослини в океанах',
+        'Ламінарія й морська трава в океанах. Лише нові чанки.'),
+    'coralReefs': (
+        'Coral reefs',
+        'Coral reefs and sea pickles in some parts of oceans (1.12 has no warm ocean biome). New chunks only.',
+        'Коралові рифи',
+        'Коралові рифи й морські огірки на окремих ділянках океанів (теплого океану в 1.12 немає). Лише нові чанки.'),
+    'cherryGroves': (
+        'Cherry groves',
+        'Cherry groves in extreme hills. New chunks only.',
+        'Вишневі гаї',
+        'Вишневі гаї в горах. Лише нові чанки.'),
+    'mangroves': (
+        'Mangroves in swamps',
+        'Mangrove thickets in swamps. New chunks only.',
+        'Мангри на болотах',
+        'Мангрові зарості на болотах. Лише нові чанки.'),
+    'deepslate': (
+        'Deepslate layer',
+        'Deepslate instead of stone at the bottom of the overworld (below y 16) with patches of tuff. Ores are not affected. New chunks only.',
+        'Шар глибокосланцю',
+        'Глибокосланець замість каменю внизу звичайного світу (нижче y 16) з покладами туфу. Руд це не зачіпає. Лише нові чанки.'),
     'archaeology': (
         'Suspicious sand and gravel in the world',
         'Suspicious sand in desert pyramids (in the walls of the shaft down to the treasure room) and under desert wells; suspicious gravel on ocean floors. New chunks only.',

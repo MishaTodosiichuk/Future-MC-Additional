@@ -36,6 +36,8 @@ import net.minecraftforge.fml.relauncher.SideOnly;
  */
 public class BlockKelp extends Block implements IGrowable {
     public static final PropertyBool TIP = PropertyBool.create("tip");
+    /** Дорослий кінчик (ламінарія з генерації світу): вгору не росте. У 26.x це AGE 25. */
+    public static final PropertyBool GROWN = PropertyBool.create("grown");
     private static final AxisAlignedBB AABB = BlockCandle.box(2, 0, 2, 14, 16, 14);
     private static final int MAX_LENGTH = 25;
     private static final float GROW_CHANCE = 0.14F;
@@ -46,12 +48,12 @@ public class BlockKelp extends Block implements IGrowable {
         this.setLightOpacity(1); // фактична непрозорість — як у води (getLightOpacity)
         this.setTickRandomly(true);
         this.setDefaultState(this.blockState.getBaseState().withProperty(BlockLiquid.LEVEL, 0)
-                .withProperty(BlockWaterloggable.SURFACE, false).withProperty(TIP, true));
+                .withProperty(BlockWaterloggable.SURFACE, false).withProperty(TIP, true).withProperty(GROWN, false));
     }
 
     @Override
     protected BlockStateContainer createBlockState() {
-        return new BlockStateContainer(this, BlockLiquid.LEVEL, BlockWaterloggable.SURFACE, TIP);
+        return new BlockStateContainer(this, BlockLiquid.LEVEL, BlockWaterloggable.SURFACE, TIP, GROWN);
     }
 
     @Override
@@ -64,12 +66,12 @@ public class BlockKelp extends Block implements IGrowable {
     @Override
     @SuppressWarnings("deprecation")
     public IBlockState getStateFromMeta(int meta) {
-        return this.getDefaultState();
+        return this.getDefaultState().withProperty(GROWN, (meta & 1) != 0);
     }
 
     @Override
     public int getMetaFromState(IBlockState state) {
-        return 0;
+        return state.getValue(GROWN) ? 1 : 0;
     }
 
     // ---- форма та рендер (як у морської трави) ----
@@ -221,7 +223,7 @@ public class BlockKelp extends Block implements IGrowable {
     public void updateTick(World world, BlockPos pos, IBlockState state, Random rand) {
         WaterPlants.relight(world, pos);
         BlockPos above = pos.up();
-        if (rand.nextFloat() < GROW_CHANCE && WaterPlants.isWaterSource(world.getBlockState(above))
+        if (!state.getValue(GROWN) && rand.nextFloat() < GROW_CHANCE && WaterPlants.isWaterSource(world.getBlockState(above))
                 && this.lengthBelow(world, pos) < MAX_LENGTH) {
             world.setBlockState(above, this.getDefaultState(), 2);
         }

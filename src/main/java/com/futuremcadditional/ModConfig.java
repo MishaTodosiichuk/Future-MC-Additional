@@ -101,6 +101,46 @@ public class ModConfig {
     @Config.RangeInt(min = 0, max = 10000)
     public static int amethystGeodeChance = 24;
 
+    @Config.Comment({ "Kelp and seagrass in oceans.",
+            "Affects new chunks only.",
+            "",
+            "Ламінарія й морська трава в океанах.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.oceanPlants")
+    public static boolean oceanPlants = true;
+
+    @Config.Comment({ "Coral reefs and sea pickles in some parts of oceans (1.12 has no warm ocean biome).",
+            "Affects new chunks only.",
+            "",
+            "Коралові рифи й морські огірки на окремих ділянках океанів (теплого океану в 1.12 немає).",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.coralReefs")
+    public static boolean coralReefs = true;
+
+    @Config.Comment({ "Cherry groves in extreme hills.",
+            "Affects new chunks only.",
+            "",
+            "Вишневі гаї в горах.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.cherryGroves")
+    public static boolean cherryGroves = true;
+
+    @Config.Comment({ "Mangrove thickets in swamps.",
+            "Affects new chunks only.",
+            "",
+            "Мангрові зарості на болотах.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.mangroves")
+    public static boolean mangroves = true;
+
+    @Config.Comment({ "Deepslate instead of stone at the bottom of the overworld (below y 16) with patches of tuff. Ores are not affected.",
+            "Affects new chunks only.",
+            "",
+            "Глибокосланець замість каменю внизу звичайного світу (нижче y 16) з покладами туфу. Руд це не зачіпає.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.deepslate")
+    public static boolean deepslate = true;
+
     @Mod.EventBusSubscriber(modid = FutureMCAdditional.MODID)
     public static class Sync {
         @SubscribeEvent

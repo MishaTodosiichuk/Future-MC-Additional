@@ -101,7 +101,7 @@ public final class ModBlocks {
     public static final String[] WOODS = { "oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "bamboo", "cherry", "mangrove", "pale_oak", "poplar" };
 
     // ================= глибокосланець, туф, кальцит =================
-    public static final Block DEEPSLATE = stone(new Block(Material.ROCK) {
+    public static final Block DEEPSLATE = stone(new com.futuremcadditional.block.BlockDeepStone() {
         @Override
         public Item getItemDropped(IBlockState state, Random rand, int fortune) {
             return Item.getItemFromBlock(COBBLED_DEEPSLATE); // без Silk Touch падає бруківка
@@ -115,7 +115,7 @@ public final class ModBlocks {
     public static final Block CRACKED_DEEPSLATE_TILES = stone(new Block(Material.ROCK), "cracked_deepslate_tiles", 3.5F, 6.0F);
     public static final Block CHISELED_DEEPSLATE = stone(new Block(Material.ROCK), "chiseled_deepslate", 3.5F, 6.0F);
     public static final Block CALCITE = stone(new Block(Material.ROCK), "calcite", 0.75F, 0.75F);
-    public static final Block TUFF = stone(new Block(Material.ROCK), "tuff", 1.5F, 6.0F);
+    public static final Block TUFF = stone(new com.futuremcadditional.block.BlockDeepStone(), "tuff", 1.5F, 6.0F);
     public static final Block POLISHED_TUFF = stone(new Block(Material.ROCK), "polished_tuff", 1.5F, 6.0F);
     public static final Block TUFF_BRICKS = stone(new Block(Material.ROCK), "tuff_bricks", 1.5F, 6.0F);
     public static final Block CHISELED_TUFF = stone(new Block(Material.ROCK), "chiseled_tuff", 1.5F, 6.0F);
@@ -446,7 +446,7 @@ public final class ModBlocks {
     public static final Item PITCHER_POD = item(new ItemSeeds(PITCHER_CROP, Blocks.FARMLAND), "pitcher_pod");
 
     static {
-        IGNORED_PROPERTIES.put(KELP, new IProperty<?>[] { BlockLiquid.LEVEL });
+        IGNORED_PROPERTIES.put(KELP, new IProperty<?>[] { BlockLiquid.LEVEL, com.futuremcadditional.block.BlockKelp.GROWN });
         FLAMMABLE.put(DRIED_KELP_BLOCK, new int[] { 30, 60 });
     }
 

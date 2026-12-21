@@ -67,6 +67,13 @@ public final class Archaeology {
         }
     }
 
+    /** Власний генератор випадкових чисел чанка: решта світу від наших додатків не змінюється. */
+    static Random random(World world, int chunkX, int chunkZ, long salt) {
+        Random rand = new Random(world.getSeed() ^ (chunkX * 341873128712L + chunkZ * 132897987541L) ^ salt);
+        rand.nextInt(); // перше число після близьких seed погано перемішане
+        return rand;
+    }
+
     /** Ґрунт, який можна замінити: твердий, не рідина й не блок з тайл-ентіті, і з опорою знизу. */
     static boolean replaceable(World world, BlockPos pos) {
         IBlockState state = world.getBlockState(pos);
@@ -169,8 +176,7 @@ public final class Archaeology {
             if (!ModConfig.archaeology || world.provider.getDimension() != 0) {
                 return;
             }
-            Random rand = new Random(world.getSeed() ^ (event.getChunkX() * 341873128712L + event.getChunkZ() * 132897987541L) ^ 0x6772L);
-            rand.nextInt(); // перше число після близьких seed погано перемішане
+            Random rand = random(world, event.getChunkX(), event.getChunkZ(), 0x6772L);
             if (rand.nextInt(CHANCE) != 0) {
                 return;
             }

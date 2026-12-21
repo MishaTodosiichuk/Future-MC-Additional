@@ -13,7 +13,7 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-/** Дерева з саджанців — алгоритми 26.x (природної генерації у світі немає). */
+/** Дерева з саджанців — алгоритми 26.x (у світі їх саджає GroveGenerator). */
 public final class ModTrees {
     public enum Type { CHERRY, MANGROVE, PALE_OAK, POPLAR }
 
