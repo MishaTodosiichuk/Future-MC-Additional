@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:red_sandstone",
+      "data": 2
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:cut_red_sandstone_slab",
+    "count": 6,
+    "data": 0
+  }
+}

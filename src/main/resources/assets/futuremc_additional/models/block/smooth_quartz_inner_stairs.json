@@ -1,0 +1,9 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "minecraft:blocks/quartz_block_bottom",
+    "top": "minecraft:blocks/quartz_block_bottom",
+    "side": "minecraft:blocks/quartz_block_bottom",
+    "particle": "minecraft:blocks/quartz_block_bottom"
+  }
+}

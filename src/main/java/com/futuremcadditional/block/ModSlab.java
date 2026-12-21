@@ -4,6 +4,7 @@ import java.util.Random;
 
 import net.minecraft.block.BlockSlab;
 import net.minecraft.block.SoundType;
+import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.properties.PropertyEnum;
@@ -21,8 +22,8 @@ public abstract class ModSlab extends BlockSlab {
     /** одинарний напівблок (з нього випадає предмет) */
     public BlockSlab half;
 
-    protected ModSlab(Material material, SoundType sound) {
-        super(material);
+    protected ModSlab(Material material, MapColor color, SoundType sound) {
+        super(material, color);
         this.setSoundType(sound);
         IBlockState state = this.blockState.getBaseState().withProperty(VARIANT, Variant.DEFAULT);
         if (!this.isDouble()) {
@@ -94,8 +95,8 @@ public abstract class ModSlab extends BlockSlab {
     }
 
     public static class Half extends ModSlab {
-        public Half(Material material, SoundType sound) {
-            super(material, sound);
+        public Half(Material material, MapColor color, SoundType sound) {
+            super(material, color, sound);
         }
 
         @Override
@@ -105,8 +106,8 @@ public abstract class ModSlab extends BlockSlab {
     }
 
     public static class Full extends ModSlab {
-        public Full(Material material, SoundType sound) {
-            super(material, sound);
+        public Full(Material material, MapColor color, SoundType sound) {
+            super(material, color, sound);
         }
 
         @Override

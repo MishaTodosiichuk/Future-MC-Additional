@@ -56,13 +56,25 @@ public class AdditionalTab extends CreativeTabs {
                 { "packed_mud", "mud_bricks", "mud_brick_stairs", "mud_brick_slab", "mud_brick_wall" },
                 { "snow_bricks", "snow_brick_stairs", "snow_brick_slab", "snow_brick_wall" },
                 { "resin_block", "resin_bricks", "resin_brick_stairs", "resin_brick_slab", "resin_brick_wall", "chiseled_resin_bricks" },
-                { "amethyst_block", "tinted_glass", "dried_kelp_block", "white_wool_stairs" },
+                { "amethyst_block", "tinted_glass", "dried_kelp_block" },
+                { "stone_stairs", "diorite_stairs", "polished_diorite_stairs", "andesite_stairs", "polished_andesite_stairs",
+                        "mossy_cobblestone_stairs", "mossy_stone_brick_stairs", "smooth_sandstone_stairs", "cut_sandstone_slab",
+                        "smooth_red_sandstone_stairs", "cut_red_sandstone_slab", "prismarine_stairs", "prismarine_brick_stairs",
+                        "dark_prismarine_stairs", "end_stone_brick_stairs", "end_stone_brick_slab", "cracked_nether_bricks",
+                        "chiseled_nether_bricks", "red_nether_brick_stairs", "red_nether_brick_slab", "quartz_bricks",
+                        "smooth_quartz_stairs", "smooth_quartz_slab", "smooth_basalt", "packed_ice_bricks",
+                        "packed_ice_brick_stairs", "packed_ice_brick_slab", "packed_ice_brick_wall", "chiseled_packed_ice" },
                 { "bamboo_block", "stripped_bamboo_block", "bamboo_planks", "bamboo_stairs", "bamboo_slab", "bamboo_mosaic",
                         "bamboo_mosaic_stairs", "bamboo_mosaic_slab", "bamboo_fence", "bamboo_fence_gate", "bamboo_door",
                         "bamboo_trapdoor", "bamboo_pressure_plate", "bamboo_button" } };
         for (String[] set : stoneSets) {
             for (String n : set) {
                 add(r, 0, n);
+            }
+        }
+        for (String kind : new String[] { "_wool_stairs", "_wool_slab", "_concrete_stairs", "_concrete_slab" }) {
+            for (String c : ModBlocks.COLORS) {
+                add(r, 0, c + kind);
             }
         }
         for (String w : ModBlocks.TREES) {
@@ -132,6 +144,7 @@ public class AdditionalTab extends CreativeTabs {
             }
         }
         for (String n : new String[] { "chiseled_bookshelf", "lectern", "decorated_pot", "brush", "suspicious_sand", "suspicious_gravel",
+                "straw_bed",
                 "ochre_froglight", "verdant_froglight", "pearlescent_froglight", "candle" }) {
             add(r, 3, n);
         }

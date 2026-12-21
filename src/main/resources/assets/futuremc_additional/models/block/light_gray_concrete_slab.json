@@ -1,0 +1,9 @@
+{
+  "parent": "block/half_slab",
+  "textures": {
+    "bottom": "minecraft:blocks/concrete_silver",
+    "top": "minecraft:blocks/concrete_silver",
+    "side": "minecraft:blocks/concrete_silver",
+    "particle": "minecraft:blocks/concrete_silver"
+  }
+}

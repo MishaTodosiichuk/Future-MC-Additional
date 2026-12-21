@@ -1,0 +1,9 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "minecraft:blocks/prismarine_bricks",
+    "top": "minecraft:blocks/prismarine_bricks",
+    "side": "minecraft:blocks/prismarine_bricks",
+    "particle": "minecraft:blocks/prismarine_bricks"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=south,part=head": {
+      "model": "futuremc_additional:straw_bed_head"
+    },
+    "facing=south,part=foot": {
+      "model": "futuremc_additional:straw_bed_foot"
+    },
+    "facing=west,part=head": {
+      "model": "futuremc_additional:straw_bed_head",
+      "y": 90
+    },
+    "facing=west,part=foot": {
+      "model": "futuremc_additional:straw_bed_foot",
+      "y": 90
+    },
+    "facing=north,part=head": {
+      "model": "futuremc_additional:straw_bed_head",
+      "y": 180
+    },
+    "facing=north,part=foot": {
+      "model": "futuremc_additional:straw_bed_foot",
+      "y": 180
+    },
+    "facing=east,part=head": {
+      "model": "futuremc_additional:straw_bed_head",
+      "y": 270
+    },
+    "facing=east,part=foot": {
+      "model": "futuremc_additional:straw_bed_foot",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "block/outer_stairs",
+  "textures": {
+    "bottom": "minecraft:blocks/stonebrick_mossy",
+    "top": "minecraft:blocks/stonebrick_mossy",
+    "side": "minecraft:blocks/stonebrick_mossy",
+    "particle": "minecraft:blocks/stonebrick_mossy"
+  }
+}

@@ -37,6 +37,7 @@ public class HeiPlugin implements IModPlugin {
         info(registry, "lightning_rod", p -> p.endsWith("lightning_rod"));
         info(registry, "candle", p -> p.endsWith("candle"));
         info(registry, "lectern", p -> p.equals("lectern"));
+        info(registry, "straw_bed", p -> p.equals("straw_bed"));
         info(registry, "chiseled_bookshelf", p -> p.equals("chiseled_bookshelf"));
         info(registry, "shelf", p -> p.endsWith("_shelf"));
         info(registry, "decorated_pot", p -> p.equals("decorated_pot"));

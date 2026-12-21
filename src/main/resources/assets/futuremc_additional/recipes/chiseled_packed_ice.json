@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "futuremc_additional:packed_ice_brick_slab",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:chiseled_packed_ice",
+    "count": 1
+  }
+}

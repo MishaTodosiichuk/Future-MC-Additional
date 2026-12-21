@@ -1,0 +1,9 @@
+{
+  "parent": "block/half_slab",
+  "textures": {
+    "bottom": "minecraft:blocks/red_nether_brick",
+    "top": "minecraft:blocks/red_nether_brick",
+    "side": "minecraft:blocks/red_nether_brick",
+    "particle": "minecraft:blocks/red_nether_brick"
+  }
+}

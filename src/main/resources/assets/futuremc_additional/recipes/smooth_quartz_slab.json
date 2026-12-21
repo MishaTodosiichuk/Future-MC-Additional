@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "futuremc:smooth_quartz",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:smooth_quartz_slab",
+    "count": 6,
+    "data": 0
+  },
+  "conditions": [
+    {
+      "type": "minecraft:item_exists",
+      "item": "futuremc:smooth_quartz"
+    }
+  ]
+}

@@ -36,6 +36,12 @@ public final class ModRecipes {
         GameRegistry.addSmelting(ModBlocks.SEA_PICKLE,
                 new ItemStack(Items.DYE, 1, EnumDyeColor.LIME.getDyeDamage()), 0.1F);
 
+        GameRegistry.addSmelting(Blocks.NETHER_BRICK, new ItemStack(ModBlocks.CRACKED_NETHER_BRICKS), 0.1F);
+        Item basalt = Item.getByNameOrId("futuremc:basalt");
+        if (basalt != null) {
+            GameRegistry.addSmelting(new ItemStack(basalt, 1, OreDictionary.WILDCARD_VALUE), new ItemStack(ModBlocks.SMOOTH_BASALT), 0.1F);
+        }
+
         // віск для міді: стільник Future MC, віск і будь-які соти Forestry (усі дають віск у центрифузі)
         for (String id : new String[] { "futuremc:honeycomb", "forestry:beeswax" }) {
             Item wax = Item.getByNameOrId(id);

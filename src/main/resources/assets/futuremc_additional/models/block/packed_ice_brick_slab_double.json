@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "futuremc_additional:blocks/packed_ice_bricks",
+    "side": "futuremc_additional:blocks/packed_ice_bricks"
+  }
+}

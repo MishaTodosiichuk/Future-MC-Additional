@@ -98,7 +98,7 @@ public final class ModBlocks {
     /** Дерев'яні блоки, що горять: блок -> {encouragement, flammability}. */
     public static final Map<Block, int[]> FLAMMABLE = new LinkedHashMap<>();
 
-    public static final String[] WOODS = { "oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "bamboo", "cherry", "mangrove", "pale_oak", "poplar" };
+    public static final String[] WOODS = { "oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "bamboo", "cherry", "mangrove", "pale_oak", "poplar", "crimson", "warped" };
 
     // ================= глибокосланець, туф, кальцит =================
     public static final Block DEEPSLATE = stone(new com.futuremcadditional.block.BlockDeepStone() {
@@ -312,7 +312,7 @@ public final class ModBlocks {
     public static final Block[] WALL_SIGNS = new Block[WOODS.length];
     public static final Block[] HANGING_SIGNS = new Block[WOODS.length];
     public static final Block[] WALL_HANGING_SIGNS = new Block[WOODS.length];
-    /** null для дуба — дубові кнопка та плита вже є у грі. */
+    /** null для дуба (є у грі) й незерських порід (є у Future MC); таблички незерських порід — теж null. */
     public static final Block[] BUTTONS = new Block[WOODS.length];
     public static final Block[] PRESSURE_PLATES = new Block[WOODS.length];
     public static final Block[] SHELVES = new Block[WOODS.length];
@@ -322,14 +322,17 @@ public final class ModBlocks {
     static {
         for (int i = 0; i < WOODS.length; i++) {
             String w = WOODS[i];
-            ModStandingSign sign = register(new ModStandingSign(), w + "_sign", 1.0F, 1.0F, "axe", false);
-            ModWallSign wallSign = register(new ModWallSign(), w + "_wall_sign", 1.0F, 1.0F, "axe", false);
-            ItemModSign signItem = item(new ItemModSign(sign, wallSign, false), w + "_sign");
-            sign.setItem(signItem);
-            wallSign.setItem(signItem);
-            SIGNS[i] = sign;
-            SIGN_ITEMS[i] = signItem;
-            WALL_SIGNS[i] = wallSign;
+            boolean nether = "crimson".equals(w) || "warped".equals(w); // решту з цих порід уже має Future MC
+            if (!nether) {
+                ModStandingSign sign = register(new ModStandingSign(), w + "_sign", 1.0F, 1.0F, "axe", false);
+                ModWallSign wallSign = register(new ModWallSign(), w + "_wall_sign", 1.0F, 1.0F, "axe", false);
+                ItemModSign signItem = item(new ItemModSign(sign, wallSign, false), w + "_sign");
+                sign.setItem(signItem);
+                wallSign.setItem(signItem);
+                SIGNS[i] = sign;
+                SIGN_ITEMS[i] = signItem;
+                WALL_SIGNS[i] = wallSign;
+            }
 
             BlockHangingSignBase hanging = register(new BlockCeilingHangingSign(), w + "_hanging_sign", 1.0F, 1.0F, "axe", false);
             BlockHangingSignBase wallHanging = register(new BlockWallHangingSign(), w + "_wall_hanging_sign", 1.0F, 1.0F, "axe", false);
@@ -340,11 +343,11 @@ public final class ModBlocks {
             HANGING_SIGN_ITEMS[i] = hangingItem;
             WALL_HANGING_SIGNS[i] = wallHanging;
 
-            if (!"oak".equals(w)) {
+            if (!"oak".equals(w) && !nether) {
                 BUTTONS[i] = register(new ModButton(), w + "_button", 0.5F, 0.5F, "axe", true);
                 PRESSURE_PLATES[i] = register(new ModPressurePlate(), w + "_pressure_plate", 0.5F, 0.5F, "axe", true);
             }
-            SHELVES[i] = wood(new BlockShelf(), w + "_shelf", 2.0F, 3.0F, 30, 20);
+            SHELVES[i] = wood(new BlockShelf(), w + "_shelf", 2.0F, 3.0F, nether ? 0 : 30, 20);
         }
         IGNORED_PROPERTIES.put(SEAGRASS, new IProperty<?>[] { BlockLiquid.LEVEL });
         IGNORED_PROPERTIES.put(TALL_SEAGRASS, new IProperty<?>[] { BlockLiquid.LEVEL });
@@ -431,8 +434,70 @@ public final class ModBlocks {
     public static final Block SNOW_BRICK_SLAB = slab("snow_brick_slab", 0.6F, 0.6F, Material.CRAFTED_SNOW, SoundType.SNOW, "shovel");
     public static final Block SNOW_BRICK_WALL = register(new ModWall(SNOW_BRICKS), "snow_brick_wall", 0.6F, 0.6F, "shovel", true);
 
-    /** Білі сходи наметів покинутих таборів (у 26.x сходи є з вовни всіх кольорів). */
-    public static final Block WHITE_WOOL_STAIRS = register(new ModStairs(Blocks.WOOL.getDefaultState()), "white_wool_stairs", 0.8F, 0.8F, null, true);
+    // ================= сходи й плити з вовни та бетону (26.x; індекс = COLORS = метадані вовни) =================
+    public static final String[] COLORS = { "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
+            "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black" };
+    public static final Block[] WOOL_STAIRS = new Block[COLORS.length];
+    public static final Block[] WOOL_SLABS = new Block[COLORS.length];
+    public static final Block[] CONCRETE_STAIRS = new Block[COLORS.length];
+    public static final Block[] CONCRETE_SLABS = new Block[COLORS.length];
+
+    static {
+        for (int i = 0; i < COLORS.length; i++) {
+            net.minecraft.item.EnumDyeColor dye = net.minecraft.item.EnumDyeColor.byMetadata(i);
+            MapColor color = MapColor.getBlockColor(dye);
+            String c = COLORS[i];
+            WOOL_STAIRS[i] = register(new ModStairs(Blocks.WOOL.getStateFromMeta(i)), c + "_wool_stairs", 0.8F, 0.8F, null, true);
+            WOOL_SLABS[i] = slab(c + "_wool_slab", 0.8F, 0.8F, Material.CLOTH, color, SoundType.CLOTH, null);
+            Block doubleSlab = BLOCKS.get(BLOCKS.size() - 1);
+            for (Block b : new Block[] { WOOL_STAIRS[i], WOOL_SLABS[i], doubleSlab }) {
+                FLAMMABLE.put(b, new int[] { 30, 60 }); // як вовна
+            }
+            CONCRETE_STAIRS[i] = stone(new ModStairs(Blocks.CONCRETE.getStateFromMeta(i)), c + "_concrete_stairs", 1.8F, 1.8F);
+            CONCRETE_SLABS[i] = slab(c + "_concrete_slab", 1.8F, 1.8F, Material.ROCK, color, SoundType.STONE, "pickaxe");
+        }
+    }
+
+    // ================= варіації ванільних блоків, яких немає ні в 1.12, ні у Future MC =================
+    public static final Block STONE_STAIRS = stone(new ModStairs(Blocks.STONE.getDefaultState()), "stone_stairs", 1.5F, 6.0F);
+    public static final Block DIORITE_STAIRS = stone(new ModStairs(Blocks.STONE.getStateFromMeta(3)), "diorite_stairs", 1.5F, 6.0F);
+    public static final Block POLISHED_DIORITE_STAIRS = stone(new ModStairs(Blocks.STONE.getStateFromMeta(4)), "polished_diorite_stairs", 1.5F, 6.0F);
+    public static final Block ANDESITE_STAIRS = stone(new ModStairs(Blocks.STONE.getStateFromMeta(5)), "andesite_stairs", 1.5F, 6.0F);
+    public static final Block POLISHED_ANDESITE_STAIRS = stone(new ModStairs(Blocks.STONE.getStateFromMeta(6)), "polished_andesite_stairs", 1.5F, 6.0F);
+    public static final Block MOSSY_COBBLESTONE_STAIRS = stone(new ModStairs(Blocks.MOSSY_COBBLESTONE.getDefaultState()), "mossy_cobblestone_stairs", 2.0F, 6.0F);
+    public static final Block MOSSY_STONE_BRICK_STAIRS = stone(new ModStairs(Blocks.STONEBRICK.getStateFromMeta(1)), "mossy_stone_brick_stairs", 1.5F, 6.0F);
+    public static final Block PRISMARINE_STAIRS = stone(new ModStairs(Blocks.PRISMARINE.getStateFromMeta(0)), "prismarine_stairs", 1.5F, 6.0F);
+    public static final Block PRISMARINE_BRICK_STAIRS = stone(new ModStairs(Blocks.PRISMARINE.getStateFromMeta(1)), "prismarine_brick_stairs", 1.5F, 6.0F);
+    public static final Block DARK_PRISMARINE_STAIRS = stone(new ModStairs(Blocks.PRISMARINE.getStateFromMeta(2)), "dark_prismarine_stairs", 1.5F, 6.0F);
+    public static final Block END_STONE_BRICK_STAIRS = stone(new ModStairs(Blocks.END_BRICKS.getDefaultState()), "end_stone_brick_stairs", 3.0F, 9.0F);
+    public static final Block END_STONE_BRICK_SLAB = slab("end_stone_brick_slab", 3.0F, 9.0F, Material.ROCK, MapColor.SAND, SoundType.STONE, "pickaxe");
+    public static final Block RED_NETHER_BRICK_STAIRS = stone(new ModStairs(Blocks.RED_NETHER_BRICK.getDefaultState()), "red_nether_brick_stairs", 2.0F, 6.0F);
+    public static final Block RED_NETHER_BRICK_SLAB = slab("red_nether_brick_slab", 2.0F, 6.0F, Material.ROCK, MapColor.NETHERRACK, SoundType.STONE, "pickaxe");
+    public static final Block SMOOTH_QUARTZ_STAIRS = stone(new ModStairs(Blocks.QUARTZ_BLOCK.getDefaultState()), "smooth_quartz_stairs", 2.0F, 6.0F);
+    public static final Block SMOOTH_QUARTZ_SLAB = slab("smooth_quartz_slab", 2.0F, 6.0F, Material.ROCK, MapColor.QUARTZ, SoundType.STONE, "pickaxe");
+    public static final Block SMOOTH_SANDSTONE_STAIRS = stone(new ModStairs(Blocks.SANDSTONE.getDefaultState()), "smooth_sandstone_stairs", 2.0F, 6.0F);
+    public static final Block SMOOTH_RED_SANDSTONE_STAIRS = stone(new ModStairs(Blocks.RED_SANDSTONE.getDefaultState()), "smooth_red_sandstone_stairs", 2.0F, 6.0F);
+    public static final Block CUT_SANDSTONE_SLAB = slab("cut_sandstone_slab", 2.0F, 6.0F, Material.ROCK, MapColor.SAND, SoundType.STONE, "pickaxe");
+    public static final Block CUT_RED_SANDSTONE_SLAB = slab("cut_red_sandstone_slab", 2.0F, 6.0F, Material.ROCK, MapColor.ADOBE, SoundType.STONE, "pickaxe");
+    public static final Block CRACKED_NETHER_BRICKS = stone(new ModBlock(Material.ROCK, MapColor.NETHERRACK, SoundType.STONE), "cracked_nether_bricks", 2.0F, 6.0F);
+    public static final Block CHISELED_NETHER_BRICKS = stone(new ModBlock(Material.ROCK, MapColor.NETHERRACK, SoundType.STONE), "chiseled_nether_bricks", 2.0F, 6.0F);
+    public static final Block QUARTZ_BRICKS = stone(new ModBlock(Material.ROCK, MapColor.QUARTZ, SoundType.STONE), "quartz_bricks", 0.8F, 0.8F);
+    public static final Block SMOOTH_BASALT = stone(new ModBlock(Material.ROCK, MapColor.BLACK, SoundType.STONE), "smooth_basalt", 1.25F, 4.2F);
+    // цегла з твердого льоду (26.x): не тане й не слизька
+    public static final Block PACKED_ICE_BRICKS = stone(new ModBlock(Material.PACKED_ICE, MapColor.ICE, SoundType.GLASS), "packed_ice_bricks", 0.5F, 0.5F);
+    public static final Block PACKED_ICE_BRICK_STAIRS = stone(new ModStairs(PACKED_ICE_BRICKS.getDefaultState()), "packed_ice_brick_stairs", 0.5F, 0.5F);
+    public static final Block PACKED_ICE_BRICK_SLAB = slab("packed_ice_brick_slab", 0.5F, 0.5F, Material.PACKED_ICE, MapColor.ICE, SoundType.GLASS, "pickaxe");
+    public static final Block PACKED_ICE_BRICK_WALL = stone(new ModWall(PACKED_ICE_BRICKS), "packed_ice_brick_wall", 0.5F, 0.5F);
+    public static final Block CHISELED_PACKED_ICE = stone(new ModBlock(Material.PACKED_ICE, MapColor.ICE, SoundType.GLASS), "chiseled_packed_ice", 0.5F, 0.5F);
+
+    // ================= солом'яне ліжко (26.x) =================
+    public static final Block STRAW_BED = register(new com.futuremcadditional.block.BlockStrawBed(), "straw_bed", 0.2F, 0.2F, null, false);
+    public static final Item STRAW_BED_ITEM = item(new com.futuremcadditional.item.ItemStrawBed(), "straw_bed");
+
+    static {
+        IGNORED_PROPERTIES.put(STRAW_BED, new IProperty<?>[] { net.minecraft.block.BlockBed.OCCUPIED });
+        FLAMMABLE.put(STRAW_BED, new int[] { 60, 20 }); // як сніп сіна
+    }
 
     // ================= рослини 1.17-1.21 =================
     public static final Block SHORT_DRY_GRASS = plant(new BlockModPlant(BlockCandle.box(2, 0, 2, 14, 10, 14), true, true), "short_dry_grass");
@@ -754,8 +819,12 @@ public final class ModBlocks {
     }
 
     private static Block slab(String name, float hardness, float resistance, Material material, SoundType sound, String tool) {
-        ModSlab.Half half = new ModSlab.Half(material, sound);
-        ModSlab.Full full = new ModSlab.Full(material, sound);
+        return slab(name, hardness, resistance, material, material.getMaterialMapColor(), sound, tool);
+    }
+
+    private static Block slab(String name, float hardness, float resistance, Material material, MapColor color, SoundType sound, String tool) {
+        ModSlab.Half half = new ModSlab.Half(material, color, sound);
+        ModSlab.Full full = new ModSlab.Full(material, color, sound);
         half.half = half;
         full.half = half;
         register(half, name, hardness, resistance, tool, false);

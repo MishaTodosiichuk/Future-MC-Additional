@@ -1,0 +1,9 @@
+{
+  "parent": "block/outer_stairs",
+  "textures": {
+    "bottom": "minecraft:blocks/concrete_purple",
+    "top": "minecraft:blocks/concrete_purple",
+    "side": "minecraft:blocks/concrete_purple",
+    "particle": "minecraft:blocks/concrete_purple"
+  }
+}

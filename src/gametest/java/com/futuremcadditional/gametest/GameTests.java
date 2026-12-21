@@ -117,6 +117,7 @@ public class GameTests {
         this.test("блискавка б'є у верхній громовідвід", this::lightningRod);
         this.test("кафедра витримує потік пакетів", this::lectern);
         this.test("покинуті табори стають цілими", this::camps);
+        this.test("солом'яне ліжко розсипається й не міняє точку відродження", this::strawBed);
         this.test("таблиці здобичі читаються", this::lootTables);
         this.test("рецепти мають результат", this::recipes);
     }
@@ -313,7 +314,7 @@ public class GameTests {
             for (BlockPos p : BlockPos.getAllInBox(center.add(-14, 1, -14), center.add(14, 14, 14))) {
                 IBlockState state = this.world.getBlockState(p);
                 seen.add(String.valueOf(state.getBlock().getRegistryName()));
-                wool += state.getBlock() == ModBlocks.WHITE_WOOL_STAIRS ? 1 : 0;
+                wool += state.getBlock() == ModBlocks.WOOL_STAIRS[0] ? 1 : 0;
                 TileEntity te = this.world.getTileEntity(p);
                 if (te == null) {
                     continue;
@@ -336,10 +337,39 @@ public class GameTests {
             check(loot >= 1, "табір " + i + " без скринь і бочок");
             containers += loot;
         }
-        for (String id : new String[] { "minecraft:chest", "minecraft:bed", "minecraft:carpet", "minecraft:grass_path", "futuremc_additional:poplar_log" }) {
+        for (String id : new String[] { "minecraft:chest", "futuremc_additional:straw_bed", "minecraft:carpet", "minecraft:grass_path", "futuremc_additional:poplar_log" }) {
             check(seen.contains(id), "у таборах жодного разу не трапилося " + id);
         }
         LOG.info("GAMETEST info: 120 таборів, скринь і бочок {}, видів блоків {}", containers, seen.size());
+    }
+
+    private void strawBed() {
+        FakePlayer player = FakePlayerFactory.getMinecraft(this.world);
+        ItemStack bed = new ItemStack(ModBlocks.STRAW_BED_ITEM, 2);
+        player.setHeldItem(EnumHand.MAIN_HAND, bed);
+        player.setPosition(this.o.getX() + 0.5D, this.o.getY(), this.o.getZ() - 1.5D);
+        player.rotationYaw = 0.0F; // дивиться на південь (+z)
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 2; z++) {
+                this.world.setBlockState(this.o.add(x, -1, z), Blocks.STONE.getDefaultState());
+            }
+        }
+        BlockPos foot = this.o, head = this.o.south();
+        bed.getItem().onItemUse(player, this.world, foot.down(), EnumHand.MAIN_HAND, EnumFacing.UP, 0.5F, 1.0F, 0.5F);
+        equal("ноги", ModBlocks.STRAW_BED, this.world.getBlockState(foot).getBlock());
+        equal("голова", ModBlocks.STRAW_BED, this.world.getBlockState(head).getBlock());
+        equal("предметів лишилося", 1, bed.getCount());
+        BlockPos spawn = player.getBedLocation(0);
+        player.setSpawnPoint(head, false);
+        equal("точка відродження", String.valueOf(spawn), String.valueOf(player.getBedLocation(0)));
+        Block block = ModBlocks.STRAW_BED;
+        block.setBedOccupied(this.world, head, player, true);
+        block.setBedOccupied(this.world, head, player, false); // гравець устав
+        block.updateTick(this.world, head, this.world.getBlockState(head), new Random(1));
+        check(this.world.isAirBlock(head) && this.world.isAirBlock(foot), "ліжко не розсипалося");
+        List<net.minecraft.entity.item.EntityItem> drops = this.world.getEntitiesWithinAABB(net.minecraft.entity.item.EntityItem.class,
+                new net.minecraft.util.math.AxisAlignedBB(foot).grow(3), e -> e.getItem().getItem() == ModBlocks.STRAW_BED_ITEM);
+        equal("солом'яних ліжок випало", 0, drops.size());
     }
 
     private void lootTables() {

@@ -1,0 +1,9 @@
+{
+  "parent": "block/upper_slab",
+  "textures": {
+    "bottom": "minecraft:blocks/concrete_lime",
+    "top": "minecraft:blocks/concrete_lime",
+    "side": "minecraft:blocks/concrete_lime",
+    "particle": "minecraft:blocks/concrete_lime"
+  }
+}

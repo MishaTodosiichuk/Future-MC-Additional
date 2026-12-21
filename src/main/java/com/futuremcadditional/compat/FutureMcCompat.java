@@ -118,6 +118,8 @@ public final class FutureMcCompat {
             cut(in, ModBlocks.POLISHED_GRANITE_SLAB);
         }
 
+        addVariations();
+
         try {
             Class<?> cls = Class.forName("thedarkcolour.futuremc.recipe.stonecutter.StonecutterRecipes");
             Object instance = cls.getField("INSTANCE").get(null);
@@ -130,6 +132,57 @@ public final class FutureMcCompat {
             log.warn("Не вдалося додати рецепти каменеріза Future MC (інша версія мода?): {}", e.toString());
         }
         RECIPES.clear();
+    }
+
+    /** Сходи й плити з ванільних блоків і блоків Future MC. */
+    private static void addVariations() {
+        for (int i = 0; i < ModBlocks.COLORS.length; i++) {
+            cut(new ItemStack(Blocks.CONCRETE, 1, i), ModBlocks.CONCRETE_STAIRS[i]);
+            cut(new ItemStack(Blocks.CONCRETE, 1, i), ModBlocks.CONCRETE_SLABS[i]);
+        }
+        cut(new ItemStack(Blocks.STONE, 1, 0), ModBlocks.STONE_STAIRS);
+        cut(new ItemStack(Blocks.STONE, 1, 3), ModBlocks.DIORITE_STAIRS);
+        cut(new ItemStack(Blocks.STONE, 1, 3), ModBlocks.POLISHED_DIORITE_STAIRS);
+        cut(new ItemStack(Blocks.STONE, 1, 4), ModBlocks.POLISHED_DIORITE_STAIRS);
+        cut(new ItemStack(Blocks.STONE, 1, 5), ModBlocks.ANDESITE_STAIRS);
+        cut(new ItemStack(Blocks.STONE, 1, 5), ModBlocks.POLISHED_ANDESITE_STAIRS);
+        cut(new ItemStack(Blocks.STONE, 1, 6), ModBlocks.POLISHED_ANDESITE_STAIRS);
+        cut(Blocks.MOSSY_COBBLESTONE, ModBlocks.MOSSY_COBBLESTONE_STAIRS);
+        cut(new ItemStack(Blocks.STONEBRICK, 1, 1), ModBlocks.MOSSY_STONE_BRICK_STAIRS);
+        cut(new ItemStack(Blocks.PRISMARINE, 1, 0), ModBlocks.PRISMARINE_STAIRS);
+        cut(new ItemStack(Blocks.PRISMARINE, 1, 1), ModBlocks.PRISMARINE_BRICK_STAIRS);
+        cut(new ItemStack(Blocks.PRISMARINE, 1, 2), ModBlocks.DARK_PRISMARINE_STAIRS);
+        for (Block in : new Block[] { Blocks.END_STONE, Blocks.END_BRICKS }) {
+            cut(in, ModBlocks.END_STONE_BRICK_STAIRS);
+            cut(in, ModBlocks.END_STONE_BRICK_SLAB);
+        }
+        cut(Blocks.RED_NETHER_BRICK, ModBlocks.RED_NETHER_BRICK_STAIRS);
+        cut(Blocks.RED_NETHER_BRICK, ModBlocks.RED_NETHER_BRICK_SLAB);
+        cut(Blocks.NETHER_BRICK, ModBlocks.CHISELED_NETHER_BRICKS);
+        cut(new ItemStack(Blocks.QUARTZ_BLOCK, 1, 0), ModBlocks.QUARTZ_BRICKS);
+        cut(new ItemStack(Blocks.SANDSTONE, 1, 0), ModBlocks.CUT_SANDSTONE_SLAB);
+        cut(new ItemStack(Blocks.SANDSTONE, 1, 2), ModBlocks.CUT_SANDSTONE_SLAB);
+        cut(new ItemStack(Blocks.RED_SANDSTONE, 1, 0), ModBlocks.CUT_RED_SANDSTONE_SLAB);
+        cut(new ItemStack(Blocks.RED_SANDSTONE, 1, 2), ModBlocks.CUT_RED_SANDSTONE_SLAB);
+        future("smooth_quartz", ModBlocks.SMOOTH_QUARTZ_STAIRS, ModBlocks.SMOOTH_QUARTZ_SLAB);
+        future("smooth_sandstone", ModBlocks.SMOOTH_SANDSTONE_STAIRS);
+        future("smooth_red_sandstone", ModBlocks.SMOOTH_RED_SANDSTONE_STAIRS);
+        cut(Blocks.PACKED_ICE, ModBlocks.PACKED_ICE_BRICKS);
+        for (Block in : new Block[] { Blocks.PACKED_ICE, ModBlocks.PACKED_ICE_BRICKS }) {
+            for (Block out : new Block[] { ModBlocks.PACKED_ICE_BRICK_STAIRS, ModBlocks.PACKED_ICE_BRICK_SLAB, ModBlocks.PACKED_ICE_BRICK_WALL,
+                    ModBlocks.CHISELED_PACKED_ICE }) {
+                cut(in, out);
+            }
+        }
+    }
+
+    private static void future(String input, Block... outputs) {
+        Item item = futureItem(input);
+        for (Block out : outputs) {
+            if (item != null) {
+                cut(new ItemStack(item), out);
+            }
+        }
     }
 
     /** Кожен рівень (повний блок, сходи, плита, мур) ріжеться в свої варіанти й у всі наступні рівні. */

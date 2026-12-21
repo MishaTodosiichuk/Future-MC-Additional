@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=default": {
+      "model": "futuremc_additional:packed_ice_brick_slab_double"
+    }
+  }
+}

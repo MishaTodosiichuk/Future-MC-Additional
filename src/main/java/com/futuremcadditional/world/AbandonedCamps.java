@@ -23,14 +23,12 @@ import net.minecraft.block.BlockHorizontal;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
-import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTUtil;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.tileentity.TileEntityBed;
 import net.minecraft.tileentity.TileEntityLockableLoot;
 import net.minecraft.util.Mirror;
 import net.minecraft.util.ResourceLocation;
@@ -393,9 +391,7 @@ public final class AbandonedCamps {
             }
             world.setBlockState(p, s, 2);
             TileEntity te = world.getTileEntity(p);
-            if (te instanceof TileEntityBed) {
-                ((TileEntityBed) te).setColor(EnumDyeColor.YELLOW); // найближче до солом'яного ліжка 26.x
-            } else if (te != null && !piece.loot[i].isEmpty()) {
+            if (te != null && !piece.loot[i].isEmpty()) {
                 fill(world, te, new ResourceLocation(FutureMCAdditional.MODID, "chests/" + piece.loot[i]), rand);
             }
         }

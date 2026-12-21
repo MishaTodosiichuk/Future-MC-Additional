@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X X",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "futuremc:stripped_warped_stem",
+      "data": 0
+    },
+    "X": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:warped_hanging_sign",
+    "count": 6
+  },
+  "conditions": [
+    {
+      "type": "minecraft:item_exists",
+      "item": "futuremc:stripped_warped_stem"
+    }
+  ]
+}

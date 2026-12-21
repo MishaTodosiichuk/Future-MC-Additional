@@ -1,0 +1,9 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "minecraft:blocks/cobblestone_mossy",
+    "top": "minecraft:blocks/cobblestone_mossy",
+    "side": "minecraft:blocks/cobblestone_mossy",
+    "particle": "minecraft:blocks/cobblestone_mossy"
+  }
+}

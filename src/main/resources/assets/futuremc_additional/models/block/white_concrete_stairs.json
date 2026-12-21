@@ -1,0 +1,9 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "minecraft:blocks/concrete_white",
+    "top": "minecraft:blocks/concrete_white",
+    "side": "minecraft:blocks/concrete_white",
+    "particle": "minecraft:blocks/concrete_white"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "block/outer_stairs",
+  "textures": {
+    "bottom": "minecraft:blocks/stone_diorite_smooth",
+    "top": "minecraft:blocks/stone_diorite_smooth",
+    "side": "minecraft:blocks/stone_diorite_smooth",
+    "particle": "minecraft:blocks/stone_diorite_smooth"
+  }
+}

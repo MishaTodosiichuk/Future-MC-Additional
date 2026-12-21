@@ -40,7 +40,7 @@ public class GeodeGenerator implements IWorldGenerator {
     public void place(World world, BlockPos c, Random rand) {
         if (this.outer == null) {
             Block b = Block.getBlockFromName("nb:smooth_basalt");
-            this.outer = b != null && b != Blocks.AIR ? b : Blocks.STONE;
+            this.outer = b != null && b != Blocks.AIR ? b : ModBlocks.SMOOTH_BASALT;
         }
         double ro = 5.0D + rand.nextDouble();
         double sx = 0.85D + rand.nextDouble() * 0.3D, sy = 0.85D + rand.nextDouble() * 0.3D, sz = 0.85D + rand.nextDouble() * 0.3D;

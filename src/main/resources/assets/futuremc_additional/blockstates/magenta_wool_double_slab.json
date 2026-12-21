@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=default": {
+      "model": "futuremc_additional:magenta_wool_slab_double"
+    }
+  }
+}

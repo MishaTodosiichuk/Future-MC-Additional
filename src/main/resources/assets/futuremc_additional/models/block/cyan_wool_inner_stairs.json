@@ -1,0 +1,9 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "minecraft:blocks/wool_colored_cyan",
+    "top": "minecraft:blocks/wool_colored_cyan",
+    "side": "minecraft:blocks/wool_colored_cyan",
+    "particle": "minecraft:blocks/wool_colored_cyan"
+  }
+}

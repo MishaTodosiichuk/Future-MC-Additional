@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:end_bricks"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:end_stone_brick_slab",
+    "count": 6,
+    "data": 0
+  }
+}

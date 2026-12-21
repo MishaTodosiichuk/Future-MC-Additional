@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=default": {
+      "model": "futuremc_additional:red_concrete_slab_double"
+    }
+  }
+}

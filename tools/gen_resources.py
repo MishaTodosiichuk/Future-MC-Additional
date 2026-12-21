@@ -44,6 +44,7 @@ POTTED = {'cherry_sapling': ('Cherry Sapling', 'Саджанець вишні'),
           'torchflower': ('Torchflower', 'Смолоскипник'), 'open_eyeblossom': ('Open Eyeblossom', 'Розплющений очоцвіт'),
           'closed_eyeblossom': ('Closed Eyeblossom', 'Заплющений очоцвіт')}
 WOODS = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'bamboo'] + TREES
+NETHER = ['crimson', 'warped']  # лише висячі таблички й полиці: решту має Future MC
 # дерево -> інгредієнт дошок та колоди (для рецептів 1.12)
 PLANKS = {'oak': ('minecraft:planks', 0), 'spruce': ('minecraft:planks', 1), 'birch': ('minecraft:planks', 2),
           'jungle': ('minecraft:planks', 3), 'acacia': ('minecraft:planks', 4), 'dark_oak': ('minecraft:planks', 5),
@@ -52,9 +53,11 @@ PLANKS = {'oak': ('minecraft:planks', 0), 'spruce': ('minecraft:planks', 1), 'bi
 LOGS = {'oak': ('minecraft:log', 0), 'spruce': ('minecraft:log', 1), 'birch': ('minecraft:log', 2),
         'jungle': ('minecraft:log', 3), 'acacia': ('minecraft:log2', 0), 'dark_oak': ('minecraft:log2', 1),
         'bamboo': ('futuremc_additional:stripped_bamboo_block', 0),
-        **{t: ('futuremc_additional:stripped_%s_log' % t, 0) for t in TREES}}
+        **{t: ('futuremc_additional:stripped_%s_log' % t, 0) for t in TREES},
+        **{t: ('futuremc:stripped_%s_stem' % t, 0) for t in NETHER}}
 PARTICLE_SIGN = {w: (w + '_planks') for w in WOODS}
 PARTICLE_HANGING = {w: ('stripped_%s_log' % w if w != 'bamboo' else 'stripped_bamboo_block') for w in WOODS}
+PARTICLE_HANGING.update({w: 'stripped_%s_stem' % w for w in NETHER})
 
 ALLOWED_ANGLES = (0.0, 22.5, -22.5, 45.0, -45.0)
 # батьківські моделі 26.4, які вже є у 1.12 з тими самими змінними текстур
@@ -1007,30 +1010,35 @@ def main():
             e['y'] = y
         return e
 
-    for w in WOODS:
-        st = {'all': btex(w + '_sign'), 'particle': btex(PARTICLE_SIGN[w])}
+    for w in WOODS + NETHER:
+        nether = w in NETHER
+        st = None if nether else {'all': btex(w + '_sign'), 'particle': btex(PARTICLE_SIGN[w])}
         ht = {'all': btex(w + '_hanging_sign'), 'particle': btex(PARTICLE_HANGING[w])}
         for s in ('0', '1', '2', 'm1'):
-            write('models/block/%s_sign_rot_%s.json' % (w, s),
+            if not nether:
+                write('models/block/%s_sign_rot_%s.json' % (w, s),
                   {'parent': '%s:block/template_sign_rot_%s' % (NS, s), 'textures': st})
             write('models/block/%s_hanging_sign_rot_%s.json' % (w, s),
                   {'parent': '%s:block/template_hanging_sign_rot_%s' % (NS, s), 'textures': ht})
             write('models/block/%s_hanging_sign_attached_rot_%s.json' % (w, s),
                   {'parent': '%s:block/template_attached_hanging_sign_rot_%s' % (NS, s), 'textures': ht})
-        write('models/block/%s_wall_sign.json' % w, {'parent': NS + ':block/template_wall_sign', 'textures': st})
+        if not nether:
+            write('models/block/%s_wall_sign.json' % w, {'parent': NS + ':block/template_wall_sign', 'textures': st})
         write('models/block/%s_wall_hanging_sign.json' % w,
               {'parent': NS + ':block/template_wall_hanging_sign', 'textures': ht})
-        blockstate(w + '_sign', {'variants': {'rotation=%d' % r: rot_entry(w + '_sign_rot_', r) for r in range(16)}})
+        if not nether:
+            blockstate(w + '_sign', {'variants': {'rotation=%d' % r: rot_entry(w + '_sign_rot_', r) for r in range(16)}})
         hv = {}
         for r in range(16):
             hv['attached=false,rotation=%d' % r] = rot_entry(w + '_hanging_sign_rot_', r)
             hv['attached=true,rotation=%d' % r] = rot_entry(w + '_hanging_sign_attached_rot_', r)
         blockstate(w + '_hanging_sign', {'variants': hv})
-        for kind in ('wall_sign', 'wall_hanging_sign'):
+        for kind in ('wall_hanging_sign',) if nether else ('wall_sign', 'wall_hanging_sign'):
             blockstate('%s_%s' % (w, kind), {'variants': {
                 'facing=%s' % f: dict({'model': m('%s_%s' % (w, kind))}, **({'y': y} if y else {}))
                 for f, y in (('south', 0), ('west', 90), ('north', 180), ('east', 270))}})
-        item_from_26(w + '_sign')
+        if not nether:
+            item_from_26(w + '_sign')
         item_from_26(w + '_hanging_sign')
 
     # ---------------- кнопки та натискні плити (крім дуба — він є у грі) ----------------
@@ -1062,7 +1070,7 @@ def main():
         'parent': 'block/block', 'display': body['display'], 'textures': {'particle': '#particle'},
         'elements': [fix_element(e) for e in body['elements'] + unp['elements']]})
     port_block_model('template_shelf_inventory')
-    for w in WOODS:
+    for w in WOODS + NETHER:
         t = {'all': btex(w + '_shelf'), 'particle': btex(PARTICLE_HANGING[w])}
         write('models/block/%s_shelf.json' % w, {'parent': NS + ':block/template_shelf', 'textures': t})
         write('models/block/%s_shelf_inventory.json' % w, {'parent': NS + ':block/template_shelf_inventory',
@@ -1128,6 +1136,7 @@ def main():
     gen_ocean_ruins()
     gen_trail_ruins()
     gen_camps()
+    gen_variations()
     gen_springs()
     gen_boats_pots()
     gen_recipes()
@@ -1177,7 +1186,7 @@ item.honeycomb.wax_on item.axe.wax_off item.axe.scrape item.axe.strip
 block.sign.waxed_interact_fail block.hanging_sign.waxed_interact_fail
 entity.glow_item_frame.add_item entity.glow_item_frame.remove_item entity.glow_item_frame.rotate_item
 entity.glow_item_frame.break entity.glow_item_frame.place
-block.firefly_bush.idle block.eyeblossom.open block.eyeblossom.close block.cake.add_candle
+block.firefly_bush.idle block.eyeblossom.open block.eyeblossom.close block.straw_bed.break_leave block.cake.add_candle
 """.split()
 
 # набори звуків 26.4 для блоків, яких не покривають правила sound_set(): узято з байткоду net.minecraft.world.level.block.Blocks
@@ -1192,7 +1201,10 @@ SOUND_SETS_26 = {
     'small_amethyst_bud': 'small_amethyst_bud', 'medium_amethyst_bud': 'medium_amethyst_bud',
     'large_amethyst_bud': 'large_amethyst_bud', 'amethyst_cluster': 'amethyst_cluster', 'tinted_glass': 'glass',
     'ochre_froglight': 'froglight', 'verdant_froglight': 'froglight', 'pearlescent_froglight': 'froglight',
-    'white_wool_stairs': 'wool', 'snow_bricks': 'snow', 'snow_brick_stairs': 'snow', 'snow_brick_slab': 'snow', 'snow_brick_wall': 'snow',
+    'straw_bed': 'straw_bed', 'smooth_basalt': 'basalt', 'cracked_nether_bricks': 'nether_bricks', 'chiseled_nether_bricks': 'nether_bricks',
+    'red_nether_brick_stairs': 'nether_bricks', 'red_nether_brick_slab': 'nether_bricks', 'chiseled_packed_ice': 'packed_ice',
+    **{'packed_ice_brick' + k: 'packed_ice' for k in ('s', '_stairs', '_slab', '_wall')},
+    'snow_bricks': 'snow', 'snow_brick_stairs': 'snow', 'snow_brick_slab': 'snow', 'snow_brick_wall': 'snow',
     'lectern': 'wood', 'deepslate': 'deepslate', 'cobbled_deepslate': 'deepslate',
     'polished_deepslate': 'polished_deepslate', 'deepslate_bricks': 'deepslate_bricks',
     'cracked_deepslate_bricks': 'deepslate_bricks', 'deepslate_tiles': 'deepslate_tiles',
@@ -1259,9 +1271,12 @@ def sound_set(name):
     if 'copper' in n or n == 'lightning_rod':
         return 'copper'
     if n.endswith('hanging_sign'):  # у 26.4 — з WoodType.hangingSignSoundType()
-        return {'cherry': 'cherry_wood_hanging_sign', 'bamboo': 'bamboo_wood_hanging_sign'}.get(n.split('_')[0], 'hanging_sign')
+        return {'cherry': 'cherry_wood_hanging_sign', 'bamboo': 'bamboo_wood_hanging_sign',
+                'crimson': 'nether_wood_hanging_sign', 'warped': 'nether_wood_hanging_sign'}.get(n.split('_')[0], 'hanging_sign')
     if n.endswith('_shelf'):
         return 'shelf'
+    if n.endswith(('_wool_stairs', '_wool_slab')):
+        return 'wool'
     for w in SOUND_WOODS:  # таблички, кнопки, двері тощо: звук породи (BlockSetType / WoodType)
         if n.startswith(w + '_') or n.startswith('stripped_' + w + '_'):
             return {'cherry': 'cherry_wood', 'bamboo': 'bamboo_wood'}.get(w, 'wood')
@@ -1663,7 +1678,7 @@ def gen_snow_glow():
     EN['%s.hanging_sign.edit' % NS] = 'Edit Hanging Sign Message'
     UK['%s.hanging_sign.edit' % NS] = 'Редагування висячої таблички'
     os.makedirs(os.path.join(OUT, 'textures', 'gui', 'hanging_signs'), exist_ok=True)
-    for w in ('oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'bamboo', 'cherry', 'mangrove', 'pale_oak', 'poplar'):
+    for w in ('oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'bamboo', 'cherry', 'mangrove', 'pale_oak', 'poplar', 'crimson', 'warped'):
         shutil.copyfile(os.path.join(MC, 'textures', 'gui', 'hanging_signs', w + '.png'),
                         os.path.join(OUT, 'textures', 'gui', 'hanging_signs', w + '.png'))
 
@@ -1978,7 +1993,7 @@ def gen_trail_ruins():
         nbt_write(os.path.join(out, piece + '.nbt'), {'size': s['size'], 'palette': palette, 'blocks': blocks, 'joints': joints})
 
 
-CAMP_LOOT = {'cobweb': 'web', 'white_cushion': 'carpet', 'straw_bed': 'hay_block', 'white_candle': NS + ':white_candle',
+CAMP_LOOT = {'cobweb': 'web', 'white_cushion': 'carpet', 'straw_bed': NS + ':straw_bed', 'white_candle': NS + ':white_candle',
              'lead': 'lead', 'spyglass': NS + ':spyglass'}
 # предмети 26.4, яких у 1.12 немає й нічим замінити
 CAMP_LOOT_SKIP = re.compile(r'bundle|copper_|iron_spear|\w+_map$')
@@ -2008,7 +2023,7 @@ def camp_block(name, props):
         return e(old[name])
     table = {'dirt': ('dirt', {'variant': 'dirt'}), 'stone': ('stone', {'variant': 'stone'}), 'oak_planks': ('planks', {'variant': 'oak'}),
              'chest': ('chest', {'facing': props.get('facing')}), 'oxidized_copper_chest': ('chest', {'facing': props.get('facing')}),
-             'straw_bed': ('bed', {'facing': props.get('facing'), 'part': props.get('part'), 'occupied': 'false'}),
+             'straw_bed': (NS + ':straw_bed', {'facing': props.get('facing'), 'part': props.get('part'), 'occupied': 'false'}),
              'mossy_cobblestone_wall': ('cobblestone_wall', {'variant': 'mossy_cobblestone'}), 'hay_block': ('hay_block', {'axis': 'y'}),
              'pumpkin': ('pumpkin', None), 'water_cauldron': ('cauldron', {'level': props.get('level')}),
              'farmland': ('farmland', {'moisture': props.get('moisture')}), 'water': ('water', {'level': '0'}),
@@ -2086,10 +2101,124 @@ def gen_camps():
                 r = pool['rolls']
                 pools.append({'name': 'camp%d' % i, 'rolls': r if isinstance(r, int) else {'min': r['min'], 'max': r['max']}, 'entries': entries})
         write('loot_tables/chests/%s.json' % t.split('/')[1], {'pools': pools})
-    wool = 'minecraft:blocks/wool_colored_white'
-    gen_stairs('white_wool_stairs', wool, wool, wool)
-    shaped('white_wool_stairs', ['X  ', 'XX ', 'XXX'], {'X': ('minecraft:wool', 0)}, NS + ':white_wool_stairs', 4)
-    name('white_wool_stairs', 'White Wool Stairs', 'Сходи з білої вовни')
+
+
+# назва -> (вид, текстури 1.12 або 26.4: верх, бік, низ, інгредієнт). Блоки 26.4, яких немає ні в 1.12, ні у Future MC
+_B = 'minecraft:blocks/'
+VARIATIONS = [
+    ('stone', 'stairs', _B + 'stone', ('minecraft:stone', 0)),
+    ('diorite', 'stairs', _B + 'stone_diorite', ('minecraft:stone', 3)),
+    ('polished_diorite', 'stairs', _B + 'stone_diorite_smooth', ('minecraft:stone', 4)),
+    ('andesite', 'stairs', _B + 'stone_andesite', ('minecraft:stone', 5)),
+    ('polished_andesite', 'stairs', _B + 'stone_andesite_smooth', ('minecraft:stone', 6)),
+    ('mossy_cobblestone', 'stairs', _B + 'cobblestone_mossy', ('minecraft:mossy_cobblestone', None)),
+    ('mossy_stone_brick', 'stairs', _B + 'stonebrick_mossy', ('minecraft:stonebrick', 1)),
+    ('prismarine', 'stairs', _B + 'prismarine_rough', ('minecraft:prismarine', 0)),
+    ('prismarine_brick', 'stairs', _B + 'prismarine_bricks', ('minecraft:prismarine', 1)),
+    ('dark_prismarine', 'stairs', _B + 'prismarine_dark', ('minecraft:prismarine', 2)),
+    ('end_stone_brick', 'stairs slab', _B + 'end_bricks', ('minecraft:end_bricks', None)),
+    ('red_nether_brick', 'stairs slab', _B + 'red_nether_brick', ('minecraft:red_nether_brick', None)),
+    ('smooth_quartz', 'stairs slab', _B + 'quartz_block_bottom', ('futuremc:smooth_quartz', 0)),
+    ('smooth_sandstone', 'stairs', _B + 'sandstone_top', ('futuremc:smooth_sandstone', 0)),
+    ('smooth_red_sandstone', 'stairs', _B + 'red_sandstone_top', ('futuremc:smooth_red_sandstone', 0)),
+    ('cut_sandstone', 'slab', (_B + 'sandstone_top', _B + 'sandstone_smooth'), ('minecraft:sandstone', 2)),
+    ('cut_red_sandstone', 'slab', (_B + 'red_sandstone_top', _B + 'red_sandstone_smooth'), ('minecraft:red_sandstone', 2)),
+]
+
+
+def gen_variations():
+    """Сходи, плити й стіни, яких бракує 1.12 і Future MC, та солом'яне ліжко. Назви — з мовних файлів 26.4."""
+    S = NS + ':'
+    global ASSET_INDEX
+    ASSET_INDEX = json.load(open(os.path.join(ASSETS, 'indexes', '36.json')))['objects']
+    en26 = json.load(open(os.path.join(MC, 'lang', 'en_us.json'), encoding='utf-8'))
+    uk26 = json.load(open(_asset('minecraft/lang/uk_ua.json'), encoding='utf-8'))
+    named = lambda n, item=False: name(n, en26['block.minecraft.' + n], uk26['block.minecraft.' + n], item)
+
+    def variant(base, kinds, texture, source):
+        top, side = texture if isinstance(texture, tuple) else (texture, texture)
+        for kind in kinds.split():
+            n = '%s_%s' % (base, kind)
+            if kind == 'stairs':
+                gen_stairs(n, top, side, top)
+                shaped(n, ['X  ', 'XX ', 'XXX'], {'X': source}, S + n, 4)
+            elif kind == 'slab':
+                write('models/block/%s_double.json' % n, {'parent': 'block/cube_column', 'textures': {'end': top, 'side': side}})
+                gen_slab(n, top, side, top, n + '_double')
+                shaped(n, ['XXX'], {'X': source}, S + n, 6)
+            else:
+                gen_wall(n, side)
+                shaped(n, ['XXX', 'XXX'], {'X': source}, S + n, 6)
+            if source[0].startswith('futuremc:'):
+                RECIPES[n]['conditions'] = [{'type': 'minecraft:item_exists', 'item': source[0]}]
+            named(n)
+
+    for v in VARIATIONS:
+        variant(*v)
+    for i, c in enumerate(COLORS):
+        old = 'silver' if c == 'light_gray' else c
+        variant(c + '_wool', 'stairs slab', _B + 'wool_colored_' + old, ('minecraft:wool', i))
+        variant(c + '_concrete', 'stairs slab', _B + 'concrete_' + old, ('minecraft:concrete', i))
+        dye = 'ore:dye' + ''.join(w.capitalize() for w in c.split('_'))
+        for kind in ('stairs', 'slab'):  # перефарбувати, як у 26.4
+            RECIPES['dye_%s_wool_%s' % (c, kind)] = {
+                'type': 'minecraft:crafting_shapeless', 'group': NS + ':wool_' + kind,
+                'ingredients': [ing(dye), [{'item': '%s%s_wool_%s' % (S, o, kind)} for o in COLORS if o != c]],
+                'result': {'item': '%s%s_wool_%s' % (S, c, kind), 'count': 1}}
+    for n in ('cracked_nether_bricks', 'chiseled_nether_bricks', 'quartz_bricks', 'smooth_basalt', 'packed_ice_bricks', 'chiseled_packed_ice'):
+        write('models/block/%s.json' % n, {'parent': 'block/cube_all', 'textures': {'all': btex(n)}})
+        blockstate(n, {'variants': {'normal': {'model': m(n)}}})
+        item_parent(n, n)
+        named(n)
+    variant('packed_ice_brick', 'stairs slab wall', btex('packed_ice_bricks'), (S + 'packed_ice_bricks', None))
+    shaped('packed_ice_bricks', ['##', '##'], {'#': 'minecraft:packed_ice'}, S + 'packed_ice_bricks', 4)
+    shaped('chiseled_packed_ice', ['#', '#'], {'#': S + 'packed_ice_brick_slab'}, S + 'chiseled_packed_ice')
+    shaped('quartz_bricks', ['##', '##'], {'#': ('minecraft:quartz_block', 0)}, S + 'quartz_bricks', 4)
+    shaped('chiseled_nether_bricks', ['#', '#'], {'#': ('minecraft:stone_slab', 6)}, S + 'chiseled_nether_bricks')
+
+    # --- солом'яне ліжко ---
+    port_block_model('straw_bed_head')
+    port_block_model('straw_bed_foot')
+    blockstate('straw_bed', {'variants': {
+        'facing=%s,part=%s' % (f, p): dict({'model': m('straw_bed_' + p)}, **({'y': y} if y else {}))
+        for f, y in (('south', 0), ('west', 90), ('north', 180), ('east', 270)) for p in ('head', 'foot')}})
+    # предмет 26.4 складено з двох моделей, повернутих на 180°; тут — одна модель, зсунута на блок до -z,
+    # бо елементи 1.12 не можуть виходити за 32
+    head, foot = load('models/block/straw_bed_head.json'), load('models/block/straw_bed_foot.json')
+    elements = []
+    for part, dz in ((head, 0), (foot, 16)):
+        for e in part['elements']:
+            e = fix_element(e)
+            if 'rotation' in e:
+                raise SystemExit('Солом’яне ліжко: повернутий елемент')
+            a, b = e['from'], e['to']
+            e['from'], e['to'] = [16 - b[0], a[1], dz - b[2]], [16 - a[0], b[1], dz - a[2]]
+            faces = {}
+            for k, f in e['faces'].items():
+                f = {x: y for x, y in f.items() if x != 'cullface'}
+                if k in ('up', 'down'):
+                    f['rotation'] = (f.get('rotation', 0) + 180) % 360
+                    if not f['rotation']:
+                        del f['rotation']
+                faces[FACE_ROT[180].get(k, k)] = f
+            e['faces'] = faces
+            elements.append(e)
+    display = {}
+    for k, d in foot['display'].items():
+        if k == 'on_shelf':
+            continue
+        rx, ry, rz = (math.radians(v) for v in d.get('rotation', (0, 0, 0)))
+        scale = d.get('scale', (1, 1, 1))
+        x, y, z = 0.0, 0.0, 16.0 * scale[2]  # повертаємо зсув на блок: спершу масштаб, потім поворот Z, Y, X
+        x, y = x * math.cos(rz) - y * math.sin(rz), x * math.sin(rz) + y * math.cos(rz)
+        x, z = x * math.cos(ry) + z * math.sin(ry), -x * math.sin(ry) + z * math.cos(ry)
+        y, z = y * math.cos(rx) - z * math.sin(rx), y * math.sin(rx) + z * math.cos(rx)
+        t = d.get('translation', (0, 0, 0))
+        display[k] = dict(d, translation=[round(t[0] + x, 3), round(t[1] + y, 3), round(t[2] + z, 3)])
+    write('models/item/straw_bed.json', {'textures': {k: tex(v) for k, v in foot['textures'].items()}, 'elements': elements, 'display': display})
+    shaped('straw_bed', ['XXX'], {'X': 'minecraft:hay_block'}, S + 'straw_bed', 4)
+    named('straw_bed')
+    named('straw_bed', item=True)
 
 
 def gen_recipes():
@@ -2263,6 +2392,11 @@ def gen_recipes():
         if w != 'oak':
             shaped(w + '_button', ['#'], {'#': pl}, S + w + '_button')
             shaped(w + '_pressure_plate', ['##'], {'#': pl}, S + w + '_pressure_plate')
+    for w in NETHER:
+        shaped(w + '_hanging_sign', ['X X', '###', '###'], {'#': LOGS[w], 'X': ('minecraft:iron_nugget', None)}, S + w + '_hanging_sign', 6)
+        shaped(w + '_shelf', ['###', '   ', '###'], {'#': LOGS[w]}, S + w + '_shelf', 6)
+        for k in ('_hanging_sign', '_shelf'):
+            RECIPES[w + k]['conditions'] = [{'type': 'minecraft:item_exists', 'item': LOGS[w][0]}]
     shaped('chiseled_bookshelf', ['###', 'XXX', '###'], {'#': 'ore:plankWood', 'X': 'ore:slabWood'},
            S + 'chiseled_bookshelf')
 
@@ -2348,11 +2482,16 @@ WOOD_NAMES = {
     'mangrove': ('Mangrove', 'Мангрова', 'Мангровий', 'Мангрова'),
     'pale_oak': ('Pale Oak', 'Блідо-дубова', 'Блідо-дубовий', 'Блідо-дубова'),
     'poplar': ('Poplar', 'Тополева', 'Тополевий', 'Тополева'),
+    'crimson': ('Crimson', 'Багряна', 'Багряний', 'Багряна'),
+    'warped': ('Warped', 'Химерна', 'Химерний', 'Химерна'),
 }
 
 
 # HEI/JEI: сторінки «Інформація» (compat/HeiPlugin) — механіки, яких не видно з рецептів (англ., укр.)
 HEI_LANG = {
+    'straw_bed': (
+        'A bed for one night: it falls apart as soon as you get up and does not set your spawn point. In the Nether and the End it simply breaks, without exploding.',
+        'Ліжко на одну ніч: щойно встанеш, воно розсипається, а точку відродження не змінює. У Незері й Енді просто ламається, без вибуху.'),
     'sulfur': (
         'Found in sulfur caves, where the stone is banded with sulfur and cinnabar. A sulfur spring with a geyser on the surface means that such caves are below.',
         'Трапляється в сірчаних печерах, де камінь поділено на смуги сірки й кіновару. Сірчане джерело з гейзером на поверхні видає, що такі печери просто під ним.'),
@@ -2885,14 +3024,15 @@ def gen_lang():
     name('pointed_dripstone', 'Pointed Dripstone', 'Загострений крапельний камінь')
     name('bamboo_door', 'Bamboo Door', 'Бамбукові двері', item=True)
     for w, (en, uk_f, uk_m, uk_pl) in WOOD_NAMES.items():
-        name(w + '_sign', en + ' Sign', uk_f + ' табличка', item=True)
-        name(w + '_sign', en + ' Sign', uk_f + ' табличка')
-        name(w + '_wall_sign', en + ' Sign', uk_f + ' табличка')
+        if w not in NETHER:
+            name(w + '_sign', en + ' Sign', uk_f + ' табличка', item=True)
+            name(w + '_sign', en + ' Sign', uk_f + ' табличка')
+            name(w + '_wall_sign', en + ' Sign', uk_f + ' табличка')
         name(w + '_hanging_sign', en + ' Hanging Sign', uk_f + ' висяча табличка', item=True)
         name(w + '_hanging_sign', en + ' Hanging Sign', uk_f + ' висяча табличка')
         name(w + '_wall_hanging_sign', en + ' Hanging Sign', uk_f + ' висяча табличка')
         name(w + '_shelf', en + ' Shelf', uk_f + ' полиця')
-        if w != 'oak':
+        if w != 'oak' and w not in NETHER:
             name(w + '_button', en + ' Button', uk_f + ' кнопка')
             name(w + '_pressure_plate', en + ' Pressure Plate', uk_f + ' натискна плита')
     tree_uk = {'cherry': ('вишневі', 'вишневий', 'вишнева', 'вишневої', 'Вишня'),

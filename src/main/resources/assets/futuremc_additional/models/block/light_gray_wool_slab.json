@@ -1,0 +1,9 @@
+{
+  "parent": "block/half_slab",
+  "textures": {
+    "bottom": "minecraft:blocks/wool_colored_silver",
+    "top": "minecraft:blocks/wool_colored_silver",
+    "side": "minecraft:blocks/wool_colored_silver",
+    "particle": "minecraft:blocks/wool_colored_silver"
+  }
+}

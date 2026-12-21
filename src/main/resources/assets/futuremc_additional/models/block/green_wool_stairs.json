@@ -1,0 +1,9 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "minecraft:blocks/wool_colored_green",
+    "top": "minecraft:blocks/wool_colored_green",
+    "side": "minecraft:blocks/wool_colored_green",
+    "particle": "minecraft:blocks/wool_colored_green"
+  }
+}

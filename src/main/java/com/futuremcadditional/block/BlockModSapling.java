@@ -87,7 +87,7 @@ public class BlockModSapling extends BlockBush implements IGrowable {
         if (state.getValue(STAGE) == 0) {
             world.setBlockState(pos, state.withProperty(STAGE, 1), 4);
         } else if (TerrainGen.saplingGrowTree(world, rand, pos)) {
-            ModTrees.grow(this.type, this, world, pos, rand);
+            ModTrees.growFromSapling(this.type, this, world, pos, rand);
         }
     }
 }

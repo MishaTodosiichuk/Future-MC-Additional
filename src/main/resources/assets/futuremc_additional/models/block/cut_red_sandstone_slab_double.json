@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "minecraft:blocks/red_sandstone_top",
+    "side": "minecraft:blocks/red_sandstone_smooth"
+  }
+}

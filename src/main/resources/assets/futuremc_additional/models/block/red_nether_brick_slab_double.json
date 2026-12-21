@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "minecraft:blocks/red_nether_brick",
+    "side": "minecraft:blocks/red_nether_brick"
+  }
+}

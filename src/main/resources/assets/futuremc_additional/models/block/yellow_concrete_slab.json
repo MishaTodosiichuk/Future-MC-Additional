@@ -1,0 +1,9 @@
+{
+  "parent": "block/half_slab",
+  "textures": {
+    "bottom": "minecraft:blocks/concrete_yellow",
+    "top": "minecraft:blocks/concrete_yellow",
+    "side": "minecraft:blocks/concrete_yellow",
+    "particle": "minecraft:blocks/concrete_yellow"
+  }
+}

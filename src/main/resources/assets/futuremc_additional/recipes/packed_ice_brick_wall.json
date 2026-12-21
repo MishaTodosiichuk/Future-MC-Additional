@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "futuremc_additional:packed_ice_bricks"
+    }
+  },
+  "result": {
+    "item": "futuremc_additional:packed_ice_brick_wall",
+    "count": 6
+  }
+}

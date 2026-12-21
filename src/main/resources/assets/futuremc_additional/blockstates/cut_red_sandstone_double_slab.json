@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=default": {
+      "model": "futuremc_additional:cut_red_sandstone_slab_double"
+    }
+  }
+}

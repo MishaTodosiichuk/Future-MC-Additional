@@ -20,6 +20,22 @@ public final class ModTrees {
     private ModTrees() {
     }
 
+    /**
+     * Прапорці для колод і листя: під час генерації світу — 2, без сповіщення сусідів, як у ванільних деревах (так
+     * удвічі швидше); саджанець, що виріс у гравця, — 3. Лише потік сервера.
+     */
+    private static int flags = 2;
+
+    /** Дерево з саджанця: сусіди (вода, редстоун) дізнаються про нові блоки. */
+    public static void growFromSapling(Type type, Block sapling, World world, BlockPos pos, Random rand) {
+        flags = 3;
+        try {
+            grow(type, sapling, world, pos, rand);
+        } finally {
+            flags = 2;
+        }
+    }
+
     public static void grow(Type type, Block sapling, World world, BlockPos pos, Random rand) {
         if (!world.isAreaLoaded(pos, 8)) {
             return; // інакше крона на межі підвантажила б (чи навіть згенерувала) сусідній чанк
@@ -49,7 +65,7 @@ public final class ModTrees {
 
     private static void setLog(World world, BlockPos p, IBlockState log, Block sapling) {
         if (free(world, p, sapling)) {
-            world.setBlockState(p, log, 3);
+            world.setBlockState(p, log, flags);
         }
     }
 
@@ -61,7 +77,7 @@ public final class ModTrees {
         IBlockState s = world.getBlockState(p);
         if (world.isAirBlock(p) || (s.getBlock().isReplaceable(world, p) && s.getMaterial() != Material.WATER)) {
             world.setBlockState(p, leaf.getDefaultState()
-                    .withProperty(BlockLeaves.DECAYABLE, true).withProperty(BlockLeaves.CHECK_DECAY, false), 3);
+                    .withProperty(BlockLeaves.DECAYABLE, true).withProperty(BlockLeaves.CHECK_DECAY, false), flags);
         }
     }
 

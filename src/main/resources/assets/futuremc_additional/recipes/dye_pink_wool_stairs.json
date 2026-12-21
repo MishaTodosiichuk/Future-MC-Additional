@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "futuremc_additional:wool_stairs",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "dyePink"
+    },
+    [
+      {
+        "item": "futuremc_additional:white_wool_stairs"
+      },
+      {
+        "item": "futuremc_additional:orange_wool_stairs"
+      },
+      {
+        "item": "futuremc_additional:magenta_wool_stairs"
+      },
+      {
+        "item": "futuremc_additional:light_blue_wool_stairs"
+      },
+      {
+        "item": "futuremc_additional:yellow_wool_stairs"
+      },
+      {
+        "item": "futuremc_additional:lime_wool_stairs"
+      },
+      {
+        "item": "futuremc_additional:gray_wool_stairs"
+      },
+      {
+        "item": "futuremc_additional:light_gray_wool_stairs"
+      },
+      {
+        "item": "futuremc_additional:cyan_wool_stairs"
+      },
+      {
+        "item": "futuremc_additional:purple_wool_stairs"
+      },
+      {
+        "item": "futuremc_additional:blue_wool_stairs"
+      },
+      {
+        "item": "futuremc_additional:brown_wool_stairs"
+      },
+      {
+        "item": "futuremc_additional:green_wool_stairs"
+      },
+      {
+        "item": "futuremc_additional:red_wool_stairs"
+      },
+      {
+        "item": "futuremc_additional:black_wool_stairs"
+      }
+    ]
+  ],
+  "result": {
+    "item": "futuremc_additional:pink_wool_stairs",
+    "count": 1
+  }
+}

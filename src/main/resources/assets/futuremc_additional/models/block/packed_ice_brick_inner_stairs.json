@@ -1,0 +1,9 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "futuremc_additional:blocks/packed_ice_bricks",
+    "top": "futuremc_additional:blocks/packed_ice_bricks",
+    "side": "futuremc_additional:blocks/packed_ice_bricks",
+    "particle": "futuremc_additional:blocks/packed_ice_bricks"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "minecraft:blocks/concrete_green",
+    "side": "minecraft:blocks/concrete_green"
+  }
+}
