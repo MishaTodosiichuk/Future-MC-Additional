@@ -2364,6 +2364,11 @@ COMPAT_LANG = {
 
 # екран налаштувань у грі: назва й підказка кожного параметра ModConfig (англ. назва, англ. підказка, укр., укр.)
 CONFIG_LANG = {
+    'cherryGrovesShare': (
+        'Cherry groves: share, %',
+        'How much of the extreme hills the cherry groves cover, in percent. New chunks only.',
+        'Вишневі гаї: частка, %',
+        'Яку частину гір займають вишневі гаї, у відсотках. Лише нові чанки.'),
     'sulfurCavesShare': (
         'Sulfur caves share',
         'Percent of the world with sulfur caves. New chunks only.',
@@ -2426,9 +2431,9 @@ CONFIG_LANG = {
         "Яка частина океанів тепла (коралові рифи, руїни з пісковику замість кам'яних), у відсотках. Лише нові чанки."),
     'grovesShare': (
         'Groves: share of the biome, %',
-        'How much of a suitable biome the cherry and mangrove groves cover, in percent. New chunks only.',
+        'How much of the swamps the mangrove groves cover, in percent. New chunks only.',
         'Гаї: частка біому, %',
-        'Яку частину відповідного біому займають вишневі й мангрові гаї, у відсотках. Лише нові чанки.'),
+        'Яку частину боліт займають мангрові гаї, у відсотках. Лише нові чанки.'),
     'poplarGroves': (
         'Poplar groves',
         'Sparse poplar groves with leaf litter and fallen trees in plains, like the dappled forest of 26.x. New chunks only.',
@@ -2451,9 +2456,9 @@ CONFIG_LANG = {
         'Ламінарія й морська трава в океанах. Лише нові чанки.'),
     'coralReefs': (
         'Coral reefs',
-        'Coral reefs and sea pickles in some parts of oceans (1.12 has no warm ocean biome). New chunks only.',
+        'Coral reefs and sea pickles in some parts of oceans, away from snowy biomes (1.12 has no warm ocean biome). New chunks only.',
         'Коралові рифи',
-        'Коралові рифи й морські огірки на окремих ділянках океанів (теплого океану в 1.12 немає). Лише нові чанки.'),
+        'Коралові рифи й морські огірки на окремих ділянках океанів, подалі від снігових біомів (теплого океану в 1.12 немає). Лише нові чанки.'),
     'cherryGroves': (
         'Cherry groves',
         'Cherry groves in extreme hills. New chunks only.',

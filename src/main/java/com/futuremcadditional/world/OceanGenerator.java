@@ -42,7 +42,25 @@ public final class OceanGenerator {
 
     /** Наскільки тепла ця ділянка океану: > 0 — риф. */
     private static double warmth(World world, BlockPos pos) {
-        return WARM.above(world, pos, ModConfig.coralReefsShare);
+        double warm = WARM.above(world, pos, ModConfig.coralReefsShare);
+        return warm > 0.0D && nearSnow(world, pos) ? 0.0D : warm;
+    }
+
+    /**
+     * Чи є снігові біоми ближче ніж за 200 блоків. Океан у 1.12 один на всі широти, тож про холод судимо з берегів.
+     * Питаємо генератор біомів, а не світ: чанки при цьому не завантажуються.
+     */
+    private static boolean nearSnow(World world, BlockPos pos) {
+        for (int r = 0; r <= 192; r += 64) {
+            for (int i = 0; i < (r == 0 ? 1 : 8); i++) {
+                double a = Math.PI * i / 4.0D;
+                BlockPos p = pos.add((int) (Math.cos(a) * r), 0, (int) (Math.sin(a) * r));
+                if (isFrozen(world.getBiomeProvider().getBiome(p, Biomes.PLAINS))) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     static boolean isOcean(Biome biome) {
@@ -55,7 +73,7 @@ public final class OceanGenerator {
     }
 
     private static boolean isFrozen(Biome biome) {
-        return biome == Biomes.FROZEN_OCEAN || biome.isSnowyBiome();
+        return biome == Biomes.FROZEN_OCEAN || biome.isSnowyBiome() || biome.getDefaultTemperature() < 0.15F;
     }
 
     @SubscribeEvent(priority = EventPriority.LOW) // після руїн (OceanRuins)

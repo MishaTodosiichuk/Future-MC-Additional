@@ -109,10 +109,10 @@ public class ModConfig {
     @Config.LangKey("futuremc_additional.config.oceanPlants")
     public static boolean oceanPlants = true;
 
-    @Config.Comment({ "Coral reefs and sea pickles in some parts of oceans (1.12 has no warm ocean biome).",
+    @Config.Comment({ "Coral reefs and sea pickles in some parts of oceans, away from snowy biomes (1.12 has no warm ocean biome).",
             "Affects new chunks only.",
             "",
-            "Коралові рифи й морські огірки на окремих ділянках океанів (теплого океану в 1.12 немає).",
+            "Коралові рифи й морські огірки на окремих ділянках океанів, подалі від снігових біомів (теплого океану в 1.12 немає).",
             "Діє лише на нові чанки." })
     @Config.LangKey("futuremc_additional.config.coralReefs")
     public static boolean coralReefs = true;
@@ -165,10 +165,10 @@ public class ModConfig {
     @Config.LangKey("futuremc_additional.config.poplarGroves")
     public static boolean poplarGroves = true;
 
-    @Config.Comment({ "How much of a suitable biome the cherry and mangrove groves cover, in percent.",
+    @Config.Comment({ "How much of the swamps the mangrove groves cover, in percent.",
             "Affects new chunks only.",
             "",
-            "Яку частину відповідного біому займають вишневі й мангрові гаї, у відсотках.",
+            "Яку частину боліт займають мангрові гаї, у відсотках.",
             "Діє лише на нові чанки." })
     @Config.LangKey("futuremc_additional.config.grovesShare")
     @Config.RangeInt(min = 0, max = 100)
@@ -181,7 +181,7 @@ public class ModConfig {
             "Діє лише на нові чанки." })
     @Config.LangKey("futuremc_additional.config.coralReefsShare")
     @Config.RangeInt(min = 0, max = 100)
-    public static int coralReefsShare = 26;
+    public static int coralReefsShare = 10;
 
     @Config.Comment({ "Amount of kelp and seagrass in percent of the 26.x amount.",
             "Affects new chunks only.",
@@ -277,6 +277,15 @@ public class ModConfig {
     @Config.LangKey("futuremc_additional.config.sulfurCavesShare")
     @Config.RangeInt(min = 1, max = 50)
     public static int sulfurCavesShare = 4;
+
+    @Config.Comment({ "How much of the extreme hills the cherry groves cover, in percent.",
+            "Affects new chunks only.",
+            "",
+            "Яку частину гір займають вишневі гаї, у відсотках.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.cherryGrovesShare")
+    @Config.RangeInt(min = 0, max = 100)
+    public static int cherryGrovesShare = 8;
 
     @Mod.EventBusSubscriber(modid = FutureMCAdditional.MODID)
     public static class Sync {

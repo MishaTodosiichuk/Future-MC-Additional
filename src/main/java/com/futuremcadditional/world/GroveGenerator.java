@@ -75,7 +75,8 @@ public final class GroveGenerator {
             return grove; // біом уже визначив, де гай
         }
         double above = grove == Grove.POPLAR ? POPLAR_AREA.above(world, pos, ModConfig.poplarGrovesShare)
-                : AREA.above(world, pos, grove == Grove.PALE_OAK ? ModConfig.paleGardensShare : ModConfig.grovesShare);
+                : AREA.above(world, pos, grove == Grove.PALE_OAK ? ModConfig.paleGardensShare
+                        : grove == Grove.CHERRY ? ModConfig.cherryGrovesShare : ModConfig.grovesShare);
         return above > 0.0D ? grove : null;
     }
 
