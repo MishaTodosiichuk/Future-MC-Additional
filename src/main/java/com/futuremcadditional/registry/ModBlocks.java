@@ -380,7 +380,7 @@ public final class ModBlocks {
     }
 
     // ================= сірка й кіновар (26.x) =================
-    public static final Block SULFUR = stone(new ModBlock(Material.ROCK, MapColor.YELLOW, SoundType.STONE), "sulfur", 1.5F, 6.0F);
+    public static final Block SULFUR = stone(new com.futuremcadditional.block.BlockDeepStone(MapColor.YELLOW), "sulfur", 1.5F, 6.0F);
     public static final Block POLISHED_SULFUR = stone(new ModBlock(Material.ROCK, MapColor.YELLOW, SoundType.STONE), "polished_sulfur", 1.5F, 6.0F);
     public static final Block SULFUR_BRICKS = stone(new ModBlock(Material.ROCK, MapColor.YELLOW, SoundType.STONE), "sulfur_bricks", 1.5F, 6.0F);
     public static final Block CHISELED_SULFUR = stone(new ModBlock(Material.ROCK, MapColor.YELLOW, SoundType.STONE), "chiseled_sulfur", 1.5F, 6.0F);
@@ -393,7 +393,7 @@ public final class ModBlocks {
     public static final Block SULFUR_BRICK_STAIRS = stone(new ModStairs(SULFUR_BRICKS.getDefaultState()), "sulfur_brick_stairs", 1.5F, 6.0F);
     public static final Block SULFUR_BRICK_SLAB = stoneSlab("sulfur_brick_slab", 1.5F, 6.0F);
     public static final Block SULFUR_BRICK_WALL = stone(new ModWall(SULFUR_BRICKS), "sulfur_brick_wall", 1.5F, 6.0F);
-    public static final Block CINNABAR = stone(new ModBlock(Material.ROCK, MapColor.RED, SoundType.STONE), "cinnabar", 1.5F, 6.0F);
+    public static final Block CINNABAR = stone(new com.futuremcadditional.block.BlockDeepStone(MapColor.RED), "cinnabar", 1.5F, 6.0F);
     public static final Block POLISHED_CINNABAR = stone(new ModBlock(Material.ROCK, MapColor.RED, SoundType.STONE), "polished_cinnabar", 1.5F, 6.0F);
     public static final Block CINNABAR_BRICKS = stone(new ModBlock(Material.ROCK, MapColor.RED, SoundType.STONE), "cinnabar_bricks", 1.5F, 6.0F);
     public static final Block CHISELED_CINNABAR = stone(new ModBlock(Material.ROCK, MapColor.RED, SoundType.STONE), "chiseled_cinnabar", 1.5F, 6.0F);
