@@ -51,6 +51,9 @@ public final class DryFoliageColor implements IResourceManagerReloadListener {
             return this.lookup(0.5D, 1.0D);
         }
         Biome b = world.getBiome(pos);
+        if (b == com.futuremcadditional.world.BiomeDappledForest.INSTANCE) {
+            return 0x8C3A04;
+        }
         return this.lookup(b.getTemperature(pos), b.getRainfall());
     }
 }

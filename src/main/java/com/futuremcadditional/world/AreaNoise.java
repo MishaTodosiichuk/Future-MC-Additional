@@ -25,9 +25,9 @@ final class AreaNoise {
         this.scale = scale;
     }
 
-    private synchronized NoiseGeneratorPerlin noise(World world) {
-        if (this.noise == null || this.seed != world.getSeed()) {
-            this.seed = world.getSeed();
+    private synchronized NoiseGeneratorPerlin noise(long worldSeed) {
+        if (this.noise == null || this.seed != worldSeed) {
+            this.seed = worldSeed;
             this.noise = new NoiseGeneratorPerlin(new Random(this.seed ^ this.salt), 1);
             double[] v = new double[128 * 128];
             for (int i = 0; i < v.length; i++) {
@@ -40,8 +40,12 @@ final class AreaNoise {
     }
 
     /** Значення шуму над порогом: > 0 — усередині плями. Плями разом займають percent % площі. */
-    synchronized double above(World world, BlockPos pos, int percent) {
-        double value = this.noise(world).getValue(pos.getX() / this.scale, pos.getZ() / this.scale);
+    double above(World world, BlockPos pos, int percent) {
+        return this.above(world.getSeed(), pos.getX(), pos.getZ(), percent);
+    }
+
+    synchronized double above(long worldSeed, int x, int z, int percent) {
+        double value = this.noise(worldSeed).getValue(x / this.scale, z / this.scale);
         if (percent <= 0) {
             return -1.0D;
         }

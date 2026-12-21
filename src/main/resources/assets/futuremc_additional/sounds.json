@@ -6469,6 +6469,40 @@
   ],
   "subtitle": "subtitles.block.generic.footsteps"
  },
+ "block.red_shrub.break": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/red_shrub/break1"
+   },
+   {
+    "name": "futuremc_additional:block/red_shrub/break2"
+   },
+   {
+    "name": "futuremc_additional:block/red_shrub/break3"
+   },
+   {
+    "name": "futuremc_additional:block/red_shrub/break4"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.break"
+ },
+ "block.red_shrub.place": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/red_shrub/place1"
+   },
+   {
+    "name": "futuremc_additional:block/red_shrub/place2"
+   },
+   {
+    "name": "futuremc_additional:block/red_shrub/place3"
+   },
+   {
+    "name": "futuremc_additional:block/red_shrub/place4"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.place"
+ },
  "block.resin.break": {
   "sounds": [
    {

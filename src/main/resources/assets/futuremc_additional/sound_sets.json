@@ -327,6 +327,7 @@
   "red_candle": "candle",
   "red_candle_cake": "wool",
   "red_poplar_leaves": "poplar_leaves",
+  "red_shrub": "red_shrub",
   "resin_block": "resin",
   "resin_brick_slab": "resin_bricks",
   "resin_brick_stairs": "resin_bricks",
@@ -713,6 +714,8 @@
   "block.poplar_leaves.hit",
   "block.poplar_leaves.place",
   "block.poplar_leaves.step",
+  "block.red_shrub.break",
+  "block.red_shrub.place",
   "block.resin.break",
   "block.resin.fall",
   "block.resin.place",
@@ -1232,6 +1235,15 @@
    "pitch": 1.0,
    "place": "block.poplar_leaves.place",
    "step": "block.poplar_leaves.step",
+   "volume": 1.0
+  },
+  "red_shrub": {
+   "break": "block.red_shrub.break",
+   "fall": "empty",
+   "hit": "empty",
+   "pitch": 1.0,
+   "place": "block.red_shrub.place",
+   "step": "empty",
    "volume": 1.0
   },
   "resin": {

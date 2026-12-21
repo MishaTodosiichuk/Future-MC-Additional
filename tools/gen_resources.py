@@ -855,7 +855,7 @@ def main():
         port_variants(c + '_cake', c + '_cake', {'lit'})
 
     # ---------------- рослини 1.17-1.21 ----------------
-    for p_ in ('short_dry_grass', 'tall_dry_grass', 'bush'):
+    for p_ in ('short_dry_grass', 'tall_dry_grass', 'bush', 'red_shrub'):
         port_variants(p_, p_, set())
         item_from_26(p_)
     port_variants('pale_hanging_moss', 'pale_hanging_moss', {'tip'})
@@ -1207,7 +1207,7 @@ SOUND_SETS_26 = {
     'mud_bricks': 'mud_bricks', 'mud_brick_stairs': 'mud_bricks', 'mud_brick_slab': 'mud_bricks',
     'mud_brick_wall': 'mud_bricks', 'resin_clump': 'resin', 'resin_block': 'resin', 'resin_bricks': 'resin_bricks',
     'resin_brick_stairs': 'resin_bricks', 'resin_brick_slab': 'resin_bricks', 'resin_brick_wall': 'resin_bricks',
-    'chiseled_resin_bricks': 'resin_bricks', 'short_dry_grass': 'grass', 'tall_dry_grass': 'grass', 'bush': 'grass',
+    'chiseled_resin_bricks': 'resin_bricks', 'short_dry_grass': 'grass', 'tall_dry_grass': 'grass', 'bush': 'grass', 'red_shrub': 'red_shrub',
     'wildflowers': 'pink_petals', 'pink_petals': 'pink_petals', 'leaf_litter': 'leaf_litter',
     'pale_hanging_moss': 'moss_carpet', 'hanging_roots': 'hanging_roots', 'big_dripleaf': 'big_dripleaf',
     'big_dripleaf_waterlogged': 'big_dripleaf', 'big_dripleaf_stem': 'big_dripleaf',
@@ -2032,6 +2032,7 @@ def gen_recipes():
     # --- рослини (у світі 1.12 їх немає; суху траву й опале листя дає піч, див. ModRecipes) ---
     shaped('tall_dry_grass', ['S', 'S'], {'S': S + 'short_dry_grass'}, S + 'tall_dry_grass')
     shapeless('bush', [('minecraft:tallgrass', 1), ('minecraft:tallgrass', 1), 'ore:treeLeaves'], S + 'bush')
+    shapeless('red_shrub', [S + 'bush', ('minecraft:dye', 1)], S + 'red_shrub')
     shapeless('wildflowers', [('minecraft:yellow_flower', 0), ('minecraft:red_flower', 8)], S + 'wildflowers', 2)
     shapeless('pink_petals', [('minecraft:red_flower', 7)], S + 'pink_petals', 4)
     shapeless('pink_dye_from_pink_petals', [S + 'pink_petals'], 'minecraft:dye', 1, rdata=9)
@@ -2299,6 +2300,11 @@ COMPAT_LANG = {
 
 # екран налаштувань у грі: назва й підказка кожного параметра ModConfig (англ. назва, англ. підказка, укр., укр.)
 CONFIG_LANG = {
+    'dappledForest': (
+        'Dappled forest biome',
+        'Poplar groves are a biome of their own, the dappled forest: orange grass and red shrubs. If off, they are just groves in plains. New chunks only.',
+        'Біом «Плямистий ліс»',
+        'Тополині гаї — окремий біом, плямистий ліс: помаранчева трава й червоні кущі. Якщо вимкнути, це просто гаї на рівнинах. Лише нові чанки.'),
     'poplarGrovesShare': (
         'Poplar groves: share, %',
         'How much of the plains the poplar groves cover, in percent. New chunks only.',
@@ -2600,7 +2606,7 @@ def gen_lang():
             ('chiseled_resin_bricks', 'Chiseled Resin Bricks', 'Точена цегла зі смоли'),
             ('short_dry_grass', 'Short Dry Grass', 'Низька суха трава'),
             ('tall_dry_grass', 'Tall Dry Grass', 'Висока суха трава'),
-            ('bush', 'Bush', 'Кущ'), ('wildflowers', 'Wildflowers', 'Польові квіти'),
+            ('bush', 'Bush', 'Кущ'), ('red_shrub', 'Red Shrub', 'Червоний кущ'), ('wildflowers', 'Wildflowers', 'Польові квіти'),
             ('pink_petals', 'Pink Petals', 'Рожеві пелюстки'),
             ('leaf_litter', 'Leaf Litter', 'Опале листя'),
             ('pale_hanging_moss', 'Pale Hanging Moss', 'Блідий висячий мох'),

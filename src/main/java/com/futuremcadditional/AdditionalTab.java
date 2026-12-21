@@ -102,7 +102,7 @@ public class AdditionalTab extends CreativeTabs {
             }
         }
         for (String n : new String[] { "azalea_leaves", "flowering_azalea_leaves", "azalea", "flowering_azalea",
-                "short_dry_grass", "tall_dry_grass", "bush", "firefly_bush", "wildflowers", "pink_petals", "leaf_litter",
+                "short_dry_grass", "tall_dry_grass", "bush", "red_shrub", "firefly_bush", "wildflowers", "pink_petals", "leaf_litter",
                 "torchflower", "torchflower_seeds", "cactus_flower", "glow_lichen", "glow_berries", "hanging_roots",
                 "small_dripleaf", "big_dripleaf", "shelf_mushroom", "spore_blossom", "open_eyeblossom", "closed_eyeblossom",
                 "pitcher_pod", "pitcher_plant", "seagrass", "sea_pickle", "kelp" }) {

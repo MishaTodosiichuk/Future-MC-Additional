@@ -400,6 +400,12 @@ public final class ModBlocks {
     public static final Block SHORT_DRY_GRASS = plant(new BlockModPlant(BlockCandle.box(2, 0, 2, 14, 10, 14), true, true), "short_dry_grass");
     public static final Block TALL_DRY_GRASS = plant(new BlockModPlant(BlockCandle.box(1, 0, 1, 15, 16, 15), true, true), "tall_dry_grass");
     public static final Block BUSH = plant(new BlockModPlant(BlockCandle.box(2, 0, 2, 14, 13, 14), false, false), "bush");
+    public static final Block RED_SHRUB = plant(new BlockModPlant(BlockCandle.box(2, 0, 2, 14, 13, 14), false, false) {
+        @Override
+        public Item getItemDropped(IBlockState state, java.util.Random rand, int fortune) {
+            return Item.getItemFromBlock(this); // на відміну від куща, випадає й без ножиць
+        }
+    }, "red_shrub");
     public static final Block WILDFLOWERS = plant(new BlockWildflowers(), "wildflowers");
     public static final Block PINK_PETALS = plant(new BlockWildflowers(), "pink_petals");
     public static final Block LEAF_LITTER = plant(new BlockLeafLitter(), "leaf_litter");

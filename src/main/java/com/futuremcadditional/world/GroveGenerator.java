@@ -26,14 +26,18 @@ import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 /**
- * Гаї з дерев 26.x: вишні в горах, мангри на болотах, бліді дуби в темному лісі, тополі на рівнинах.
- * Окремих біомів 26.x у 1.12 немає, тож гай — це пляма плавного шуму всередині ванільного біому. Дерева ті самі, що й
+ * Гаї з дерев 26.x: вишні в горах, мангри на болотах, бліді дуби в темному лісі, тополі в плямистому лісі.
+ * Решти біомів 26.x у 1.12 немає, тож їхній гай — це пляма плавного шуму всередині ванільного біому. Дерева ті самі, що й
  * із саджанців (ModTrees).
  */
 public final class GroveGenerator {
     private static final AreaNoise AREA = new AreaNoise(0x64085L, 110.0D);
     /** Плямистий ліс 26.x — повноцінний біом, тож його плями більші. */
-    private static final AreaNoise POPLAR_AREA = new AreaNoise(0xDA991EDL, 200.0D);
+    private static final AreaNoise POPLAR_AREA = poplarArea();
+
+    static AreaNoise poplarArea() {
+        return new AreaNoise(0xDA991EDL, 200.0D);
+    }
 
     private enum Grove { CHERRY, MANGROVE, PALE_OAK, POPLAR }
 
@@ -50,7 +54,7 @@ public final class GroveGenerator {
         if (b == Biomes.ROOFED_FOREST || b == Biomes.MUTATED_ROOFED_FOREST) {
             return ModConfig.paleGardens ? Grove.PALE_OAK : null;
         }
-        if (b == Biomes.PLAINS) {
+        if (b == BiomeDappledForest.INSTANCE || b == Biomes.PLAINS && !ModConfig.dappledForest) {
             return ModConfig.poplarGroves ? Grove.POPLAR : null;
         }
         return null;
@@ -65,9 +69,10 @@ public final class GroveGenerator {
     }
 
     private static Grove at(World world, BlockPos pos) {
-        Grove grove = kind(world.getBiome(pos));
-        if (grove == null) {
-            return null;
+        Biome biome = world.getBiome(pos);
+        Grove grove = kind(biome);
+        if (grove == null || biome == BiomeDappledForest.INSTANCE) {
+            return grove; // біом уже визначив, де гай
         }
         double above = grove == Grove.POPLAR ? POPLAR_AREA.above(world, pos, ModConfig.poplarGrovesShare)
                 : AREA.above(world, pos, grove == Grove.PALE_OAK ? ModConfig.paleGardensShare : ModConfig.grovesShare);
@@ -125,6 +130,7 @@ public final class GroveGenerator {
             default:
                 if (!event.isHasVillageGenerated()) { // на рівнинах стоять села: не садити дерева в хати
                     dappledForest(world, corner, rand);
+                    redShrub(world, corner, rand);
                 }
                 break;
         }
@@ -215,6 +221,17 @@ public final class GroveGenerator {
         if (rand.nextInt(2) == 0) {
             new WorldGenBush(Blocks.BROWN_MUSHROOM).generate(world, rand,
                     world.getHeight(corner.add(rand.nextInt(16), 0, rand.nextInt(16))));
+        }
+    }
+
+    /** patch_red_shrub: до восьми кущиків навколо випадкової точки. */
+    private static void redShrub(World world, BlockPos corner, Random rand) {
+        BlockPos center = corner.add(rand.nextInt(16), 0, rand.nextInt(16));
+        for (int i = 0; i < 8; i++) {
+            BlockPos p = world.getTopSolidOrLiquidBlock(center.add(rand.nextInt(8) - rand.nextInt(8), 0, rand.nextInt(8) - rand.nextInt(8)));
+            if (world.isAirBlock(p) && ModBlocks.RED_SHRUB.canPlaceBlockAt(world, p)) {
+                world.setBlockState(p, ModBlocks.RED_SHRUB.getDefaultState(), 2);
+            }
         }
     }
 

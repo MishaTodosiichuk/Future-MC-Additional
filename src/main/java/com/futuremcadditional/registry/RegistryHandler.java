@@ -26,6 +26,11 @@ public class RegistryHandler {
     }
 
     @SubscribeEvent
+    public static void registerBiomes(RegistryEvent.Register<net.minecraft.world.biome.Biome> event) {
+        event.getRegistry().register(com.futuremcadditional.world.BiomeDappledForest.INSTANCE);
+    }
+
+    @SubscribeEvent
     public static void registerItems(RegistryEvent.Register<Item> event) {
         event.getRegistry().registerAll(ModBlocks.ITEMS.toArray(new Item[0]));
     }

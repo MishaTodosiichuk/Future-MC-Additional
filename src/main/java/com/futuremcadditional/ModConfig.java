@@ -253,6 +253,14 @@ public class ModConfig {
     @Config.RangeInt(min = 0, max = 100)
     public static int poplarGrovesShare = 12;
 
+    @Config.Comment({ "Poplar groves are a biome of their own, the dappled forest: orange grass and red shrubs. If off, they are just groves in plains.",
+            "Affects new chunks only.",
+            "",
+            "Тополині гаї — окремий біом, плямистий ліс: помаранчева трава й червоні кущі. Якщо вимкнути, це просто гаї на рівнинах.",
+            "Діє лише на нові чанки." })
+    @Config.LangKey("futuremc_additional.config.dappledForest")
+    public static boolean dappledForest = true;
+
     @Mod.EventBusSubscriber(modid = FutureMCAdditional.MODID)
     public static class Sync {
         @SubscribeEvent
