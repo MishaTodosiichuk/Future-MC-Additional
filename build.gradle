@@ -13,7 +13,7 @@ apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'eclipse'
 apply plugin: 'maven-publish'
 
-version = '1.4.1'
+version = '1.4.2'
 group = 'com.futuremcadditional' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
 archivesBaseName = 'futuremc-additional'
 
@@ -104,6 +104,25 @@ task copyDevMods {
             }
         }
     }
+}
+
+// На чистій машині (CI) ForgeGradle запускає dev із бінарного jar Forge, куди потрапив Side.class з mergetool —
+// зі зайвим BUKKIT, через який Forge падає на старті (NPE у NetworkRegistry.newChannel). Там, де завантажено
+// сирці Forge, використовується recomp jar і все гаразд. Правильний клас беремо з universal jar і ставимо першим.
+task fixForgeSide {
+    doLast {
+        def universal = fileTree("${gradle.gradleUserHomeDir}/caches/forge_gradle/maven_downloader/net/minecraftforge/forge")
+                .matching { include '**/forge-1.12.2-14.23.5.2864-universal.jar' }.singleFile
+        copy {
+            from(zipTree(universal)) { include 'net/minecraftforge/fml/relauncher/Side.class' }
+            into "$buildDir/forgeSide"
+            includeEmptyDirs = false
+        }
+    }
+}
+tasks.withType(JavaExec).matching { it.name in ['runServer', 'runClient'] }.configureEach {
+    dependsOn fixForgeSide
+    doFirst { classpath = files("$buildDir/forgeSide") + classpath }
 }
 
 dependencies {

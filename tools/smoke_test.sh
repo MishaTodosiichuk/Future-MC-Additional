@@ -7,13 +7,13 @@
 set -u
 cd "$(dirname "$0")/.."
 
-GRADLE_ARGS=("$@")
+GRADLE_ARGS=("$@")   # далі ${X[@]+...}: у bash 3.2 (macOS) порожній масив з set -u — помилка
 TIMEOUT=${SMOKE_TIMEOUT:-600}   # секунд на запуск сервера
 LOG=run-server/logs/latest.log
 MODID=futuremc_additional
 
 echo "== збірка"
-./gradlew "${GRADLE_ARGS[@]}" build copyDevMods || exit 1
+./gradlew ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} build copyDevMods || exit 1
 
 mkdir -p run-server
 echo "eula=true" > run-server/eula.txt
@@ -24,7 +24,7 @@ fi
 rm -f "$LOG"
 
 echo "== запуск сервера (до ${TIMEOUT} с)"
-./gradlew --no-daemon "${GRADLE_ARGS[@]}" runServer > run-server/smoke-gradle.log 2>&1 &
+./gradlew --no-daemon ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} runServer > run-server/smoke-gradle.log 2>&1 &
 GRADLE_PID=$!
 
 descendants() { # усі нащадки процесу $1
