@@ -32,18 +32,33 @@ public class TileEntityPotentSulfur extends TileEntity implements ITickable {
     /** Секунди до перемикання спокій/виверження; -1 — ще не обрано. */
     private int countdown = -1;
 
+    /** Чи вивергається зараз (на сервері — з BlockPotentSulfur.setState); null — ще не читали стан блока. */
+    private Boolean erupting;
+
     public void resetCountdown() {
         this.countdown = -1;
         this.markDirty();
     }
 
+    /** Стан блока змінився (сервер): виверження перевіряється щотіку, решта — раз на 10 тіків. */
+    public void stateChanged(State next) {
+        this.erupting = next.erupts();
+    }
+
     @Override
     public void update() {
+        if (!this.world.isRemote && Boolean.FALSE.equals(this.erupting) && this.world.getTotalWorldTime() % 10L != 0L) {
+            return; // спокійний чи сухий блок: без читання стану щотіку
+        }
         IBlockState state = this.world.getBlockState(this.pos);
-        if (!(state.getBlock() instanceof BlockPotentSulfur) || state.getValue(BlockPotentSulfur.STATE) == State.DRY) {
+        if (!(state.getBlock() instanceof BlockPotentSulfur)) {
             return;
         }
         State now = state.getValue(BlockPotentSulfur.STATE);
+        this.erupting = now.erupts(); // інший шлях зміни стану (команда тощо) підхопиться щонайпізніше за 10 тіків
+        if (now == State.DRY) {
+            return;
+        }
         long time = this.world.getTotalWorldTime();
         if (!now.erupts() && time % 10L != 0L) {
             return; // газ і відлік рахуються рідше

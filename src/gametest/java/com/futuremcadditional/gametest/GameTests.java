@@ -126,6 +126,10 @@ public class GameTests {
         this.test("лійки кладуть предмети на полицю й забирають їх", this::shelfHoppers);
         this.test("гейзер сірки підкидає вгору лише над водою", this::geyser);
         this.test("серце скрипня прокидається вночі й дає смолу", this::creakingHeart);
+        this.test("мідні двері окиснюються обома половинами разом", this::copperDoor);
+        this.test("вощену табличку не можна редагувати", this::waxedSign);
+        this.test("аметист росте від бруньки до друзи", this::amethystGrowth);
+        this.test("сплячий гейзер вивергається одразу, щойно змінився стан", this::geyserWakes);
         this.test("таблиці здобичі читаються", this::lootTables);
         this.test("рецепти мають результат", this::recipes);
     }
@@ -522,6 +526,89 @@ public class GameTests {
             for (BlockPos q : BlockPos.getAllInBox(h.add(-2, -5, -2), h.add(2, 5, 2))) {
                 this.world.setBlockState(q, Blocks.AIR.getDefaultState(), 2);
             }
+        }
+    }
+
+    private void copperDoor() {
+        BlockPos p = this.o;
+        Block door = block("copper_door"), exposed = block("exposed_copper_door");
+        this.world.setBlockState(p.down(), Blocks.STONE.getDefaultState(), 2);
+        this.world.setBlockState(p, door.getDefaultState().withProperty(net.minecraft.block.BlockDoor.HALF, net.minecraft.block.BlockDoor.EnumDoorHalf.LOWER), 2);
+        this.world.setBlockState(p.up(), door.getDefaultState().withProperty(net.minecraft.block.BlockDoor.HALF, net.minecraft.block.BlockDoor.EnumDoorHalf.UPPER), 2);
+        Random always = new Random() {
+            @Override
+            public float nextFloat() {
+                return 0.0F;
+            }
+        };
+        com.futuremcadditional.block.Copper.tick(this.world, p.up(), this.world.getBlockState(p.up()), always);
+        equal("верхня половина сама не окиснюється", door, this.world.getBlockState(p.up()).getBlock());
+        com.futuremcadditional.block.Copper.tick(this.world, p, this.world.getBlockState(p), always);
+        equal("нижня половина", exposed, this.world.getBlockState(p).getBlock());
+        equal("верхня половина разом із нижньою", exposed, this.world.getBlockState(p.up()).getBlock());
+        equal("половина двері зберегла", net.minecraft.block.BlockDoor.EnumDoorHalf.UPPER,
+                this.world.getBlockState(p.up()).getValue(net.minecraft.block.BlockDoor.HALF));
+    }
+
+    private void waxedSign() {
+        BlockPos p = this.o;
+        this.world.setBlockState(p.down(), Blocks.STONE.getDefaultState(), 2);
+        this.world.setBlockState(p, block("oak_sign").getDefaultState(), 2);
+        com.futuremcadditional.tileentity.TileEntityModSign sign = (com.futuremcadditional.tileentity.TileEntityModSign) this.world.getTileEntity(p);
+        FakePlayer player = FakePlayerFactory.getMinecraft(this.world);
+        player.setPosition(p.getX() + 0.5D, p.getY(), p.getZ() - 1.5D);
+        sign.setPlayer(player);
+        check(sign.getIsEditable(), "звичайну табличку поруч не можна редагувати");
+        sign.setLook(false, net.minecraft.item.EnumDyeColor.BLACK, false, true);
+        sign.setPlayer(player);
+        check(!sign.getIsEditable(), "вощену табличку можна редагувати");
+    }
+
+    private void amethystGrowth() {
+        BlockPos p = this.o;
+        this.world.setBlockState(p, ModBlocks.BUDDING_AMETHYST.getDefaultState(), 2);
+        Random rand = new Random(7);
+        boolean cluster = false;
+        for (int i = 0; i < 2000 && !cluster; i++) {
+            ModBlocks.BUDDING_AMETHYST.updateTick(this.world, p, this.world.getBlockState(p), rand);
+            for (EnumFacing f : EnumFacing.VALUES) {
+                IBlockState s = this.world.getBlockState(p.offset(f));
+                if (s.getBlock() instanceof com.futuremcadditional.block.BlockAmethystCluster) {
+                    equal("брунька дивиться від блока", f, s.getValue(com.futuremcadditional.block.BlockAmethystCluster.FACING));
+                    cluster |= s.getBlock() == ModBlocks.AMETHYST_CLUSTER;
+                }
+            }
+        }
+        check(cluster, "за 2000 тіків не виросло жодної друзи");
+        equal("брунькуватий аметист лишився", ModBlocks.BUDDING_AMETHYST, this.world.getBlockState(p).getBlock());
+    }
+
+    private void geyserWakes() {
+        BlockPos p = this.o;
+        for (BlockPos q : BlockPos.getAllInBox(p.add(-1, -2, -1), p.add(1, 1, 1))) {
+            this.world.setBlockState(q, Blocks.STONE.getDefaultState(), 2);
+        }
+        this.world.setBlockState(p.down(), Blocks.MAGMA.getDefaultState(), 2);
+        this.world.setBlockState(p, block("potent_sulfur").getDefaultState(), 3);
+        this.world.setBlockState(p.up(), Blocks.WATER.getDefaultState(), 3);
+        com.futuremcadditional.tileentity.TileEntityPotentSulfur te = (com.futuremcadditional.tileentity.TileEntityPotentSulfur) this.world.getTileEntity(p);
+        for (int i = 0; i < 12; i++) {
+            te.update(); // спить і запам'ятовує, що спить
+        }
+        EntityItem item = new EntityItem(this.world, p.getX() + 0.5D, p.getY() + 1.2D, p.getZ() + 0.5D, new ItemStack(Items.STICK));
+        this.world.spawnEntity(item);
+        item.motionY = 0.0D;
+        te.update();
+        check(item.motionY == 0.0D, "сплячий гейзер підкинув предмет");
+        com.futuremcadditional.block.BlockPotentSulfur.setState(this.world, p, this.world.getBlockState(p),
+                com.futuremcadditional.block.BlockPotentSulfur.State.ERUPTING);
+        for (int i = 0; i < 2; i++) { // будь-який тік, не лише кожен десятий
+            te.update();
+        }
+        check(item.motionY > 0.15D, "гейзер не вивергся одразу: " + item.motionY);
+        item.setDead();
+        for (BlockPos q : BlockPos.getAllInBox(p.add(-1, -2, -1), p.add(1, 2, 1))) {
+            this.world.setBlockState(q, Blocks.AIR.getDefaultState(), 2);
         }
     }
 

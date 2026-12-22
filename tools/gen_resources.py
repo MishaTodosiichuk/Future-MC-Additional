@@ -1453,6 +1453,10 @@ def EN_BLOCK_KEYS():
 # --------------------------------------------------------------------------------------------
 # id: (батько, іконка, рамка, критерій, англ. назва, англ. опис, укр. назва, укр. опис)
 ADVANCEMENTS = {
+    'creaking_heart': ('root', 'creaking_heart', 'goal', ('item', NS + ':creaking_heart'),
+                       'Heart of the Garden', 'Obtain a creaking heart', 'Серце саду', 'Здобудь серце скрипня'),
+    'straw_bed': ('root', 'straw_bed', 'task', ('mechanic', 'straw_bed'),
+                  'Just for One Night', 'Sleep in a straw bed', 'Лише на одну ніч', 'Переночуй на солом’яному ліжку'),
     'amethyst': ('root', 'amethyst_shard', 'task', ('item', NS + ':amethyst_shard'),
                  'Shiny!', 'Find an amethyst shard in a geode', 'Блищить!', 'Знайди уламок аметисту в жеоді'),
     'use_spyglass': ('amethyst', 'spyglass', 'task', ('mechanic', 'use_spyglass'),
@@ -2617,6 +2621,10 @@ COMPAT_LANG = {
     'top.oxidized': ('oxidized', 'окиснена'),
     'top.waxed': ('Waxed', 'Навощено'),
     'top.page': ('Page:', 'Сторінка:'),
+    'top.heart': ('State:', 'Стан:'),
+    'top.heart.uprooted': ('uprooted: needs a pale oak log on both ends', 'вирване: потрібні колоди блідого дуба з обох кінців'),
+    'top.heart.dormant': ('dormant, wakes up at night', 'дрімає, прокинеться вночі'),
+    'top.heart.awake': ('awake, grows resin on the logs', 'не спить, вкриває колоди смолою'),
     'jer.archaeology.desert_pyramid': ('Sand: Desert Pyramid', 'Пісок: піраміда'),
     'jer.archaeology.desert_well': ('Sand: Desert Well', 'Пісок: криниця'),
     'jer.archaeology.ocean_ruin_cold': ('Gravel: Ocean Ruins', 'Гравій: руїни'),

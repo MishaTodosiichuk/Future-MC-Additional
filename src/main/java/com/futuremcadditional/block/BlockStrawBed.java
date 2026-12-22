@@ -148,6 +148,16 @@ public class BlockStrawBed extends BlockBed {
     }
 
     /** Точку відродження солом'яне ліжко не змінює. */
+    /** Досягнення «Лише на одну ніч»: гравець прокинувся на солом'яному ліжку (сам виспався, а не встав одразу). */
+    @SubscribeEvent
+    public static void onWakeUp(net.minecraftforge.event.entity.player.PlayerWakeUpEvent event) {
+        net.minecraft.entity.player.EntityPlayer player = event.getEntityPlayer();
+        if (!player.world.isRemote && player.bedLocation != null && !event.wakeImmediately()
+                && player.world.getBlockState(player.bedLocation).getBlock() instanceof BlockStrawBed) {
+            com.futuremcadditional.advancement.MechanicTrigger.award(player, "straw_bed");
+        }
+    }
+
     @SubscribeEvent
     public static void onSetSpawn(PlayerSetSpawnEvent event) {
         BlockPos pos = event.getNewSpawn();

@@ -92,6 +92,7 @@ public class BlockPotentSulfur extends Block {
         TileEntity te = world.getTileEntity(pos);
         if (te instanceof TileEntityPotentSulfur) {
             ((TileEntityPotentSulfur) te).resetCountdown();
+            ((TileEntityPotentSulfur) te).stateChanged(next);
         }
         world.setBlockState(pos, state.withProperty(STATE, next), 3);
         if (next.erupts()) {

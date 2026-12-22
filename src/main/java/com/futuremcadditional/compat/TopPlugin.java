@@ -56,6 +56,11 @@ public final class TopPlugin implements Function<ITheOneProbe, Void>, IProbeInfo
             }
             return;
         }
+        if (block instanceof com.futuremcadditional.block.BlockCreakingHeart) {
+            info.text(TextStyleClass.LABEL + tr("heart") + " " + TextStyleClass.INFO
+                    + tr("heart." + state.getValue(com.futuremcadditional.block.BlockCreakingHeart.STATE).getName()));
+            return;
+        }
         TileEntity te = world.getTileEntity(data.getPos());
         if (te instanceof TileEntityLectern) {
             TileEntityLectern lectern = (TileEntityLectern) te;
