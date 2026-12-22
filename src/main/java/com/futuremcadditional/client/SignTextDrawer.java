@@ -51,6 +51,12 @@ public final class SignTextDrawer {
         return (cam.x - relX) * nx + (cam.z - relZ) * nz - plane > -0.125D;
     }
 
+    /** Чи малювати текст на такій відстані (квадрат) від сутності камери — див. ModConfig.signTextDistance. */
+    public static boolean inTextRange(double distSq) {
+        int d = com.futuremcadditional.ModConfig.signTextDistance;
+        return d <= 0 || distSq <= (double) d * d;
+    }
+
     /** Обведення світного тексту — як у 26.x: ближче 16 блоків, у підзорну трубу, а чорний текст завжди. */
     public static boolean outlineVisible(BlockPos pos, EnumDyeColor color) {
         if (color == EnumDyeColor.BLACK) {

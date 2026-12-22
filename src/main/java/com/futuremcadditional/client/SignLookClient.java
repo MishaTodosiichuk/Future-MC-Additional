@@ -111,7 +111,8 @@ public final class SignLookClient {
             }
             VanillaSignLook look = sign.getCapability(VanillaSignLook.CAP, null);
             BlockPos p = sign.getPos();
-            if (look == null || look.shownLines == null || p.distanceSqToCenter(cx, cy, cz) > MAX_DIST_SQ) {
+            if (look == null || look.shownLines == null || p.distanceSqToCenter(cx, cy, cz) > MAX_DIST_SQ
+                    || !SignTextDrawer.inTextRange(p.distanceSqToCenter(cx, cy, cz))) {
                 continue;
             }
             int meta = sign.getBlockMetadata();

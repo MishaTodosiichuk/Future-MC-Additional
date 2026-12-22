@@ -25,10 +25,16 @@ public class ShelfRenderer extends TileEntitySpecialRenderer<TileEntityShelf> {
             return;
         }
         EnumFacing facing = state.getValue(BlockShelf.FACING);
+        boolean begun = false;
         for (int i = 0; i < te.size(); i++) {
             ItemStack stack = te.getStack(i);
             if (stack.isEmpty()) {
                 continue;
+            }
+            if (!begun) { // стан GL — один раз на полицю, а не на кожен предмет
+                begun = true;
+                GlStateManager.pushAttrib();
+                RenderHelper.enableStandardItemLighting();
             }
             GlStateManager.pushMatrix();
             GlStateManager.translate(x + 0.5D, y + 0.5D, z + 0.5D);
@@ -36,12 +42,12 @@ public class ShelfRenderer extends TileEntitySpecialRenderer<TileEntityShelf> {
             // для полиці, що дивиться на північ: слот 0 — схід (+X), задня стінка — +Z
             GlStateManager.translate((1 - i) * 0.3125D, 0.0D, 0.25D);
             GlStateManager.scale(0.3F, 0.3F, 0.3F);
-            GlStateManager.pushAttrib();
-            RenderHelper.enableStandardItemLighting();
             Minecraft.getMinecraft().getRenderItem().renderItem(stack, ItemCameraTransforms.TransformType.FIXED);
+            GlStateManager.popMatrix();
+        }
+        if (begun) {
             RenderHelper.disableStandardItemLighting();
             GlStateManager.popAttrib();
-            GlStateManager.popMatrix();
         }
     }
 }

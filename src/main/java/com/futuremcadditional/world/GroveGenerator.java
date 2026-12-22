@@ -241,8 +241,11 @@ public final class GroveGenerator {
         BlockFlowerbed plant = (BlockFlowerbed) ModBlocks.LEAF_LITTER;
         for (int i = 0; i < tries; i++) {
             BlockPos p = trunk.add(rand.nextInt(radius * 2 + 1) - radius, rand.nextInt(5) - 1, rand.nextInt(radius * 2 + 1) - radius);
+            if (!world.isAirBlock(p)) {
+                continue;
+            }
             Block ground = world.getBlockState(p.down()).getBlock();
-            if (world.isAirBlock(p) && (ground == Blocks.GRASS || ground == Blocks.DIRT)) {
+            if (ground == Blocks.GRASS || ground == Blocks.DIRT) {
                 world.setBlockState(p, plant.getDefaultState().withProperty(BlockFlowerbed.FACING, EnumFacing.getHorizontal(rand.nextInt(4)))
                         .withProperty(plant.amount(), 1 + rand.nextInt(maxAmount)), 2);
             }

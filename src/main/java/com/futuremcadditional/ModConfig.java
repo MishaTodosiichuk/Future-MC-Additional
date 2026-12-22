@@ -304,6 +304,15 @@ public class ModConfig {
     @Config.LangKey("futuremc_additional.config.abandonedCamps")
     public static boolean abandonedCamps = true;
 
+    @Config.Comment({ "Sign text is drawn only within this many blocks (client only). 0 means as in vanilla: up to 64 blocks.",
+            "Lower it if a base with many signs drops FPS; the signs themselves stay visible.",
+            "",
+            "Текст табличок малюється лише ближче за стільки блоків (лише клієнт). 0 — як у ванілі, до 64 блоків.",
+            "Зменште, якщо база з багатьма табличками знижує FPS; самі таблички лишаються видимими." })
+    @Config.LangKey("futuremc_additional.config.signTextDistance")
+    @Config.RangeInt(min = 0, max = 64)
+    public static int signTextDistance = 0;
+
     @Mod.EventBusSubscriber(modid = FutureMCAdditional.MODID)
     public static class Sync {
         @SubscribeEvent

@@ -44,6 +44,9 @@ public class ModSignRenderer extends TileEntitySpecialRenderer<TileEntityModSign
         // GuiEditSign викликає рендер саме з такими координатами
         boolean gui = x == -0.5D && y == -0.75D && z == -0.5D
                 && Minecraft.getMinecraft().currentScreen instanceof GuiEditSign;
+        if (!gui && !SignTextDrawer.inTextRange((x + 0.5D) * (x + 0.5D) + (y + 0.5D) * (y + 0.5D) + (z + 0.5D) * (z + 0.5D))) {
+            return; // саму табличку малює блокова модель
+        }
 
         GlStateManager.pushMatrix();
         if (gui) {

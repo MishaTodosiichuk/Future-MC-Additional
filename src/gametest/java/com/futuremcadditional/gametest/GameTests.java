@@ -19,10 +19,13 @@ import com.futuremcadditional.tileentity.TileEntityLectern;
 import com.futuremcadditional.tileentity.TileEntitySuspicious;
 import com.futuremcadditional.world.AbandonedCamps;
 import com.futuremcadditional.world.Archaeology;
+import com.futuremcadditional.world.DeepslateGenerator;
 import com.futuremcadditional.world.OceanRuins;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockStone;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.world.gen.feature.WorldGenMinable;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -118,6 +121,7 @@ public class GameTests {
         this.test("кафедра витримує потік пакетів", this::lectern);
         this.test("покинуті табори стають цілими", this::camps);
         this.test("солом'яне ліжко розсипається й не міняє точку відродження", this::strawBed);
+        this.test("туф ставиться так само, як ванільним генератором руд", this::tuff);
         this.test("таблиці здобичі читаються", this::lootTables);
         this.test("рецепти мають результат", this::recipes);
     }
@@ -341,6 +345,36 @@ public class GameTests {
             check(seen.contains(id), "у таборах жодного разу не трапилося " + id);
         }
         LOG.info("GAMETEST info: 120 таборів, скринь і бочок {}, видів блоків {}", containers, seen.size());
+    }
+
+    private void tuff() {
+        IBlockState[] mix = { Blocks.STONE.getDefaultState(), ModBlocks.DEEPSLATE.getDefaultState(), Blocks.AIR.getDefaultState(),
+                Blocks.STONE.getDefaultState().withProperty(BlockStone.VARIANT, BlockStone.EnumType.GRANITE), Blocks.DIRT.getDefaultState(),
+                Blocks.STONE.getDefaultState().withProperty(BlockStone.VARIANT, BlockStone.EnumType.DIORITE_SMOOTH) };
+        BlockPos a = new BlockPos((this.o.getX() >> 4 << 4) - 64, 120, this.o.getZ() >> 4 << 4), b = a.add(48, 0, 0);
+        int total = 0;
+        for (int seed = 0; seed < 6; seed++) {
+            for (BlockPos p : BlockPos.getAllInBox(a.add(-4, -10, -4), a.add(28, 10, 28))) {
+                int r = p.getX() * 31 + p.getY() * 17 + p.getZ() * 7 + seed;
+                IBlockState s = mix[Math.floorMod(r * r + r / 3, mix.length)];
+                this.world.setBlockState(p, s, 2);
+                this.world.setBlockState(p.add(48, 0, 0), s, 2);
+            }
+            BlockPos at = a.add(seed * 2, seed - 3, 15 - seed * 2);
+            new WorldGenMinable(ModBlocks.TUFF.getDefaultState(), 40).generate(this.world, new Random(seed), at);
+            DeepslateGenerator.placeTuff(this.world, new Random(seed), at.add(48, 0, 0));
+            for (BlockPos p : BlockPos.getAllInBox(a.add(-4, -10, -4), a.add(28, 10, 28))) {
+                IBlockState want = this.world.getBlockState(p), got = this.world.getBlockState(p.add(48, 0, 0));
+                check(want == got, "туф інакше в " + p + ": " + want + " / " + got + ", seed " + seed);
+                if (want.getBlock() == ModBlocks.TUFF) {
+                    total++;
+                }
+            }
+        }
+        check(total > 100, "туфу замало: " + total);
+        for (BlockPos p : BlockPos.getAllInBox(a.add(-4, -10, -4), b.add(28, 10, 28))) {
+            this.world.setBlockState(p, Blocks.AIR.getDefaultState(), 2);
+        }
     }
 
     private void strawBed() {
