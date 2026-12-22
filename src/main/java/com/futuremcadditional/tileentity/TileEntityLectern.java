@@ -8,10 +8,24 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 
 /** Зберігає книгу, що лежить на кафедрі, і відкриту сторінку (для компаратора, як у 1.14+). */
 public class TileEntityLectern extends TileEntity {
     private ItemStack book = ItemStack.EMPTY;
+
+    /** Книгу малює окремий рендер лише на кафедрі з книгою: такий блок рендер пропускає ще до перевірки видимості й освітлення. */
+    @Override
+    public boolean shouldRenderInPass(int pass) {
+        return pass == 0 && !this.book.isEmpty();
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+        return new net.minecraft.util.math.AxisAlignedBB(this.pos.add(-1, -1, -1), this.pos.add(2, 2, 2)); // із запасом; без запитів до блока щокадру
+    }
     private int page;
     /** Імпульс редстоуну після перегортання (2 тіки, BlockLectern.signalPageChange). На диск не пишеться. */
     public boolean powered;

@@ -3508,6 +3508,100 @@
   ],
   "subtitle": "subtitles.block.generic.footsteps"
  },
+ "block.creaking_heart.break": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/creaking_heart/break/creaking_heart_break",
+    "volume": 0.5
+   }
+  ],
+  "subtitle": "subtitles.block.generic.break"
+ },
+ "block.creaking_heart.fall": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/creaking_heart/fall/creaking_heart_fall"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.fall"
+ },
+ "block.creaking_heart.hit": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/creaking_heart/hit/creaking_heart_hit1"
+   },
+   {
+    "name": "futuremc_additional:block/creaking_heart/hit/creaking_heart_hit2"
+   },
+   {
+    "name": "futuremc_additional:block/creaking_heart/hit/creaking_heart_hit3"
+   },
+   {
+    "name": "futuremc_additional:block/creaking_heart/hit/creaking_heart_hit4"
+   },
+   {
+    "name": "futuremc_additional:block/creaking_heart/hit/creaking_heart_hit5"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.hit"
+ },
+ "block.creaking_heart.idle": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/creaking_heart/idle/creaking_heart_idle1"
+   },
+   {
+    "name": "futuremc_additional:block/creaking_heart/idle/creaking_heart_idle2"
+   },
+   {
+    "name": "futuremc_additional:block/creaking_heart/idle/creaking_heart_idle3"
+   },
+   {
+    "name": "futuremc_additional:block/creaking_heart/idle/creaking_heart_idle4"
+   }
+  ],
+  "subtitle": "subtitles.ambient.sound"
+ },
+ "block.creaking_heart.place": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/creaking_heart/place/creaking_heart_place1"
+   },
+   {
+    "name": "futuremc_additional:block/creaking_heart/place/creaking_heart_place2"
+   },
+   {
+    "name": "futuremc_additional:block/creaking_heart/place/creaking_heart_place3"
+   },
+   {
+    "name": "futuremc_additional:block/creaking_heart/place/creaking_heart_place4"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.place"
+ },
+ "block.creaking_heart.step": {
+  "sounds": [
+   {
+    "name": "futuremc_additional:block/creaking_heart/step/creaking_heart_step1"
+   },
+   {
+    "name": "futuremc_additional:block/creaking_heart/step/creaking_heart_step2"
+   },
+   {
+    "name": "futuremc_additional:block/creaking_heart/step/creaking_heart_step3"
+   },
+   {
+    "name": "futuremc_additional:block/creaking_heart/step/creaking_heart_step4"
+   },
+   {
+    "name": "futuremc_additional:block/creaking_heart/step/creaking_heart_step5"
+   },
+   {
+    "name": "futuremc_additional:block/creaking_heart/step/creaking_heart_step6"
+   }
+  ],
+  "subtitle": "subtitles.block.generic.footsteps"
+ },
  "block.crop.break": {
   "sounds": [
    {

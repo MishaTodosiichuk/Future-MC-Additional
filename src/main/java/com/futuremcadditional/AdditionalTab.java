@@ -103,7 +103,7 @@ public class AdditionalTab extends CreativeTabs {
         for (String n : new String[] { "mud", "rooted_dirt", "moss_block", "moss_carpet", "pale_moss_block", "pale_moss_carpet",
                 "pale_hanging_moss", "dripstone_block", "pointed_dripstone", "potent_sulfur", "sulfur_spike",
                 "budding_amethyst", "small_amethyst_bud",
-                "medium_amethyst_bud", "large_amethyst_bud", "amethyst_cluster", "resin_clump" }) {
+                "medium_amethyst_bud", "large_amethyst_bud", "amethyst_cluster", "resin_clump", "creaking_heart" }) {
             add(r, 2, n);
         }
         for (int i = 0; i < ModBlocks.TREES.length; i++) {

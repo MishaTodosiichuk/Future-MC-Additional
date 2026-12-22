@@ -564,6 +564,8 @@ public final class ModBlocks {
             "resin_clump", 0.0F, 0.0F, null, true);
     public static final Block RESIN_BLOCK = register(new ModBlock(Material.CLAY, MapColor.ADOBE, SoundType.SLIME),
             "resin_block", 0.0F, 0.0F, null, true);
+    public static final Block CREAKING_HEART = register(new com.futuremcadditional.block.BlockCreakingHeart(),
+            "creaking_heart", 10.0F, 10.0F, "axe", true);
     public static final Item RESIN_BRICK = item(new Item(), "resin_brick");
     public static final Block RESIN_BRICKS = stone(new ModBlock(Material.ROCK, MapColor.ADOBE, SoundType.STONE),
             "resin_bricks", 1.5F, 6.0F);

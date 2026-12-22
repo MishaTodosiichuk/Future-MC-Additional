@@ -3,6 +3,7 @@ package com.futuremcadditional.world;
 import java.util.Random;
 
 import com.futuremcadditional.ModConfig;
+import com.futuremcadditional.block.BlockCreakingHeart;
 import com.futuremcadditional.block.BlockFlowerbed;
 import com.futuremcadditional.registry.ModBlocks;
 
@@ -170,6 +171,9 @@ public final class GroveGenerator {
                     world.setBlockState(q, Blocks.AIR.getDefaultState(), 2); // дереву забракло місця
                 }
             }
+            if (rand.nextInt(10) == 0) { // як pale_oak_creaking у 26.x: серце в стовбурі кожного десятого дуба
+                creakingHeart(world, base, rand);
+            }
         }
         BlockPos p = world.getTopSolidOrLiquidBlock(corner.add(4 + rand.nextInt(8), 0, 4 + rand.nextInt(8)));
         for (BlockPos ground : GroundPatch.place(world, p, ModBlocks.PALE_MOSS_BLOCK.getDefaultState(), GroundPatch.MOSS,
@@ -196,6 +200,25 @@ public final class GroveGenerator {
                 }
             }
         }
+    }
+
+    /** Серце скрипня замість колоди стовбура, між двома колодами (як CreakingHeartDecorator). */
+    static boolean creakingHeart(World world, BlockPos base, Random rand) {
+        java.util.List<BlockPos> spots = new java.util.ArrayList<>();
+        for (BlockPos q : BlockPos.getAllInBox(base.up(), base.add(1, 12, 1))) {
+            if (BlockCreakingHeart.paleLog(world.getBlockState(q), EnumFacing.Axis.Y)
+                    && BlockCreakingHeart.paleLog(world.getBlockState(q.up()), EnumFacing.Axis.Y)
+                    && BlockCreakingHeart.paleLog(world.getBlockState(q.down()), EnumFacing.Axis.Y)) {
+                spots.add(q.toImmutable());
+            }
+        }
+        if (spots.isEmpty()) {
+            return false;
+        }
+        BlockPos p = spots.get(rand.nextInt(spots.size()));
+        world.setBlockState(p, ModBlocks.CREAKING_HEART.getDefaultState().withProperty(BlockCreakingHeart.STATE, BlockCreakingHeart.State.DORMANT), 2);
+        world.scheduleUpdate(p, ModBlocks.CREAKING_HEART, 20); // уночі одразу прокинеться
+        return true;
     }
 
     /** Плямистий ліс 26.x: 6 спроб на чанк — тополі трьох кольорів, повалені стовбури, зрідка ялина. */

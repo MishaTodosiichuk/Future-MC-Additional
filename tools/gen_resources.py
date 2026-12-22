@@ -1186,7 +1186,7 @@ item.honeycomb.wax_on item.axe.wax_off item.axe.scrape item.axe.strip
 block.sign.waxed_interact_fail block.hanging_sign.waxed_interact_fail
 entity.glow_item_frame.add_item entity.glow_item_frame.remove_item entity.glow_item_frame.rotate_item
 entity.glow_item_frame.break entity.glow_item_frame.place
-block.firefly_bush.idle block.eyeblossom.open block.eyeblossom.close block.straw_bed.break_leave block.cake.add_candle
+block.firefly_bush.idle block.eyeblossom.open block.eyeblossom.close block.straw_bed.break_leave block.cake.add_candle block.creaking_heart.idle
 """.split()
 
 # набори звуків 26.4 для блоків, яких не покривають правила sound_set(): узято з байткоду net.minecraft.world.level.block.Blocks
@@ -1201,7 +1201,7 @@ SOUND_SETS_26 = {
     'small_amethyst_bud': 'small_amethyst_bud', 'medium_amethyst_bud': 'medium_amethyst_bud',
     'large_amethyst_bud': 'large_amethyst_bud', 'amethyst_cluster': 'amethyst_cluster', 'tinted_glass': 'glass',
     'ochre_froglight': 'froglight', 'verdant_froglight': 'froglight', 'pearlescent_froglight': 'froglight',
-    'straw_bed': 'straw_bed', 'smooth_basalt': 'basalt', 'cracked_nether_bricks': 'nether_bricks', 'chiseled_nether_bricks': 'nether_bricks',
+    'straw_bed': 'straw_bed', 'creaking_heart': 'creaking_heart', 'smooth_basalt': 'basalt', 'cracked_nether_bricks': 'nether_bricks', 'chiseled_nether_bricks': 'nether_bricks',
     'red_nether_brick_stairs': 'nether_bricks', 'red_nether_brick_slab': 'nether_bricks', 'chiseled_packed_ice': 'packed_ice',
     **{'packed_ice_brick' + k: 'packed_ice' for k in ('s', '_stairs', '_slab', '_wall')},
     'snow_bricks': 'snow', 'snow_brick_stairs': 'snow', 'snow_brick_slab': 'snow', 'snow_brick_wall': 'snow',
@@ -2220,6 +2220,12 @@ def gen_variations():
     named('straw_bed')
     named('straw_bed', item=True)
 
+    # --- серце скрипуна (без властивості natural: вона впливає лише на скрипуна, якого тут немає) ---
+    port_variants('creaking_heart', 'creaking_heart', {'axis', 'creaking_heart_state'})
+    item_parent('creaking_heart', 'creaking_heart')
+    shaped('creaking_heart', [' L ', ' R ', ' L '], {'L': S + 'pale_oak_log', 'R': S + 'resin_block'}, S + 'creaking_heart')
+    named('creaking_heart')
+
 
 def gen_recipes():
     S = 'futuremc_additional:'
@@ -2489,6 +2495,11 @@ WOOD_NAMES = {
 
 # HEI/JEI: сторінки «Інформація» (compat/HeiPlugin) — механіки, яких не видно з рецептів (англ., укр.)
 HEI_LANG = {
+    'creaking_heart': (
+        'Between two pale oak logs along its axis it sleeps by day and wakes up at night. While awake it now and then covers the connected pale oak logs with resin clumps. '
+        'Grows inside some pale oaks in pale gardens. Drops resin clumps; with Silk Touch, itself.',
+        'Між двома колодами блідого дуба вздовж своєї осі вдень дрімає, а вночі прокидається. Коли не спить, зрідка вкриває з’єднані з ним колоди блідого дуба грудками смоли. '
+        'Трапляється всередині деяких блідих дубів у блідих садах. Ламається на грудки смоли, з шовковим дотиком — на саме серце.'),
     'straw_bed': (
         'A bed for one night: it falls apart as soon as you get up and does not set your spawn point. In the Nether and the End it simply breaks, without exploding.',
         'Ліжко на одну ніч: щойно встанеш, воно розсипається, а точку відродження не змінює. У Незері й Енді просто ламається, без вибуху.'),
@@ -2626,6 +2637,11 @@ CONFIG_LANG = {
         'Abandoned camps with tents, chests and barrels in dappled forests, as in 26.x. New chunks only.',
         'Покинуті табори',
         'Покинуті табори з наметами, скринями й бочками в плямистих лісах, як у 26.x. Лише нові чанки.'),
+    'signTextDistance': (
+        'Sign text distance',
+        'Sign text is drawn only within this many blocks. 0: as in vanilla, up to 64 blocks. Lower it if many signs drop FPS.',
+        'Відстань тексту табличок',
+        'Текст табличок малюється лише ближче за стільки блоків. 0 — як у ванілі, до 64 блоків. Зменште, якщо багато табличок знижує FPS.'),
     'abandonedCampsSpacing': (
         'Abandoned camps: spacing, chunks',
         'Average distance between abandoned camps inside a dappled forest, in chunks (26.x: 37). Lower means more camps. New chunks only.',

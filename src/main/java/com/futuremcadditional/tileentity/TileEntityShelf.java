@@ -17,4 +17,25 @@ public class TileEntityShelf extends TileEntitySlots {
     public double getMaxRenderDistanceSquared() {
         return RENDER_DISTANCE_SQ;
     }
+
+    /** Малювати є що лише на непорожній полиці: такий блок рендер пропускає ще до перевірки видимості й освітлення. */
+    @Override
+    public boolean shouldRenderInPass(int pass) {
+        return pass == 0 && !this.isEmpty();
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+        return new net.minecraft.util.math.AxisAlignedBB(this.pos.add(-1, -1, -1), this.pos.add(2, 2, 2)); // із запасом; без запитів до блока щокадру
+    }
+
+    private boolean isEmpty() {
+        for (int i = 0; i < this.size(); i++) {
+            if (!this.getStack(i).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

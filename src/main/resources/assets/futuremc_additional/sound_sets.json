@@ -129,6 +129,7 @@
   "cracked_deepslate_bricks": "deepslate_bricks",
   "cracked_deepslate_tiles": "deepslate_tiles",
   "cracked_nether_bricks": "nether_bricks",
+  "creaking_heart": "creaking_heart",
   "crimson_hanging_sign": "nether_wood_hanging_sign",
   "crimson_shelf": "shelf",
   "crimson_wall_hanging_sign": "nether_wood_hanging_sign",
@@ -727,6 +728,12 @@
   "block.coral_block.hit",
   "block.coral_block.place",
   "block.coral_block.step",
+  "block.creaking_heart.break",
+  "block.creaking_heart.fall",
+  "block.creaking_heart.hit",
+  "block.creaking_heart.idle",
+  "block.creaking_heart.place",
+  "block.creaking_heart.step",
   "block.crop.break",
   "block.decorated_pot.insert",
   "block.decorated_pot.insert_fail",
@@ -1192,6 +1199,15 @@
    "pitch": 1.0,
    "place": "block.coral_block.place",
    "step": "block.coral_block.step",
+   "volume": 1.0
+  },
+  "creaking_heart": {
+   "break": "block.creaking_heart.break",
+   "fall": "block.creaking_heart.fall",
+   "hit": "block.creaking_heart.hit",
+   "pitch": 1.0,
+   "place": "block.creaking_heart.place",
+   "step": "block.creaking_heart.step",
    "volume": 1.0
   },
   "crop": {

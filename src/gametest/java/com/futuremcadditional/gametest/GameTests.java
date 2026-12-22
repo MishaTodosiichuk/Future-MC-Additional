@@ -122,6 +122,10 @@ public class GameTests {
         this.test("покинуті табори стають цілими", this::camps);
         this.test("солом'яне ліжко розсипається й не міняє точку відродження", this::strawBed);
         this.test("туф ставиться так само, як ванільним генератором руд", this::tuff);
+        this.test("мідь окиснюється, сокира зішкрябує, віск зупиняє", this::copper);
+        this.test("лійки кладуть предмети на полицю й забирають їх", this::shelfHoppers);
+        this.test("гейзер сірки підкидає вгору лише над водою", this::geyser);
+        this.test("серце скрипня прокидається вночі й дає смолу", this::creakingHeart);
         this.test("таблиці здобичі читаються", this::lootTables);
         this.test("рецепти мають результат", this::recipes);
     }
@@ -374,6 +378,150 @@ public class GameTests {
         check(total > 100, "туфу замало: " + total);
         for (BlockPos p : BlockPos.getAllInBox(a.add(-4, -10, -4), b.add(28, 10, 28))) {
             this.world.setBlockState(p, Blocks.AIR.getDefaultState(), 2);
+        }
+    }
+
+    private static Block block(String name) {
+        Block b = Block.getBlockFromName(FutureMCAdditional.MODID + ":" + name);
+        check(b != null && b != Blocks.AIR, "немає блока " + name);
+        return b;
+    }
+
+    private void copper() {
+        BlockPos p = this.o;
+        Block cut = block("cut_copper"), exposed = block("exposed_cut_copper"), waxed = block("waxed_cut_copper");
+        this.world.setBlockState(p, cut.getDefaultState(), 2);
+        Random always = new Random() {
+            @Override
+            public float nextFloat() {
+                return 0.0F;
+            }
+        };
+        com.futuremcadditional.block.Copper.tick(this.world, p, this.world.getBlockState(p), always);
+        equal("окиснення", exposed, this.world.getBlockState(p).getBlock());
+        FakePlayer player = FakePlayerFactory.getMinecraft(this.world);
+        player.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(Items.IRON_AXE));
+        net.minecraftforge.common.ForgeHooks.onRightClickBlock(player, EnumHand.MAIN_HAND, p, EnumFacing.UP, new net.minecraft.util.math.Vec3d(0.5D, 1.0D, 0.5D));
+        equal("сокира зішкрябує стадію", cut, this.world.getBlockState(p).getBlock());
+        List<ItemStack> wax = net.minecraftforge.oredict.OreDictionary.getOres(com.futuremcadditional.block.Copper.WAX_ORE);
+        if (wax.isEmpty()) {
+            LOG.info("GAMETEST: воску в OreDictionary немає, віск не перевіряю");
+            return;
+        }
+        player.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(wax.get(0).getItem(), 1, Math.max(0, wax.get(0).getMetadata() == 32767 ? 0 : wax.get(0).getMetadata())));
+        net.minecraftforge.common.ForgeHooks.onRightClickBlock(player, EnumHand.MAIN_HAND, p, EnumFacing.UP, new net.minecraft.util.math.Vec3d(0.5D, 1.0D, 0.5D));
+        equal("віск", waxed, this.world.getBlockState(p).getBlock());
+        com.futuremcadditional.block.Copper.tick(this.world, p, this.world.getBlockState(p), always);
+        equal("вощена мідь не окиснюється", waxed, this.world.getBlockState(p).getBlock());
+        player.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(Items.IRON_AXE));
+        net.minecraftforge.common.ForgeHooks.onRightClickBlock(player, EnumHand.MAIN_HAND, p, EnumFacing.UP, new net.minecraft.util.math.Vec3d(0.5D, 1.0D, 0.5D));
+        equal("сокира знімає віск", cut, this.world.getBlockState(p).getBlock());
+    }
+
+    private void shelfHoppers() {
+        BlockPos shelf = this.o, top = shelf.up(), bottom = shelf.down();
+        this.world.setBlockState(shelf, block("oak_shelf").getDefaultState(), 2);
+        this.world.setBlockState(top, Blocks.HOPPER.getDefaultState().withProperty(net.minecraft.block.BlockHopper.FACING, EnumFacing.DOWN), 2);
+        net.minecraft.tileentity.TileEntityHopper in = (net.minecraft.tileentity.TileEntityHopper) this.world.getTileEntity(top);
+        in.setInventorySlotContents(0, new ItemStack(Items.DIAMOND, 2));
+        for (int i = 0; i < 40; i++) {
+            in.update();
+        }
+        IItemHandler items = this.world.getTileEntity(shelf).getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, EnumFacing.UP);
+        int onShelf = 0;
+        for (int i = 0; i < items.getSlots(); i++) {
+            onShelf += items.getStackInSlot(i).getItem() == Items.DIAMOND ? items.getStackInSlot(i).getCount() : 0;
+        }
+        equal("діамантів на полиці", 2, onShelf);
+        this.world.setBlockState(top, Blocks.AIR.getDefaultState(), 2);
+        this.world.setBlockState(bottom, Blocks.HOPPER.getDefaultState().withProperty(net.minecraft.block.BlockHopper.FACING, EnumFacing.EAST), 2);
+        net.minecraft.tileentity.TileEntityHopper out = (net.minecraft.tileentity.TileEntityHopper) this.world.getTileEntity(bottom);
+        for (int i = 0; i < 40; i++) {
+            out.update();
+        }
+        int pulled = 0;
+        for (int i = 0; i < out.getSizeInventory(); i++) {
+            pulled += out.getStackInSlot(i).getItem() == Items.DIAMOND ? out.getStackInSlot(i).getCount() : 0;
+        }
+        equal("лійка забрала з полиці", 2, pulled);
+        this.world.setBlockState(bottom, Blocks.AIR.getDefaultState(), 2);
+    }
+
+    private void geyser() {
+        BlockPos p = this.o;
+        for (BlockPos q : BlockPos.getAllInBox(p.add(-1, -2, -1), p.add(1, 1, 1))) {
+            this.world.setBlockState(q, Blocks.STONE.getDefaultState(), 2);
+        }
+        this.world.setBlockState(p.down(), Blocks.MAGMA.getDefaultState(), 2);
+        this.world.setBlockState(p, block("potent_sulfur").getDefaultState(), 3);
+        this.world.setBlockState(p.up(), Blocks.WATER.getDefaultState(), 3);
+        IBlockState s = this.world.getBlockState(p);
+        net.minecraft.block.properties.IProperty<?> prop = s.getBlock().getBlockState().getProperty("potent_sulfur_state");
+        equal("над магмою під водою", "dormant", s.getValue(prop).toString().toLowerCase(java.util.Locale.ROOT));
+        this.world.setBlockState(p.down(), Blocks.LAVA.getDefaultState(), 3);
+        s = this.world.getBlockState(p);
+        equal("над лавою", "continuous", s.getValue(prop).toString().toLowerCase(java.util.Locale.ROOT));
+        EntityItem item = new EntityItem(this.world, p.getX() + 0.5D, p.getY() + 1.2D, p.getZ() + 0.5D, new ItemStack(Items.STICK));
+        this.world.spawnEntity(item);
+        item.motionY = 0.0D;
+        item.fallDistance = 5.0F;
+        net.minecraft.util.ITickable te = (net.minecraft.util.ITickable) this.world.getTileEntity(p);
+        te.update();
+        check(item.motionY > 0.15D, "струмінь не підкинув предмет: " + item.motionY);
+        check(item.fallDistance == 0.0F, "у струмені рахується падіння");
+        this.world.setBlockState(p.up(2), Blocks.STONE.getDefaultState(), 2); // над водою твердий блок
+        item.motionY = 0.0D;
+        te.update();
+        check(item.motionY == 0.0D, "під кришкою струмінь усе одно б'є");
+        item.setDead();
+        for (BlockPos q : BlockPos.getAllInBox(p.add(-1, -2, -1), p.add(1, 2, 1))) {
+            this.world.setBlockState(q, Blocks.AIR.getDefaultState(), 2);
+        }
+    }
+
+    private void creakingHeart() {
+        BlockPos h = this.o;
+        com.futuremcadditional.block.BlockCreakingHeart heart = (com.futuremcadditional.block.BlockCreakingHeart) ModBlocks.CREAKING_HEART;
+        long time = this.world.getWorldTime();
+        try {
+            for (int y = -3; y <= 3; y++) {
+                if (y != 0) {
+                    this.world.setBlockState(h.up(y), ModBlocks.TREE_LOGS[2].getDefaultState()
+                            .withProperty(net.minecraft.block.BlockRotatedPillar.AXIS, EnumFacing.Axis.Y), 2); // стовбур стоїть
+                }
+            }
+            this.world.setWorldTime(6000L);
+            this.world.setSkylightSubtracted(this.world.calculateSkylightSubtracted(1.0F));
+            this.world.setBlockState(h, heart.getDefaultState(), 3);
+            equal("удень між колодами", com.futuremcadditional.block.BlockCreakingHeart.State.DORMANT,
+                    this.world.getBlockState(h).getValue(com.futuremcadditional.block.BlockCreakingHeart.STATE));
+            this.world.setWorldTime(18000L);
+            this.world.setSkylightSubtracted(this.world.calculateSkylightSubtracted(1.0F));
+            heart.updateTick(this.world, h, this.world.getBlockState(h), new Random(1));
+            equal("уночі", com.futuremcadditional.block.BlockCreakingHeart.State.AWAKE,
+                    this.world.getBlockState(h).getValue(com.futuremcadditional.block.BlockCreakingHeart.STATE));
+            check(com.futuremcadditional.block.BlockCreakingHeart.spreadResin(this.world, h, new Random(2)), "смола не з'явилася");
+            int resin = 0;
+            for (BlockPos q : BlockPos.getAllInBox(h.add(-2, -5, -2), h.add(2, 5, 2))) {
+                resin += this.world.getBlockState(q).getBlock() == ModBlocks.RESIN_CLUMP ? 1 : 0;
+            }
+            equal("грудок смоли", 1, resin);
+            this.world.setBlockState(h.up(), Blocks.AIR.getDefaultState(), 3);
+            equal("без колоди над ним", com.futuremcadditional.block.BlockCreakingHeart.State.UPROOTED,
+                    this.world.getBlockState(h).getValue(com.futuremcadditional.block.BlockCreakingHeart.STATE));
+            int min = 9, max = 0;
+            for (int i = 0; i < 200; i++) {
+                int n = heart.quantityDropped(this.world.getBlockState(h), 0, new Random(i));
+                min = Math.min(min, n);
+                max = Math.max(max, n);
+            }
+            check(min == 1 && max == 3, "грудок при ламанні " + min + ".." + max + " замість 1..3");
+        } finally {
+            this.world.setWorldTime(time);
+            this.world.setSkylightSubtracted(this.world.calculateSkylightSubtracted(1.0F));
+            for (BlockPos q : BlockPos.getAllInBox(h.add(-2, -5, -2), h.add(2, 5, 2))) {
+                this.world.setBlockState(q, Blocks.AIR.getDefaultState(), 2);
+            }
         }
     }
 

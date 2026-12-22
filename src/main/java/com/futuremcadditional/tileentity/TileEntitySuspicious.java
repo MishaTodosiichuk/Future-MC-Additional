@@ -13,6 +13,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.ResourceLocation;
@@ -49,6 +51,18 @@ public class TileEntitySuspicious extends TileEntity {
     @Nullable
     public EnumFacing getHitDirection() {
         return this.hitDirection;
+    }
+
+    /** Предмет видно лише під час чищення щіткою: такий блок рендер пропускає ще до перевірки видимості й освітлення. */
+    @Override
+    public boolean shouldRenderInPass(int pass) {
+        return pass == 0 && this.hitDirection != null && !this.item.isEmpty();
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+        return new net.minecraft.util.math.AxisAlignedBB(this.pos.add(-1, -1, -1), this.pos.add(2, 2, 2)); // із запасом; без запитів до блока щокадру
     }
 
     /** Один помах щіткою (сервер). true — блок розчищено, щітка зношується. */
